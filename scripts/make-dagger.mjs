@@ -4,18 +4,25 @@ import { mkdir, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
+import { EXTTextureWebP } from '@gltf-transform/extensions';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { buildDaggerTextures } from './dagger-textures.mjs';
 
-const STEEL = { color: [0.62, 0.63, 0.65], metalness: 1, roughness: 0.38 };
-const IRON = { color: [0.32, 0.32, 0.34], metalness: 1, roughness: 0.5 };
-const WOOD = { color: [0.16, 0.09, 0.06], metalness: 0, roughness: 0.7 };
+// surface 는 입힐 질감의 이름이다 (dagger-textures.mjs)
+const STEEL = { surface: 'steel' };
+const IRON = { surface: 'iron' };
+const WOOD = { surface: 'wood' };
 
 // 길이 방향은 Y. 날 끝이 -Y, 폼멜이 +Y, 칼날과 가드가 만나는 곳이 y = 0
 const BLADE = { length: 0.62, width: 0.085, thickness: 0.018, tip: 0.15 };
 const GUARD = { width: 0.26, height: 0.034, depth: 0.036, block: 0.03 };
 const GRIP = { length: 0.24, radius: 0.0165, bulge: 0.004 };
 const POMMEL = { length: 0.1 };
+const GROOVES = [0.28, 0.5, 0.72];
+
+/** 손잡이 고리 홈의 깊이 (0~1). t 는 손잡이 아래에서 위까지 0~1 */
+const grooveDepth = (t) => Math.max(...GROOVES.map((g) => Math.exp(-(((t - g) / 0.013) ** 2))));
 
 const GRIP_Y = GUARD.height;
 const POMMEL_Y = GRIP_Y + GRIP.length;
@@ -27,32 +34,35 @@ function flat(geometry) {
   return g;
 }
 
-/** 합칠 수 있도록 position, normal 만 남긴다 */
-function merge(geometries) {
-  const plain = geometries.map((geometry) => {
+/**
+ * 철 부품들을 합친다. 면이 향한 축을 따라 질감을 펴 바르고,
+ * shade(x, y, z) 로 틈새의 어두운 정도를 정점 색에 넣는다.
+ */
+function mergeIron(geometries, shade = () => 1) {
+  const TILE = 0.12; // 질감 한 장이 덮는 길이
+  return mergeGeometries(geometries.map((geometry) => {
     const g = geometry.index ? geometry.toNonIndexed() : geometry;
-    for (const name of Object.keys(g.attributes)) {
-      if (name !== 'position' && name !== 'normal') g.deleteAttribute(name);
+    const p = g.getAttribute('position');
+    const uv = [];
+    const colors = [];
+    const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const face = new THREE.Vector3();
+    for (let i = 0; i < p.count; i += 3) {
+      [a, b, c].forEach((v, k) => v.fromBufferAttribute(p, i + k));
+      new THREE.Triangle(a, b, c).getNormal(face);
+      const [nx, ny, nz] = [Math.abs(face.x), Math.abs(face.y), Math.abs(face.z)];
+      for (const v of [a, b, c]) {
+        if (nx > ny && nx > nz) uv.push(v.z / TILE, v.y / TILE);
+        else if (ny > nz) uv.push(v.x / TILE, v.z / TILE);
+        else uv.push(v.x / TILE, v.y / TILE);
+        const value = shade(v.x, v.y, v.z);
+        colors.push(value, value, value);
+      }
     }
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     return g;
-  });
-  return mergeGeometries(plain);
-}
-
-/** 값이 부드럽게 이어지는 잡음 (-1~1). 닳은 자국처럼 불규칙한 변화를 만든다 */
-function noise(x, y) {
-  const hash = (i, j) => {
-    const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-    return (v - Math.floor(v)) * 2 - 1;
-  };
-  const ease = (t) => t * t * (3 - 2 * t);
-  const i = Math.floor(x);
-  const j = Math.floor(y);
-  const u = ease(x - i);
-  const v = ease(y - j);
-  const top = hash(i, j) * (1 - u) + hash(i + 1, j) * u;
-  const bottom = hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u;
-  return top * (1 - v) + bottom * v;
+  }));
 }
 
 /** 표에서 값을 잇는다. table = [[위치, 폭 비율, 두께 비율], ...] */
@@ -83,7 +93,7 @@ function buildBlade() {
   const along = 90;
   const positions = [];
   const normals = [];
-  const colors = [];
+  const uvs = [];
   const indices = [];
 
   for (const sx of [1, -1]) {
@@ -98,18 +108,12 @@ function buildBlade() {
           const u = j / across; // 0 = 중앙 능선, 1 = 날
           positions.push(sx * halfWidth * u, -d, sz * halfThickness * (1 - u));
 
-          // 오목하게 갈아 낸 면처럼 법선을 휘고, 숫돌 자국 같은 잡음을 더한다
-          const wear = noise(d * 38 + sx * 9, u * 2.2 + sz * 5);
-          const scratch = noise(d * 9, u * 26 + sx * 31 + sz * 17);
-          const lean = BLADE.thickness / BLADE.width + 0.2 * (0.5 - u) + 0.028 * wear + 0.03 * scratch;
-          const n = new THREE.Vector3(sx * lean, -0.03 + 0.03 * wear, sz).normalize();
-          normals.push(n.x, n.y, n.z);
+          uvs.push(0.5 + (sx * u) / 2, i / along);
 
-          // 날은 갈려서 밝고, 가드 쪽은 때가 타서 어둡다
-          const edge = THREE.MathUtils.smoothstep(u, 0.8, 0.9) * 0.3;
-          const grime = 0.3 * Math.exp(-d / 0.05);
-          const shade = Math.min(1, 0.72 + edge - grime + 0.07 * wear + 0.05 * scratch);
-          colors.push(shade, shade, shade);
+          // 오목하게 갈아 낸 면처럼 법선을 휜다
+          const lean = BLADE.thickness / BLADE.width + 0.2 * (0.5 - u);
+          const n = new THREE.Vector3(sx * lean, -0.03, sz).normalize();
+          normals.push(n.x, n.y, n.z);
         }
       }
       for (let i = 0; i < along; i += 1) {
@@ -129,7 +133,7 @@ function buildBlade() {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   return geometry;
 }
@@ -141,7 +145,7 @@ function buildGuard() {
 
   // 가운데에서 양 끝으로 가늘어지는 팔각 막대
   const arms = [-1, 1].map((side) => {
-    const arm = new THREE.CylinderGeometry(0.0105, 0.0165, half, 8);
+    const arm = new THREE.CylinderGeometry(0.0105, 0.0165, half, 8, 12);
     arm.translate(0, half / 2, 0);
     arm.rotateZ((-side * Math.PI) / 2);
     arm.translate(0, y, 0);
@@ -152,44 +156,41 @@ function buildGuard() {
     block.translate(side * (half + GUARD.block / 2), y, 0);
     return flat(block);
   });
-  const center = new THREE.BoxGeometry(0.056, GUARD.height, GUARD.depth);
+  const center = new THREE.BoxGeometry(0.056, GUARD.height, GUARD.depth, 10, 6, 6);
   center.translate(0, y, 0);
 
-  return merge([...arms, ...ends, flat(center)]);
+  // 가운데 몸통과 끝 블록에 맞닿는 막대 부분, 칼날이 꽂힌 자리를 어둡게 한다
+  const shade = (x, yy, z) => {
+    const d = Math.abs(x);
+    if (d > 0.0285 && d < half - 0.0005) {
+      return 1 - 0.6 * Math.exp(-(d - 0.028) / 0.008) - 0.5 * Math.exp(-(half - d) / 0.006);
+    }
+    if (d <= 0.0285 && yy < 0.001) return Math.abs(z) < 0.013 ? 0.4 : 0.85;
+    return 1;
+  };
+  return mergeIron([...arms, ...ends, flat(center)], shade);
 }
 
 /** 가운데가 볼록하고 고리 홈이 3줄 있는 손잡이 */
 function buildGrip() {
   const steps = 96;
-  const grooves = [0.28, 0.5, 0.72];
   const points = [];
   for (let i = 0; i <= steps; i += 1) {
     const t = i / steps;
-    const groove = grooves.reduce((sum, g) => sum + Math.exp(-(((t - g) / 0.013) ** 2)), 0);
-    const radius = GRIP.radius + GRIP.bulge * Math.sin(Math.PI * t) - 0.0028 * groove;
+    const radius = GRIP.radius + GRIP.bulge * Math.sin(Math.PI * t) - 0.0028 * grooveDepth(t);
     points.push(new THREE.Vector2(radius, GRIP_Y + GRIP.length * t));
   }
   const geometry = new THREE.LatheGeometry(points, 48);
-
-  // 길이 방향으로 흐르는 나뭇결. 홈 안쪽은 어둡게 한다
-  const p = geometry.getAttribute('position');
-  const colors = [];
-  for (let i = 0; i < p.count; i += 1) {
-    const t = (p.getY(i) - GRIP_Y) / GRIP.length;
-    const around = Math.atan2(p.getX(i), p.getZ(i));
-    const grain = noise(Math.cos(around) * 9 + 20, Math.sin(around) * 9 + t * 3);
-    const groove = Math.max(...grooves.map((g) => Math.exp(-(((t - g) / 0.016) ** 2))));
-    const shade = (0.6 + 0.3 * grain) * (1 - 0.65 * groove);
-    colors.push(shade, shade, shade);
-  }
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  // glTF 는 그림의 위쪽이 v = 0 이다
+  const uv = geometry.getAttribute('uv');
+  for (let i = 0; i < uv.count; i += 1) uv.setY(i, 1 - uv.getY(i));
   return geometry;
 }
 
 /** 손잡이 양 끝을 감싸는 얇은 금속 고리 */
 function buildFerrules() {
   const height = 0.013;
-  return merge(
+  return mergeIron(
     [GRIP_Y + height / 2, POMMEL_Y - height / 2].map((y) => {
       const ring = new THREE.CylinderGeometry(0.0205, 0.0205, height, 40);
       ring.translate(0, y, 0);
@@ -202,16 +203,17 @@ function buildFerrules() {
 function buildPommel() {
   const cap = 0.016;
   const bodyHeight = POMMEL.length - cap;
-  const body = new THREE.CylinderGeometry(0.037, 0.019, bodyHeight, 8);
+  const body = new THREE.CylinderGeometry(0.037, 0.019, bodyHeight, 8, 12);
   body.translate(0, POMMEL_Y + bodyHeight / 2, 0);
   const lid = new THREE.CylinderGeometry(0.03, 0.041, cap, 8);
   lid.translate(0, POMMEL_Y + bodyHeight + cap / 2, 0);
-  return merge([flat(body), flat(lid)]);
+  // 손잡이와 만나는 목 부분을 어둡게 한다
+  return mergeIron([flat(body), flat(lid)], (x, y) => 1 - 0.5 * Math.exp(-(y - POMMEL_Y) / 0.008));
 }
 
 /**
  * @returns {{ name: string, geometry: THREE.BufferGeometry,
- *   material: { color: number[], metalness: number, roughness: number } }[]}
+ *   material: { surface: string } }[]}
  */
 export function buildDaggerParts() {
   return [
@@ -231,21 +233,30 @@ export async function writeDagger(outputPath) {
   const root = doc.createNode('dagger');
   scene.addChild(root);
 
+  doc.createExtension(EXTTextureWebP).setRequired(true);
+  const images = await buildDaggerTextures(grooveDepth);
+  const materials = Object.fromEntries(Object.entries(images).map(([name, maps]) => {
+    const texture = (kind) =>
+      doc.createTexture(`${name}-${kind}`).setImage(maps[kind]).setMimeType('image/webp');
+    const orm = texture('orm');
+    return [name, doc.createMaterial(name)
+      .setBaseColorTexture(texture('color'))
+      .setMetallicRoughnessTexture(orm)
+      .setOcclusionTexture(orm)
+      .setNormalTexture(texture('normal'))];
+  }));
+
   for (const { name, geometry, material } of buildDaggerParts()) {
-    const attribute = (key) =>
-      doc.createAccessor(`${name}-${key}`).setType('VEC3').setBuffer(buffer)
+    const attribute = (key, type = 'VEC3') =>
+      doc.createAccessor(`${name}-${key}`).setType(type).setBuffer(buffer)
         .setArray(new Float32Array(geometry.getAttribute(key).array));
 
     const primitive = doc.createPrimitive()
       .setAttribute('POSITION', attribute('position'))
       .setAttribute('NORMAL', attribute('normal'))
+      .setAttribute('TEXCOORD_0', attribute('uv', 'VEC2'))
       .setAttribute('COLOR_0', geometry.hasAttribute('color') ? attribute('color') : null)
-      .setMaterial(
-        doc.createMaterial(name)
-          .setBaseColorFactor([...material.color, 1])
-          .setMetallicFactor(material.metalness)
-          .setRoughnessFactor(material.roughness),
-      );
+      .setMaterial(materials[material.surface]);
     if (geometry.index) {
       primitive.setIndices(
         doc.createAccessor(`${name}-index`).setType('SCALAR').setBuffer(buffer)
@@ -256,7 +267,7 @@ export async function writeDagger(outputPath) {
   }
 
   await mkdir(dirname(outputPath), { recursive: true });
-  await new NodeIO().write(outputPath, doc);
+  await new NodeIO().registerExtensions([EXTTextureWebP]).write(outputPath, doc);
 }
 
 // 직접 실행했을 때만 파일을 쓴다

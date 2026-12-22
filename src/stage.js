@@ -1,13 +1,14 @@
 // 무대: 렌더러, 조명, 환경맵, 바닥 그림자, 후처리
 import * as THREE from 'three';
+import { createAtmosphere } from './atmosphere.js';
 import {
   BloomEffect, EffectComposer, EffectPass, RenderPass,
   SMAAEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect,
 } from 'postprocessing';
 
 const TIERS = {
-  high: { pixelRatio: 2, shadowSize: 2048, extras: true },
-  low: { pixelRatio: 1.5, shadowSize: 1024, extras: false },
+  high: { pixelRatio: 2, shadowSize: 2048, dust: 130, extras: true },
+  low: { pixelRatio: 1.5, shadowSize: 1024, dust: 50, extras: false },
 };
 
 /**
@@ -26,7 +27,7 @@ function createStudio() {
   };
 
   add(new THREE.SphereGeometry(20, 32, 16), 0x8d97ab, 0.09, [0, 0, 0]); // 방 전체의 은은한 빛
-  add(new THREE.PlaneGeometry(3.5, 11), 0xfff0dc, 9, [7, 2.5, 5]); // 오른쪽 앞 큰 조명판
+  add(new THREE.PlaneGeometry(3.5, 11), 0xfff0dc, 7, [7, 2.5, 5]); // 오른쪽 앞 큰 조명판
   add(new THREE.PlaneGeometry(1.6, 10), 0xb9d0ff, 7, [-8, 2, 2.5]); // 왼쪽 차가운 띠
   add(new THREE.PlaneGeometry(1.2, 7), 0xffffff, 3, [-2.2, 2, 9]); // 정면 가는 띠
   add(new THREE.PlaneGeometry(7, 4), 0xffffff, 5, [0, 9, 1]); // 천장
@@ -84,10 +85,10 @@ export function createStage(canvas, tier) {
   studio.dispose();
   pmrem.dispose();
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.8;
+  scene.environmentIntensity = 0.7;
 
   // 주 조명: 오른쪽 위 앞
-  const key = new THREE.DirectionalLight(0xfff1de, 1.8);
+  const key = new THREE.DirectionalLight(0xfff1de, 1.6);
   key.position.set(2.6, 5.2, 3.4);
   key.target.position.set(0, 0.8, 0);
   key.castShadow = true;
@@ -99,9 +100,14 @@ export function createStage(canvas, tier) {
   Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: 1, far: 14 });
 
   // 테두리 조명: 반대편 뒤쪽에서 차갑게 윤곽을 살린다
-  const rim = new THREE.DirectionalLight(0x9dbdff, 2.5);
+  const rim = new THREE.DirectionalLight(0x86adff, 6);
   rim.position.set(-3.4, 3, -3.6);
   rim.target.position.set(0, 1, 0);
+
+  // 오른쪽 뒤의 따뜻한 테두리 조명: 푸른빛과 대비시켜 양쪽 윤곽을 모두 살린다
+  const warmRim = new THREE.DirectionalLight(0xffc98a, 3);
+  warmRim.position.set(3.8, 2.6, -3);
+  warmRim.target.position.set(0, 1, 0);
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(30, 30),
@@ -112,16 +118,18 @@ export function createStage(canvas, tier) {
 
   // 바닥에 고인 빛: 어두운 배경에서도 그림자가 읽히게 한다
   const pool = new THREE.Mesh(
-    new THREE.PlaneGeometry(6.5, 6.5),
+    new THREE.PlaneGeometry(5, 5),
     new THREE.MeshBasicMaterial({
-      map: createPoolTexture(), color: 0x6f7889, transparent: true, opacity: 0.3, depthWrite: false,
+      map: createPoolTexture(), color: 0x6f7889, transparent: true, opacity: 0.34, depthWrite: false,
     }),
   );
   pool.rotation.x = -Math.PI / 2;
   pool.position.y = -0.002;
   pool.renderOrder = -1; // 그림자보다 먼저 그린다
 
-  scene.add(key, key.target, rim, rim.target, pool, floor);
+  const atmosphere = createAtmosphere(quality.dust);
+
+  scene.add(atmosphere.group, key, key.target, rim, rim.target, warmRim, warmRim.target, pool, floor);
 
   // 후처리
   const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
@@ -131,7 +139,7 @@ export function createStage(canvas, tier) {
     effects.unshift(
       new BloomEffect({ intensity: 0.45, luminanceThreshold: 0.85, luminanceSmoothing: 0.2, mipmapBlur: true, radius: 0.6 }),
     );
-    effects.push(new VignetteEffect({ offset: 0.3, darkness: 0.45 }));
+    effects.push(new VignetteEffect({ offset: 0.3, darkness: 0.6 }));
   }
   composer.addPass(new EffectPass(camera, ...effects));
   composer.addPass(new EffectPass(camera, new SMAAEffect()));
@@ -199,12 +207,14 @@ export function createStage(canvas, tier) {
     },
 
     render(dt) {
+      atmosphere.update(dt);
       composer.render(dt);
     },
 
     dispose() {
       composer.dispose();
       environment.dispose();
+      atmosphere.dispose();
       pool.geometry.dispose();
       pool.material.map.dispose();
       pool.material.dispose();
