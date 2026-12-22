@@ -1,0 +1,78 @@
+# 3D 진열장
+
+캐릭터와 무기 3D 모델을 웹에서 좌우 180도로 돌려 보는 개인용 진열장입니다.
+
+사이트: https://android3600.github.io/showcase/
+
+## 실행
+
+Node 24 이상이 필요합니다.
+
+```
+npm install
+npm run dev
+```
+
+| 명령 | 하는 일 |
+|---|---|
+| `npm run dev` | 내 PC 에서 띄우기 (보정 화면 포함) |
+| `npm test` | 자동 테스트 |
+| `npm run build` | 배포용 파일을 `dist/` 에 만들기 |
+| `npm run make:dagger` | 단검 모델 다시 만들기 |
+| `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
+
+## 조작
+
+- 끌기: 좌우 90도까지 회전, 위아래는 약간만
+- 휠 또는 두 손가락: 확대와 축소
+- 좌우 화살표 키: 이전 / 다음 모델
+- 3초 동안 가만히 두면 천천히 좌우로 움직입니다.
+
+## 모델 추가
+
+1. 원본 GLB 를 `models-src/` 에 넣습니다. 이 폴더는 git 에 올라가지 않습니다.
+2. `npm run optimize` 를 실행합니다. 압축된 파일이 `models/` 에 생깁니다. 10MB 이하가 목표입니다.
+3. `npm run dev` 로 띄우고 `C` 키를 눌러 보정 화면을 켭니다. 슬라이더로 정면과 높이를 맞춥니다.
+4. 보정 화면 아래에 나온 조각을 `models/config.json` 에 붙여 넣습니다.
+5. 아래 출처 표에 한 줄을 추가하고 커밋, push 합니다. 1~2분 뒤 사이트에 반영됩니다.
+
+`models/config.json` 에 적을 수 있는 값입니다. 모두 생략할 수 있습니다.
+
+```json
+{
+  "파일명": {
+    "name": "표시 이름",
+    "rotation": [0, 0, 12],
+    "float": 0.25,
+    "exposure": 1,
+    "material": { "metalness": 1, "roughness": 0.4, "envIntensity": 1 }
+  }
+}
+```
+
+- `rotation`: x, y, z 회전(도)
+- `float`: 바닥에서 띄우는 높이. 모델의 가장 긴 변이 2 입니다.
+- `material`: 금속성, 거칠기, 환경 조명 세기를 강제로 지정합니다. AI 로 만든 모델의 반사가 밋밋할 때 씁니다.
+
+## 최초 배포 설정
+
+1. 이 폴더에서 커밋하고 원격 저장소에 올립니다.
+
+   ```
+   git add .
+   git commit -m "3D 진열장 첫 버전"
+   git remote add origin https://github.com/android3600/showcase.git
+   git push -u origin main
+   ```
+
+2. GitHub 저장소의 Settings → Pages → Build and deployment → Source 를 **GitHub Actions** 로 바꿉니다.
+3. Actions 탭의 "사이트 배포" 에서 Run workflow 를 누릅니다. 설정 전에 자동으로 돈 첫 실행은 실패로 남아 있을 수 있습니다.
+4. 실행이 끝나면 위 사이트 주소로 열립니다. 다음부터는 push 만 하면 됩니다.
+
+## 모델 출처와 이용 조건
+
+공개 사이트이므로 모델을 추가할 때마다 적습니다.
+
+| 파일 | 출처 | 이용 조건 |
+|---|---|---|
+| `dagger.glb` | 직접 제작 (`scripts/make-dagger.mjs`) | 직접 만든 독자 디자인 |
