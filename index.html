@@ -12,6 +12,15 @@
     <canvas id="stage" aria-label="3D 모델 화면. 끌어서 좌우로 돌립니다."></canvas>
     <div id="loading" role="status" hidden></div>
     <p id="message" role="alert" hidden></p>
+    <aside id="info" aria-label="모델 설명" hidden>
+      <h1></h1>
+      <p class="subtitle"></p>
+      <button type="button" aria-expanded="false" aria-controls="info-detail">설명 보기</button>
+      <div id="info-detail">
+        <p class="description"></p>
+        <dl></dl>
+      </div>
+    </aside>
     <nav id="shelf" aria-label="모델 고르기"></nav>
     <script type="module" src="/src/main.js"></script>
   </body>

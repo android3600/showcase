@@ -33,8 +33,9 @@ export function maxPolarFor(targetY, distance) {
 /**
  * @param {THREE.PerspectiveCamera} camera
  * @param {HTMLElement} domElement
+ * @param {() => number} [getAspect] 모델이 쓸 수 있는 공간의 가로 ÷ 세로
  */
-export function createShowcaseControls(camera, domElement) {
+export function createShowcaseControls(camera, domElement, getAspect = () => camera.aspect) {
   const orbit = new OrbitControls(camera, domElement);
   orbit.enablePan = false;
   orbit.enableDamping = true;
@@ -104,7 +105,7 @@ export function createShowcaseControls(camera, domElement) {
       }
       idle = 0;
       sway = null;
-      distance = fitDistance(camera.fov, camera.aspect, width);
+      distance = fitDistance(camera.fov, getAspect(), width);
       place(0, 86 * DEG, distance);
       applyLimits();
       orbit.update();
@@ -113,7 +114,7 @@ export function createShowcaseControls(camera, domElement) {
     /** 화면 비율이 바뀌면 보던 각도와 확대 비율을 유지한 채 거리만 다시 맞춘다 */
     refit() {
       const zoom = orbit.getDistance() / distance;
-      distance = fitDistance(camera.fov, camera.aspect, width);
+      distance = fitDistance(camera.fov, getAspect(), width);
       place(orbit.getAzimuthalAngle(), orbit.getPolarAngle(), distance * zoom);
       applyLimits();
       orbit.update();

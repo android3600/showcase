@@ -2,6 +2,16 @@
 
 const loading = document.getElementById('loading');
 const message = document.getElementById('message');
+const info = document.getElementById('info');
+const infoToggle = info.querySelector('button');
+
+/** 좁은 화면에서 설명을 펴고 접는다 */
+function openInfo(open) {
+  info.classList.toggle('open', open);
+  infoToggle.setAttribute('aria-expanded', String(open));
+  infoToggle.textContent = open ? '설명 접기' : '설명 보기';
+}
+infoToggle.addEventListener('click', () => openInfo(!info.classList.contains('open')));
 
 /**
  * @param {HTMLElement} container
@@ -42,4 +52,39 @@ export function showLoading(ratio) {
 export function showMessage(text) {
   message.hidden = text === null;
   message.textContent = text ?? '';
+}
+
+/** 모델 설명을 보여 준다. 설명이 없는 모델이면 숨긴다 */
+export function showInfo(entry) {
+  info.hidden = !entry.info;
+  if (!entry.info) return;
+  const { subtitle, description, specs } = entry.info;
+  openInfo(false);
+  info.scrollTop = 0;
+  infoToggle.hidden = !description && specs.length === 0;
+  info.querySelector('h1').textContent = entry.name;
+
+  const fill = (selector, text) => {
+    const element = info.querySelector(selector);
+    element.textContent = text;
+    element.hidden = !text;
+  };
+  fill('.subtitle', subtitle);
+  fill('.description', description);
+
+  const list = info.querySelector('dl');
+  list.hidden = specs.length === 0;
+  list.replaceChildren(...specs.flatMap(([label, value]) => {
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value;
+    return [term, detail];
+  }));
+}
+
+/** 설명이 옆에 떠 있을 때 모델이 비켜야 하는 오른쪽 폭 */
+export function infoInset() {
+  if (info.hidden || window.matchMedia('(max-width: 899px)').matches) return 0;
+  return window.innerWidth - info.getBoundingClientRect().left;
 }

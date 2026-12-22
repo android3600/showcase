@@ -45,7 +45,10 @@ npm run dev
     "rotation": [0, 0, 12],
     "float": 0.25,
     "exposure": 1,
-    "material": { "metalness": 1, "roughness": 0.4, "envIntensity": 1 }
+    "material": { "metalness": 1, "roughness": 0.4, "envIntensity": 1 },
+    "subtitle": "한 줄 소개",
+    "description": "긴 설명. 줄을 바꾸려면 \n 을 넣습니다.",
+    "specs": { "재질": "강철", "제작": "직접 제작" }
   }
 }
 ```
@@ -53,6 +56,7 @@ npm run dev
 - `rotation`: x, y, z 회전(도)
 - `float`: 바닥에서 띄우는 높이. 모델의 가장 긴 변이 2 입니다.
 - `material`: 금속성, 거칠기, 환경 조명 세기를 강제로 지정합니다. AI 로 만든 모델의 반사가 밋밋할 때 씁니다.
+- `subtitle`, `description`, `specs`: 모델 옆에 보이는 설명입니다. `specs` 의 항목 이름은 자유롭게 정합니다. 셋 다 없으면 설명 칸이 나오지 않습니다.
 
 ## 최초 배포 설정
 

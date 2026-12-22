@@ -186,12 +186,15 @@ export function createStage(canvas, tier) {
       });
     },
 
-    resize() {
+    /** @param {number} [inset] 설명이 차지해 모델이 비켜야 하는 오른쪽 폭 */
+    resize(inset = 0) {
       const width = window.innerWidth;
       const height = window.innerHeight;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality.pixelRatio));
       composer.setSize(width, height, false);
       camera.aspect = width / height;
+      // 남은 공간의 가운데에 모델이 오도록 화면을 옆으로 민다
+      camera.setViewOffset(width, height, inset / 2, 0, width, height);
       camera.updateProjectionMatrix();
     },
 

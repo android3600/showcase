@@ -10,7 +10,7 @@ const FIELDS = [
 ];
 
 const CSS = `
-  position: fixed; top: 16px; right: 16px; width: 300px; padding: 14px;
+  position: fixed; top: 16px; left: 16px; width: 300px; padding: 14px;
   font-size: 13px; color: #d5dae3; background: rgb(16 18 23 / 88%);
   border: 1px solid rgb(255 255 255 / 14%); border-radius: 10px;
 `;
@@ -46,12 +46,17 @@ export function startCalibration({ controls, getCurrent, replace }) {
   panel.append(snippet);
   document.body.append(panel);
 
-  /** config.json 에 붙여 넣을 조각. 재질 보정 값이 있으면 그대로 남긴다 */
+  /** config.json 에 붙여 넣을 조각. 재질 보정 값과 설명이 있으면 그대로 남긴다 */
   function showSnippet(entry) {
     for (const { key } of FIELDS) outputs[key].textContent = inputs[key].value;
-    const { id, name, rotation, float, exposure, material } = entry;
+    const { id, name, rotation, float, exposure, material, info } = entry;
     const value = { name, rotation, float, exposure };
     if (Object.keys(material).length > 0) value.material = material;
+    if (info) {
+      if (info.subtitle) value.subtitle = info.subtitle;
+      if (info.description) value.description = info.description;
+      if (info.specs.length > 0) value.specs = Object.fromEntries(info.specs);
+    }
     snippet.textContent = `${JSON.stringify(id)}: ${JSON.stringify(value)}`;
   }
 

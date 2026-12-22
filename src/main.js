@@ -7,7 +7,7 @@ import { disposeModel, loadModel } from './loader.js';
 import { placeModel } from './placement.js';
 import { pickQualityTier } from './quality.js';
 import { createStage } from './stage.js';
-import { createShelf, showLoading, showMessage } from './ui.js';
+import { createShelf, infoInset, showInfo, showLoading, showMessage } from './ui.js';
 
 const files = import.meta.glob('../models/*.glb', { eager: true, query: '?url', import: 'default' });
 
@@ -27,7 +27,11 @@ function openStage() {
 
 function start({ canvas, stage }) {
   const entries = buildCatalog(files, config);
-  const controls = createShowcaseControls(stage.camera, canvas);
+  const controls = createShowcaseControls(
+    stage.camera,
+    canvas,
+    () => (window.innerWidth - infoInset()) / window.innerHeight,
+  );
 
   let selected = null; // 고른 항목 (불러오는 중일 수 있다)
   let shown = null; // 화면에 있는 모델 { entry, object, group }
@@ -53,6 +57,8 @@ function start({ canvas, stage }) {
     selected = entry;
     shelf.setActive(entry.id);
     clear();
+    showInfo(entry);
+    stage.resize(infoInset());
     showMessage(null);
     showLoading(0);
 
@@ -89,7 +95,7 @@ function start({ canvas, stage }) {
   const shelf = createShelf(document.getElementById('shelf'), entries, choose);
 
   window.addEventListener('resize', () => {
-    stage.resize();
+    stage.resize(infoInset());
     controls.refit();
   });
   stage.resize();

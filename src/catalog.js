@@ -9,6 +9,20 @@ function idFromPath(path) {
   return file.replace(/\.glb$/i, '');
 }
 
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** 옆에 보여 줄 설명을 읽는다. 적힌 내용이 하나도 없으면 null */
+function readInfo(c) {
+  const subtitle = isText(c.subtitle) ? c.subtitle : '';
+  const description = isText(c.description) ? c.description : '';
+  const specs = isPlainObject(c.specs)
+    ? Object.entries(c.specs)
+      .filter(([, value]) => isText(value) || isNumber(value))
+      .map(([label, value]) => [label, String(value)])
+    : [];
+  return subtitle || description || specs.length > 0 ? { subtitle, description, specs } : null;
+}
+
 /**
  * @param {Record<string, string>} globResult 경로 → 실제 주소
  * @param {object} config 모델별 보정 (id → 설정)
@@ -32,6 +46,7 @@ export function buildCatalog(globResult, config) {
         float: isNumber(c.float) ? c.float : 0,
         exposure: isNumber(c.exposure) && c.exposure > 0 ? c.exposure : 1,
         material: isPlainObject(c.material) ? { ...c.material } : {},
+        info: readInfo(c),
       };
     })
     // 환경에 따라 순서가 달라지지 않도록 단순 문자 순서로 정렬한다

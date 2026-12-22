@@ -7,7 +7,7 @@ describe('buildCatalog', () => {
     expect(list.map((e) => e.id)).toEqual(['a', 'b']);
     expect(list[0]).toEqual({
       id: 'a', name: 'a', url: '/a.glb',
-      rotation: [0, 0, 0], float: 0, exposure: 1, material: {},
+      rotation: [0, 0, 0], float: 0, exposure: 1, material: {}, info: null,
     });
   });
 
@@ -21,6 +21,15 @@ describe('buildCatalog', () => {
     expect(e.float).toBe(0.25);
     expect(e.exposure).toBe(1.2);
     expect(e.material).toEqual({ roughness: 0.4 });
+  });
+
+  it('설명을 읽고, 형식이 틀린 항목은 뺀다', () => {
+    const glob = { '../models/a.glb': '/a.glb' };
+    const [e] = buildCatalog(glob, {
+      a: { subtitle: '한 줄', description: 3, specs: { 재질: '강철', 무게: 2, 길이: null } },
+    });
+    expect(e.info).toEqual({ subtitle: '한 줄', description: '', specs: [['재질', '강철'], ['무게', '2']] });
+    expect(buildCatalog(glob, { a: { description: ' ', specs: [] } })[0].info).toBeNull();
   });
 
   it('없는 파일에 대한 config 항목은 무시한다', () => {
