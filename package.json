@@ -67,6 +67,9 @@
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
     "make:erebus": "node scripts/make-erebus.mjs",
+    "make:saratoga": "node scripts/make-saratoga.mjs",
+    "make:fenrir": "node scripts/make-fenrir.mjs",
+    "make:problem-solver": "node scripts/make-problem-solver.mjs",
     "make:dian": "node scripts/make-dian.mjs",
     "make:yinglong": "node scripts/make-yinglong.mjs",
     "optimize": "node scripts/optimize.mjs"
