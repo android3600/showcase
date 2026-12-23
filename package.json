@@ -141,6 +141,7 @@
     "make:ma70-xmod2": "node scripts/make-ma70-xmod2.mjs",
     "make:mk31": "node scripts/make-mk31.mjs",
     "make:steel-pipe": "node scripts/make-steel-pipe.mjs",
+    "make:crowbar": "node scripts/make-crowbar.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
