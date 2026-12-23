@@ -43,13 +43,13 @@ export function across(hull, from, to, inset = 0, rows = 14) {
   const line = Array.from({ length: rows + 1 }, (_, i) => THREE.MathUtils.lerp(from, to, i / rows));
   return [...line.map((s) => [hull.half(s) - inset, s]), ...line.toReversed().map((s) => [inset - hull.half(s), s])];
 }
-const strip = (hull, from, to, options) =>
+export const strip = (hull, from, to, options) =>
   wrap(hull.edge, [[0, from], [hull.edgeLength, from], [hull.edgeLength, to], [0, to]], { bevel: 0, depth: 0.012, detail: DETAIL, ...options });
 /** 네모 윤곽 */
 export const rect = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
 
 /** 옆면에서 높이나 앞뒤 자리에 해당하는 윗면 길이를 찾는다 */
-function find(hull, from, to, value, axis) {
+export function find(hull, from, to, value, axis) {
   let [low, high] = [hull.at(from), hull.at(to)];
   const up = hull.point(high)[axis] > hull.point(low)[axis];
   for (let i = 0; i < 40; i += 1) {
