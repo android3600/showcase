@@ -49,6 +49,10 @@
     "make:kappa": "node scripts/make-kappa.mjs",
     "make:kappa-xmod2": "node scripts/make-kappa-xmod2.mjs",
     "make:crime-stopper": "node scripts/make-crime-stopper.mjs",
+    "make:burya": "node scripts/make-burya.mjs",
+    "make:hammer": "node scripts/make-comrades-hammer.mjs",
+    "make:laika": "node scripts/make-laika.mjs",
+    "make:coronation": "node scripts/make-coronation.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
