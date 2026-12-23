@@ -73,6 +73,7 @@ npm run dev
 | `npm run make:hammer` | 동무의 망치 모델 다시 만들기 (부르야와 같은 모양, 붉은 쇠와 얼룩진 칠) |
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
 | `npm run make:coronation` | 코로네이션 모델 다시 만들기 (부르야 몸체에 긴 총열, 금빛 덮개와 손잡이) |
+| `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작

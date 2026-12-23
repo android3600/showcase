@@ -63,6 +63,7 @@
     "make:hammer": "node scripts/make-comrades-hammer.mjs",
     "make:laika": "node scripts/make-laika.mjs",
     "make:coronation": "node scripts/make-coronation.mjs",
+    "make:shigure": "node scripts/make-shigure.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
