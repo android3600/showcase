@@ -50,6 +50,10 @@ npm run dev
 | `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
 | `npm run make:chao` | 캉 타오 차오 모델 다시 만들기 |
 | `npm run make:ogou` | 오고우 모델 다시 만들기 (차오 몸체에 밧줄과 천, 손잡이 자수) |
+| `npm run make:blackwall` | 블랙월 건 모델 다시 만들기 |
+| `npm run make:yukimura` | 유키무라 모델 다시 만들기 |
+| `npm run make:skippy` | 스키피 모델 다시 만들기 (유키무라와 같은 모양, 노란 칠과 벗겨진 흰 칠) |
+| `npm run make:genjiroh` | 겐지로 모델 다시 만들기 (유키무라와 같은 모양, 금빛과 빗금이 든 흰 몸체) |
 | `npm run make:nova` | DR5 노바 모델 다시 만들기 |
 | `npm run make:doom-doom` | 둠 둠 모델 다시 만들기 (노바와 같은 모양, 핏빛 손잡이와 갱단 글씨) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
@@ -150,5 +154,9 @@ npm run dev
 | `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
 | `chao.glb` | 직접 제작 (`scripts/make-chao.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ogou.glb` | 직접 제작 (`scripts/make-ogou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 자수도 직접 그림 |
+| `blackwall-gun.glb` | 직접 제작 (`scripts/make-blackwall.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 경고 딱지와 글자도 직접 그림 |
+| `yukimura.glb` | 직접 제작 (`scripts/make-yukimura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 회로 무늬도 직접 그림 |
+| `skippy.glb` | 직접 제작 (`scripts/make-skippy.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `genjiroh.glb` | 직접 제작 (`scripts/make-genjiroh.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `nova.glb` | 직접 제작 (`scripts/make-nova.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `doom-doom.glb` | 직접 제작 (`scripts/make-doom-doom.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 갱단 글씨도 직접 그림 |
