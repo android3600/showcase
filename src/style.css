@@ -6,7 +6,20 @@
   src: url('./fonts/PretendardVariable.woff2') format('woff2-variations');
 }
 
+/*
+ * 빛의계승자체 (펀플로, 산돌). 제목과 이름에만 쓴다.
+ * 재배포가 금지된 글꼴이라 파일을 저장소에 넣지 않고 눈누가 제공하는 웹폰트 주소로 불러온다.
+ * https://noonnu.cc/font_page/442
+ */
+@font-face {
+  font-family: 'Heir of Light';
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/HeirofLightBold.woff') format('woff');
+}
+
 :root {
+  --title-font: 'Heir of Light', 'Pretendard Variable', 'Malgun Gothic', serif;
   color-scheme: dark;
   --accent: #8fb0ea;
   font-family: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
@@ -73,6 +86,7 @@ body {
 
 /* 무기 뒤에 깔리는 큰 이름 */
 #backdrop {
+  font-family: var(--title-font);
   position: fixed;
   top: 0;
   left: 0;
@@ -80,9 +94,9 @@ body {
   align-content: center;
   justify-items: center;
   height: 100%;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   color: var(--accent);
   opacity: 0.2;
@@ -120,11 +134,12 @@ body {
 }
 
 #info h2 {
+  font-family: var(--title-font);
   margin: 4px 0 0;
   font-size: 46px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   color: #fff;
 }
 
@@ -256,11 +271,12 @@ body {
 }
 
 #gallery h1 {
+  font-family: var(--title-font);
   margin: 0;
   font-size: 40px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   color: #fff;
 }
 
@@ -410,12 +426,13 @@ body {
 }
 
 #gallery strong {
+  font-family: var(--title-font);
   display: block;
   overflow: hidden;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   white-space: nowrap;
   text-overflow: ellipsis;
   color: #fff;

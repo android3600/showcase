@@ -129,7 +129,7 @@ function start({ canvas, stage }) {
   stage.resize();
   controls.reset();
   // 글꼴이 늦게 도착하면 글자 폭이 달라지므로 큰 이름의 크기를 다시 맞춘다
-  document.fonts.load("900 100px 'Pretendard Variable'").then(fitBackdrop, () => {});
+  document.fonts.load("700 100px 'Heir of Light'").then(fitBackdrop, () => {});
 
   window.addEventListener('hashchange', () => select(findEntry(entries, location.hash)));
   window.addEventListener('keydown', (event) => {
