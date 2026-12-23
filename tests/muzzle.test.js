@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
-import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
+import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCarmenParts } from '../scripts/make-carmen.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -53,6 +53,8 @@ import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildRaijuParts } from '../scripts/make-raiju.mjs';
 import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs';
+import { BARREL_Y as SHINGEN_Y, buildShingenParts } from '../scripts/make-shingen.mjs';
+import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
@@ -139,6 +141,10 @@ describe('총구', () => {
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
+    ['신겐', buildShingenParts, SHINGEN_Y],
+    ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['체서피크', buildChesapeakeParts, 96 / 270],
+    ['피즈데츠', buildPizdetsParts, 96 / 270],
     ['DA8 움브라', buildUmbraParts, UMBRA_Y],
     ['움브라 X-MOD2', buildUmbraXmod2Parts, UMBRA_Y],
     ['카르멘', buildCarmenParts, UMBRA_Y],
