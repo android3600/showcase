@@ -86,6 +86,8 @@ npm run dev
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
+| `npm run make:masamune` | 마사무네 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
 | `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
