@@ -27,6 +27,7 @@ npm run dev
 | `npm run make:kongou` | 콩고 모델 다시 만들기 (리버티와 같은 모양, 다른 질감과 각인) |
 | `npm run make:plan-b` | 플랜 B 모델 다시 만들기 (리버티와 같은 모양, 금색 부품과 DEX 상감) |
 | `npm run make:pride` | 프라이드 모델 다시 만들기 (리버티와 같은 모양, 남색 질감과 은빛 부품) |
+| `npm run make:seraph` | 세라프 모델 다시 만들기 (리버티와 같은 모양, 금빛 슬라이드와 수녀 그림) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -100,3 +101,4 @@ npm run dev
 | `kongou.glb` | 직접 제작 (`scripts/make-kongou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `plan-b.glb` | 직접 제작 (`scripts/make-plan-b.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `pride.glb` | 직접 제작 (`scripts/make-pride.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `seraph.glb` | 직접 제작 (`scripts/make-seraph.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 그림도 직접 그림 |

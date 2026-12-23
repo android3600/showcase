@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildLibertyTextures, DECALS } from './liberty-textures.mjs';
 import { both, createShapes, finish, shade, writeModel } from './model-tools.mjs';
+import { DECALS as SERAPH_DECALS } from './seraph-textures.mjs';
 
 // 폭 1280화소로 키운 그림에서 잰 위치를 그대로 쓰고, 289화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 const SCALE = 289;
@@ -85,10 +86,10 @@ function buildFrame() {
   ];
 }
 
-function buildGrip() {
+function buildGrip(bevel) {
   return [
     slab([[287, 222], [369, 222], [350, 262], [320, 320], [288, 420], [262, 510], [252, 520], [150, 530], [156, 490],
-      [192, 400], [234, 300], [256, 258]], GRIP_HALF, 0.05),
+      [192, 400], [234, 300], [256, 258]], GRIP_HALF, bevel),
   ];
 }
 
@@ -112,13 +113,10 @@ function buildBarrel() {
   ];
 }
 
-/** 가늠자와 가늠쇠 */
-function buildSights() {
-  return [
-    slab([[197, 82], [206, 80], [250, 93], [286, 91], [285, 106], [200, 106]], 0.12, 0.01),
-    slab([[1023, 88], [1032, 81], [1062, 82], [1073, 95], [1071, 106], [1026, 106]], 0.045, 0.01),
-  ];
-}
+/** 가늠자 */
+const buildRearSight = () => slab([[197, 82], [206, 80], [250, 93], [286, 91], [285, 106], [200, 106]], 0.12, 0.01);
+/** 가늠쇠 */
+const buildForesight = () => slab([[1023, 88], [1032, 81], [1062, 82], [1073, 95], [1071, 106], [1026, 106]], 0.045, 0.01);
 
 /** 공이치기와 방아쇠: 변형 모델에서 색을 달리하는 부품 */
 function buildAccents() {
@@ -165,28 +163,34 @@ const LIBERTY = { accent: 'dark', barrel: 'dark', decals: [['emblem', 0.29, 0.29
  * @param {object} options
  * @param {string} options.accent 공이치기와 방아쇠를 칠할 표면 이름
  * @param {string} [options.sights] 가늠자와 가늠쇠. 없으면 accent 와 같다
+ * @param {string} [options.foresight] 가늠쇠만 따로 칠할 표면. 없으면 sights 와 같다
  * @param {string} [options.pins] 탄창 멈치와 작은 핀
  * @param {string} [options.disc] 옆면의 큰 원판
- * @param {string} [options.screws] 손잡이 나사
+ * @param {string | null} [options.screws] 손잡이 나사. null 이면 뺀다
+ * @param {string} [options.slide] 슬라이드
+ * @param {number} [options.gripBevel] 손잡이 판 모서리를 깎는 폭
+ * @param {Record<string, number[]>} [options.sheet] 각인 모음의 자리표. caliber 가 있어야 한다
  * @param {string} options.barrel 총열 끝을 칠할 표면 이름
- * @param {[string, number, number, number, number, number][]} options.decals 옆면 각인 [이름, 폭, 높이, 화소 x, 화소 y, z]
+ * @param {[string, ...number[]][]} options.decals 옆면 각인 [이름, 폭, 높이, 화소 x, 화소 y, z, 기울기]
  * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildLibertyParts(
-  { accent, barrel, decals, sights = accent, pins = 'dark', disc = 'body', screws = 'dark', extra = [] } = LIBERTY,
-) {
+export function buildLibertyParts({
+  accent, barrel, decals, sights = accent, foresight = sights, pins = 'dark', disc = 'body', screws = 'dark',
+  slide = 'body', gripBevel = 0.05, sheet = DECALS, extra = [],
+} = LIBERTY) {
   const parts = [
     ['frame', 'body', buildFrame(), 1],
     ['disc', disc, both((side) => screw(622, 193, side * (FRAME_HALF + 0.002), 0.084)), 1],
-    ['slide', 'body', buildSlide(), 1],
-    ['grip', 'grip', buildGrip(), 0.5],
+    ['slide', slide, buildSlide(), 1],
+    ['grip', 'grip', buildGrip(gripBevel), 0.5],
     ['dark', 'dark', [...buildDark(), ...both((side) => ring(622, 193, side * FRAME_HALF, 0.09, 0.008))], 0.4],
     ['chamber', 'chamber', [box(409, 105, 536, 154, SLIDE_HALF - 0.025, 0.03)], 0.5],
     ['magazine', 'lip', [slab([[128, 531], [292, 540], [293, 552], [286, 558], [136, 551], [129, 545]], 0.215, 0.02)], 0.4],
     ['pins', pins, buildPins(), 0.4],
-    ['screws', screws, buildGripScrews(), 0.4],
-    ['sights', sights, buildSights(), 0.4],
+    ...(screws ? [['screws', screws, buildGripScrews(), 0.4]] : []),
+    ['sights', sights, [buildRearSight()], 0.4],
+    ['foresight', foresight, [buildForesight()], 0.4],
     ['accents', accent, buildAccents(), 0.4],
     ['barrel', barrel, buildBarrel(), 0.4],
     ...extra,
@@ -201,7 +205,7 @@ export function buildLibertyParts(
   const plates = [...decals, ['caliber', 0.25, 0.0635, 474, 134, SLIDE_HALF - 0.023]];
   parts.push({
     name: 'decals',
-    geometry: mergeGeometries(plates.flatMap((plate) => place(DECALS, ...plate))).toNonIndexed(),
+    geometry: mergeGeometries(plates.flatMap((plate) => place(sheet, ...plate))).toNonIndexed(),
     material: { surface: 'decal' },
   });
   return parts;
@@ -286,6 +290,23 @@ export const buildPrideParts = () => buildLibertyParts({
   barrel: 'lip',
   screws: 'lip',
   decals: [['emblem', 0.29, 0.29, 988, 218, FRAME_HALF + 0.002]],
+});
+
+/** 세라프: 금빛 슬라이드에 덩굴무늬를 새기고, 손잡이에 수녀 그림을 붙인다 */
+export const buildSeraphParts = () => buildLibertyParts({
+  accent: 'dark',
+  barrel: 'copper',
+  foresight: 'copper',
+  screws: null,
+  slide: 'gold',
+  gripBevel: 0.02,
+  sheet: SERAPH_DECALS,
+  decals: [
+    ['emblem', 0.27, 0.27, 987, 218, FRAME_HALF + 0.002],
+    ['vine', 1.72, 0.1344, 806, 147, SLIDE_HALF + 0.002],
+    ['nun', 0.285, 0.74, 246, 391, GRIP_HALF + 0.002, 0.348],
+  ],
+  extra: [['grooves', 'dark', [box(214, 115, 358, 167, SLIDE_HALF + 0.003, 0.004)], 0.4]], // 미끄럼 방지 홈의 어두운 바닥
 });
 
 export async function writeLiberty(outputPath) {

@@ -17,6 +17,7 @@
     "make:kongou": "node scripts/make-kongou.mjs",
     "make:plan-b": "node scripts/make-plan-b.mjs",
     "make:pride": "node scripts/make-pride.mjs",
+    "make:seraph": "node scripts/make-seraph.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
