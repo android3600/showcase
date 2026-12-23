@@ -11,8 +11,8 @@ import { buildShigureTextures } from './shigure-textures.mjs';
 
 // 그림(400x200)에서 잰 화소 위치를 그대로 쓰고, 100화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 export const SCALE = 100;
-const X = (px) => (px - 203) / SCALE;
-const Y = (py) => (100 - py) / SCALE;
+export const X = (px) => (px - 203) / SCALE;
+export const Y = (py) => (100 - py) / SCALE;
 const BORE = 54; // 총열 중심의 높이(화소)
 const TUBE = 50; // 강철 통 중심의 높이(화소)
 const TUBE_RADIUS = 0.1;

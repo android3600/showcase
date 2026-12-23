@@ -85,6 +85,8 @@ import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scr
 import { BARREL_Y as ACHILLES_Y, buildAchillesParts } from '../scripts/make-achilles.mjs';
 import { buildAchillesXmod2Parts } from '../scripts/make-achilles-xmod2.mjs';
 import { buildWidowMakerParts } from '../scripts/make-widow-maker.mjs';
+import { BARREL_Y as COPPERHEAD_Y, buildCopperheadParts } from '../scripts/make-copperhead.mjs';
+import { buildPsalmParts } from '../scripts/make-psalm.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y) {
@@ -192,6 +194,8 @@ describe('총구', () => {
     ['오’파이브', buildOFiveParts, GRAD_Y],
     ['스파키', buildSparkyParts, GRAD_Y],
     ['보르자야', buildBorzayaParts, GRAD_Y],
+    ['코퍼헤드', buildCopperheadParts, COPPERHEAD_Y],
+    ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

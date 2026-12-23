@@ -105,6 +105,8 @@
     "make:o-five": "node scripts/make-o-five.mjs",
     "make:sparky": "node scripts/make-sparky.mjs",
     "make:borzaya": "node scripts/make-borzaya.mjs",
+    "make:copperhead": "node scripts/make-copperhead.mjs",
+    "make:psalm": "node scripts/make-psalm.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
