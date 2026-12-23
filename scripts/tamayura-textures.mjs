@@ -17,13 +17,20 @@ const GLYPHS = {
   m: 'M14 124 V16 L64 76 L114 16 V124',
   y: 'M14 16 L64 70 L114 16 M64 70 V124',
   u: 'M16 16 V96 Q16 124 44 124 H86 Q114 124 114 96 V16',
+  p: 'M16 124 V44 Q16 16 44 16 H86 Q114 16 114 46 Q114 76 86 76 H44',
+  i: 'M64 16 V124',
+  o: 'M44 16 H86 Q114 16 114 44 V96 Q114 124 86 124 H44 Q16 124 16 96 V44 Q16 16 44 16 Z',
+  n: 'M16 124 V44 Q16 16 44 16 H86 Q114 16 114 44 V124',
+  e: 'M114 16 H44 Q16 16 16 44 V96 Q16 124 44 124 H114 M16 70 H96',
+  h: 'M16 16 V124 M114 16 V124 M16 70 H114',
 };
 
-const word = (text, pitch, stretch) =>
+/** 획 글자로 쓴 낱말. pitch 는 글자 간격, stretch 는 가로 배율 */
+export const word = (text, pitch, stretch) =>
   [...text].map((c, i) => `<path transform="translate(${8 + i * pitch} 4) scale(${stretch} 1)" d="${GLYPHS[c]}"/>`).join('');
 
 /** 앞뒤로 고운 결이 난 매끈한 금속. tint 는 색, rough 는 거칠기 */
-async function satin(tint, metalness, rough, seed) {
+export async function satin(tint, metalness, rough, seed) {
   const size = 512;
   const scratch = await scuffs(size, 26, seed);
   return bake(size, size, 1, (x, y) => {
