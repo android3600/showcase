@@ -76,6 +76,8 @@
     "make:guillotine-xmod2": "node scripts/make-guillotine-xmod2.mjs",
     "make:dian": "node scripts/make-dian.mjs",
     "make:yinglong": "node scripts/make-yinglong.mjs",
+    "make:copperhead": "node scripts/make-copperhead.mjs",
+    "make:psalm": "node scripts/make-psalm.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

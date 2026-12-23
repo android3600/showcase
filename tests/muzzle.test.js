@@ -8,6 +8,7 @@ import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { BARREL_Y as COPPERHEAD_Y, buildCopperheadParts } from '../scripts/make-copperhead.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
 import { BARREL_Y as BURYA_BARREL_Y, buildBuryaParts } from '../scripts/make-burya.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -42,6 +43,7 @@ import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
+import { buildPsalmParts } from '../scripts/make-psalm.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
@@ -136,6 +138,8 @@ describe('총구', () => {
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
+    ['코퍼헤드', buildCopperheadParts, COPPERHEAD_Y],
+    ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

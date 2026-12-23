@@ -11,8 +11,8 @@ import { buildShigureTextures } from './shigure-textures.mjs';
 
 // 그림(400x200)에서 잰 화소 위치를 그대로 쓰고, 100화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 export const SCALE = 100;
-const X = (px) => (px - 203) / SCALE;
-const Y = (py) => (100 - py) / SCALE;
+export const X = (px) => (px - 203) / SCALE;
+export const Y = (py) => (100 - py) / SCALE;
 const BORE = 54; // 총열 중심의 높이(화소)
 const TUBE = 50; // 강철 통 중심의 높이(화소)
 const TUBE_RADIUS = 0.1;
@@ -61,7 +61,7 @@ export const bend = (points, count = 40) =>
  * @param {[number, number, number, number, number, number][]} stations
  *   뒤에서 앞으로 적은 [화소 x, 좌우 절반, 위 화소, 아래 화소, 위 모서리 반지름, 아래 모서리 반지름]
  */
-function loft(stations) {
+export function loft(stations) {
   const rings = stations.map(([px, half, top, bottom, upper, lower]) => {
     const corner = (sz, sy, r) => Array.from({ length: 7 }, (_, i) => {
       const angle = (i / 6) * (Math.PI / 2);
