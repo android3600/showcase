@@ -80,6 +80,9 @@
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
     "make:chesapeake": "node scripts/make-chesapeake.mjs",
     "make:pizdets": "node scripts/make-pizdets.mjs",
+    "make:ajax": "node scripts/make-ajax.mjs",
+    "make:moron-labe": "node scripts/make-moron-labe.mjs",
+    "make:pit-bull": "node scripts/make-pit-bull.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
