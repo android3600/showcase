@@ -44,6 +44,8 @@
     "make:yukimura": "node scripts/make-yukimura.mjs",
     "make:skippy": "node scripts/make-skippy.mjs",
     "make:genjiroh": "node scripts/make-genjiroh.mjs",
+    "make:nova": "node scripts/make-nova.mjs",
+    "make:doom-doom": "node scripts/make-doom-doom.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
