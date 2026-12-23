@@ -88,6 +88,10 @@ npm run dev
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
+| `npm run make:kyubi` | 쓰나미 큐비 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:kyubi-xmod2` | 큐비 X-MOD2 모델 다시 만들기 (큐비 변형, 청록 덮개와 구리 전선) |
+| `npm run make:hawk` | 호크 모델 다시 만들기 (큐비 변형, 흰 덮개와 주황 탄창) |
+| `npm run make:chinook` | 치누크 모델 다시 만들기 (큐비 변형, 붉은 칠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -217,3 +221,7 @@ npm run dev
 | `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `guillotine.glb` | 직접 제작 (`scripts/make-guillotine.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
+| `kyubi.glb` | 직접 제작 (`scripts/make-kyubi.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `kyubi-xmod2.glb` | 직접 제작 (`scripts/make-kyubi-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `hawk.glb` | 직접 제작 (`scripts/make-hawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `chinook.glb` | 직접 제작 (`scripts/make-chinook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |

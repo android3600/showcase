@@ -78,6 +78,10 @@
     "make:yinglong": "node scripts/make-yinglong.mjs",
     "make:shingen": "node scripts/make-shingen.mjs",
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
+    "make:kyubi": "node scripts/make-kyubi.mjs",
+    "make:kyubi-xmod2": "node scripts/make-kyubi-xmod2.mjs",
+    "make:hawk": "node scripts/make-hawk.mjs",
+    "make:chinook": "node scripts/make-chinook.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
