@@ -4,6 +4,7 @@ import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -13,6 +14,7 @@ import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
+import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
@@ -64,6 +66,8 @@ describe('총구', () => {
     ['카타훌라', buildCatahoulaParts, 480 / 540],
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
+    ['DR5 노바', buildNovaParts, 200 / 620],
+    ['둠 둠', buildDoomDoomParts, 200 / 620],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

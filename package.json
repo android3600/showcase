@@ -40,6 +40,8 @@
     "make:catahoula": "node scripts/make-catahoula.mjs",
     "make:chao": "node scripts/make-chao.mjs",
     "make:ogou": "node scripts/make-ogou.mjs",
+    "make:nova": "node scripts/make-nova.mjs",
+    "make:doom-doom": "node scripts/make-doom-doom.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
