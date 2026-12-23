@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { both, createShapes, decalPlane, finish, shade, writeModel } from './model-tools.mjs';
+import { both, createShapes, finish, shade, writeModel } from './model-tools.mjs';
 import { buildUnityTextures, DECALS } from './unity-textures.mjs';
 
 // 여섯 배로 키운 그림에서 잰 화소 위치를 그대로 쓰고, 520화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -19,23 +19,9 @@ const SLIDE_HALF = 0.2;
 const FRAME_HALF = 0.185;
 const GRIP_HALF = 0.235;
 
-const { tube, block, slab, screw } = createShapes(X, Y);
-
-/** 화소 범위로 만드는 상자 */
-const box = (left, top, right, bottom, halfDepth, radius) =>
-  block((X(left) + X(right)) / 2, (Y(top) + Y(bottom)) / 2, 0, X(right) - X(left), Y(top) - Y(bottom), 2 * halfDepth, radius);
-
-/** 앞에서 본 단면 [z, 화소 y] 을 앞뒤로 길게 뽑는다 */
-function rail(section, left, right, bevel = 0.012) {
-  const shape = new THREE.Shape(section.map(([z, py]) => new THREE.Vector2(-z, Y(py))));
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth: X(right) - X(left) - 2 * bevel,
-    bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 3,
-  });
-  g.rotateY(Math.PI / 2);
-  g.translate(X(left) + bevel, 0, 0);
-  return g;
-}
+/** 같은 몸체에 부품을 더하는 변형 모델도 이 도구를 쓴다 */
+export const shapes = createShapes(X, Y);
+const { tube, slab, screw, box, rail, ring, place } = shapes;
 
 /** 앞쪽 끝으로 갈수록 좁힌다 */
 function narrow(geometry, amount, middleY) {
@@ -47,16 +33,6 @@ function narrow(geometry, amount, middleY) {
   }
   return geometry;
 }
-
-/** 옆면에 붙는 고리 */
-function ring(px, py, z, radius, thickness) {
-  const g = new THREE.TorusGeometry(radius, thickness, 10, 36);
-  g.translate(X(px), Y(py), z);
-  return g;
-}
-
-/** 같은 몸체에 부품을 더하는 변형 모델이 쓰는 도구 */
-export const shapes = { X, Y, tube, block, slab, screw, box, rail, ring, place };
 
 /** 위쪽 모서리가 깎인 슬라이드 단면 */
 const slideSection = [
@@ -167,15 +143,6 @@ function buildDark() {
     tube([[1900, 0], [1900, 0.064], [1918, 0.064], [1918, 0]], Y(208)), // 총구 안쪽
     tube([[1900, 0], [1900, 0.05], [1919, 0.05], [1919, 0]], Y(345)), // 총구 아래 막대 끝
   ];
-}
-
-/** 옆면 좌우에 각인을 붙인다. 반대쪽도 글자가 뒤집히지 않는다 */
-function place(sheet, name, width, height, px, py, z) {
-  return both((side) => {
-    const g = decalPlane(sheet, name, width, height);
-    if (side < 0) g.rotateY(Math.PI);
-    return g.translate(X(px), Y(py), side * z);
-  });
 }
 
 function buildDecals(emblem) {

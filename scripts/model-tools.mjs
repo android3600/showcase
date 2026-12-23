@@ -54,7 +54,40 @@ export function createShapes(X, Y) {
     return g;
   }
 
-  return { tube, block, slab, screw };
+  /** 화소 범위로 만드는 상자 */
+  function box(left, top, right, bottom, halfDepth, radius) {
+    return block((X(left) + X(right)) / 2, (Y(top) + Y(bottom)) / 2, 0, X(right) - X(left), Y(top) - Y(bottom), 2 * halfDepth, radius);
+  }
+
+  /** 앞에서 본 단면 [z, 화소 y] 을 앞뒤로 길게 뽑는다 */
+  function rail(section, left, right, bevel = 0.012) {
+    const shape = new THREE.Shape(section.map(([z, py]) => new THREE.Vector2(-z, Y(py))));
+    const g = new THREE.ExtrudeGeometry(shape, {
+      depth: X(right) - X(left) - 2 * bevel,
+      bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 3,
+    });
+    g.rotateY(Math.PI / 2);
+    g.translate(X(left) + bevel, 0, 0);
+    return g;
+  }
+
+  /** 옆면에 붙는 고리 */
+  function ring(px, py, z, radius, thickness) {
+    const g = new THREE.TorusGeometry(radius, thickness, 10, 36);
+    g.translate(X(px), Y(py), z);
+    return g;
+  }
+
+  /** 옆면 좌우에 각인을 붙인다. 반대쪽도 글자가 뒤집히지 않는다 */
+  function place(sheet, name, width, height, px, py, z) {
+    return both((side) => {
+      const g = decalPlane(sheet, name, width, height);
+      if (side < 0) g.rotateY(Math.PI);
+      return g.translate(X(px), Y(py), side * z);
+    });
+  }
+
+  return { X, Y, tube, block, slab, screw, box, rail, ring, place };
 }
 
 /** 붙임 딱지: 딱지 모음(sheet)에서 name 자리를 펴 바른 판 */

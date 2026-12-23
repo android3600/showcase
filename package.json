@@ -13,6 +13,8 @@
     "make:unity": "node scripts/make-unity.mjs",
     "make:cheetah": "node scripts/make-cheetah.mjs",
     "make:majesty": "node scripts/make-majesty.mjs",
+    "make:liberty": "node scripts/make-liberty.mjs",
+    "make:kongou": "node scripts/make-kongou.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
