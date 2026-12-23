@@ -35,6 +35,8 @@
     "make:lizzie": "node scripts/make-lizzie.mjs",
     "make:tycon": "node scripts/make-tycon.mjs",
     "make:pariah": "node scripts/make-pariah.mjs",
+    "make:chao": "node scripts/make-chao.mjs",
+    "make:ogou": "node scripts/make-ogou.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

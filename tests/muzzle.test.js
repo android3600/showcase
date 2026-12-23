@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
+import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
@@ -11,6 +12,7 @@ import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
+import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
@@ -54,6 +56,8 @@ describe('총구', () => {
     ['오마하', buildOmahaParts, 560 / 540],
     ['리지', buildLizzieParts, 560 / 540],
     ['타이콘', buildTyconParts, 218 / 276],
+    ['차오', buildChaoParts, BARREL_Y],
+    ['오고우', buildOgouParts, BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
