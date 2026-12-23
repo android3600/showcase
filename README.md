@@ -193,6 +193,10 @@ npm run dev
 | `npm run make:nehan` | 네한 모델 다시 만들기 (투척 나이프) |
 | `npm run make:chefs-knife` | 셰프스 나이프 모델 다시 만들기 (투척 나이프) |
 | `npm run make:fang` | 팽 모델 다시 만들기 (투척 나이프) |
+| `npm run make:claw` | 클로 모델 다시 만들기 (테두리를 돋운 쇠판과 톱날) |
+| `npm run make:claw-xmod2` | 클로 X-MOD2 모델 다시 만들기 (클로와 같은 모양, 검붉은 칠과 금빛으로 닳은 테두리) |
+| `npm run make:tomahawk` | 토마호크 모델 다시 만들기 |
+| `npm run make:agaou` | 아가우 모델 다시 만들기 (토마호크 몸체에 축전지와 감은 줄, 파란 관) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -427,3 +431,7 @@ npm run dev
 | `nehan.glb` | 직접 제작 (`scripts/make-nehan.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `chefs-knife.glb` | 직접 제작 (`scripts/make-chefs-knife.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `fang.glb` | 직접 제작 (`scripts/make-fang.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `claw.glb` | 직접 제작 (`scripts/make-claw.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `claw-xmod2.glb` | 직접 제작 (`scripts/make-claw-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `tomahawk.glb` | 직접 제작 (`scripts/make-tomahawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 머리의 글자는 지어냄 |
+| `agaou.glb` | 직접 제작 (`scripts/make-agaou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이의 흰 무늬는 직접 그림 |
