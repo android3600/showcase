@@ -4,7 +4,7 @@ import { satin } from './tamayura-textures.mjs';
 import { bake, clamp, layered, mix, noise, smooth } from './texture-tools.mjs';
 
 /** 앞뒤로 결이 흐르는 칠 입힌 나무 */
-function lacquered(dark, light) {
+export function lacquered(dark, light) {
   const size = 1024;
   return bake(size, size, 1, (x, y) => {
     const [u, v] = [x / size, y / size];

@@ -43,6 +43,8 @@ import { buildPozharXmod2Parts } from '../scripts/make-pozhar-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
 import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
+import { buildOrderParts } from '../scripts/make-order.mjs';
+import { BARREL_Y as SATARA_Y, BARREL_Z as SATARA_Z, buildSataraParts } from '../scripts/make-satara.mjs';
 import { buildLaikaParts } from '../scripts/make-laika.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
@@ -226,6 +228,9 @@ describe('총구', () => {
     ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
     ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
+    ['로스토빅 DB-2 사타라 왼쪽 총열', buildSataraParts, SATARA_Y, -SATARA_Z],
+    ['로스토빅 DB-2 사타라 오른쪽 총열', buildSataraParts, SATARA_Y, SATARA_Z],
+    ['오더', buildOrderParts, SATARA_Y, SATARA_Z],
     ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
     ['알라바이', buildAlabaiParts, POZHAR_Y],
     ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],

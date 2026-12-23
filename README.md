@@ -94,6 +94,8 @@ npm run dev
 | `npm run make:sor22` | SOR-22 모델 다시 만들기 (파워 프리시전 라이플 몸체) |
 | `npm run make:igla` | 로스토빅 DB-4 이글라 모델 다시 만들기 (더블 배럴 샷건 몸체) |
 | `npm run make:sovereign` | 소베린 모델 다시 만들기 (이글라와 같은 모양, 붉은 나무와 쇠 띠) |
+| `npm run make:satara` | 로스토빅 DB-2 사타라 모델 다시 만들기 (이글라 개머리판, 전자석 세 덩어리를 단 총열) |
+| `npm run make:order` | 오더 모델 다시 만들기 (사타라와 같은 모양, 나무 개머리판과 놋쇠 총열) |
 | `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (워든과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
 | `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (워든과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
