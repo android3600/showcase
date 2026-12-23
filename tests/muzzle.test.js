@@ -43,6 +43,8 @@ import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
+import { BARREL_Y as SHINGEN_Y, buildShingenParts } from '../scripts/make-shingen.mjs';
+import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
@@ -116,6 +118,8 @@ describe('총구', () => {
     ['시구레', buildShigureParts, SHIGURE_Y],
     ['DS1 펄서', buildPulsarParts, PULSAR_BARREL_Y],
     ['버즈소', buildBuzzsawParts, PULSAR_BARREL_Y],
+    ['신겐', buildShingenParts, SHINGEN_Y],
+    ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

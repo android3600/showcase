@@ -76,6 +76,8 @@ npm run dev
 | `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:pulsar` | DS1 펄서 모델 다시 만들기 |
 | `npm run make:buzzsaw` | 버즈소 모델 다시 만들기 (펄서와 같은 모양, 청록과 황토색 얼룩무늬) |
+| `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
+| `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
