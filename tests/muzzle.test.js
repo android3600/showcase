@@ -38,6 +38,8 @@ import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
+import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
+import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
 import { buildLaikaParts } from '../scripts/make-laika.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
@@ -97,10 +99,10 @@ import { buildSidewinderParts } from '../scripts/make-sidewinder.mjs';
 import { buildYashaParts } from '../scripts/make-yasha.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
-function lookInto(parts, y) {
+function lookInto(parts, y, z = 0.003) {
   const front = Math.max(...parts.map(({ geometry }) =>
     new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position')).max.x));
-  const ray = new THREE.Raycaster(new THREE.Vector3(front + 1, y, 0.003), new THREE.Vector3(-1, 0, 0));
+  const ray = new THREE.Raycaster(new THREE.Vector3(front + 1, y, z), new THREE.Vector3(-1, 0, 0));
   const hits = parts.flatMap(({ name, geometry }) =>
     ray.intersectObject(new THREE.Mesh(geometry)).map(({ distance }) => ({ name, depth: distance - 1 })));
   return hits.sort((a, b) => a.depth - b.depth)[0];
@@ -212,8 +214,11 @@ describe('총구', () => {
     ['쓰나미 라세츠', buildRasetsuParts, RASETSU_Y],
     ['쓰나미 아슈라', buildAshuraParts, ASHURA_Y],
     ['야샤', buildYashaParts, ASHURA_Y],
-  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
-    const hit = lookInto(build(), y);
+    ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
+    ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
+    ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
+  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
+    const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
     expect(hit.depth).toBeGreaterThan(0.06);
   }, 20000); // 모델 만들기가 느린 배포 서버에서도 제한 시간을 넘기지 않게 한다
