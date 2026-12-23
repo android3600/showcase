@@ -33,6 +33,9 @@
     "make:chaos": "node scripts/make-chaos.mjs",
     "make:omaha": "node scripts/make-omaha.mjs",
     "make:lizzie": "node scripts/make-lizzie.mjs",
+    "make:tycon": "node scripts/make-tycon.mjs",
+    "make:pariah": "node scripts/make-pariah.mjs",
+    "make:scorch": "node scripts/make-scorch.mjs",
     "make:grit": "node scripts/make-grit.mjs",
     "make:catahoula": "node scripts/make-catahoula.mjs",
     "optimize": "node scripts/optimize.mjs"
