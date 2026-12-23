@@ -6,7 +6,7 @@ import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tool
 const SIZE = 1024;
 
 /** 오래 굴린 차의 칠: 얼룩, 잔 긁힘, 군데군데 벗겨진 자리 */
-async function paint({ tint, under, rough, metal, chips, seed }) {
+export async function paint({ tint, under, rough, metal, chips, seed, grime = 0.3 }) {
   const scratch = await scuffs(SIZE, 46, seed);
   return bake(SIZE, SIZE, 0.8, (x, y) => {
     const [u, v] = [x / SIZE, y / SIZE];
@@ -14,7 +14,7 @@ async function paint({ tint, under, rough, metal, chips, seed }) {
     const [blotch, stain, fine] = [cloud(4, 5, 10), cloud(9, 4, 40), cloud(70, 2, 80)];
     const chip = chips * smooth(cloud(34, 4, 120) + 0.2 * (fine - 0.5), 0.775, 0.8);
     const line = scratch(x, y) * smooth(stain, 0.4, 0.6);
-    const dirt = 0.3 * smooth(stain, 0.52, 0.78);
+    const dirt = grime * smooth(stain, 0.52, 0.78);
     const tone = 0.86 + 0.28 * blotch + 0.05 * (fine - 0.5);
     return {
       color: tint.map((c, k) => mix(mix(c * tone, under[k], Math.max(chip, 0.45 * line)), [0.13, 0.085, 0.05][k], dirt)),
@@ -37,7 +37,7 @@ const mesh = () => bake(512, 512, 2.2, (x, y) => {
 });
 
 /** 옆면에 잔 골이 난 타이어 고무 */
-const rubber = () => bake(512, 512, 1.4, (x, y) => {
+export const rubber = () => bake(512, 512, 1.4, (x, y) => {
   const [u, v] = [x / 512, y / 512];
   const dust = layered(u * 8, v * 8, 4, 8, 8);
   const grain = noise(u * 120, v * 120, 120, 120);
@@ -45,13 +45,13 @@ const rubber = () => bake(512, 512, 1.4, (x, y) => {
 });
 
 /** 옅게 먼지가 앉은 유리 */
-const pane = () => bake(512, 512, 0, (x, y) => {
+export const pane = (color = [0.012, 0.015, 0.018]) => bake(512, 512, 0, (x, y) => {
   const dust = layered((x / 512) * 3, (y / 512) * 3, 5, 3, 3);
-  return { color: [0.012, 0.015, 0.018], ao: 1, roughness: 0.07 + 0.14 * dust, metalness: 0, height: 0 };
+  return { color, ao: 1, roughness: 0.07 + 0.14 * dust, metalness: 0, height: 0 };
 });
 
 /** 켜진 등. 골이 진 렌즈 뒤에서 빛이 난다 */
-async function lamp(color, level, body = 0.5) {
+export async function lamp(color, level, body = 0.5) {
   const base = await bake(256, 256, 1.6, (x, y) => ({
     color: color.map((c) => 0.04 + body * c), ao: 1, roughness: 0.2, metalness: 0,
     height: 0.6 * Math.abs(Math.sin((x / 256) * 16 * Math.PI)) + 0.2 * Math.abs(Math.sin((y / 256) * 8 * Math.PI)),
@@ -89,7 +89,7 @@ function drawDecals() {
 }
 
 /** 작은 부품의 질감은 줄여서 파일 크기를 아낀다 */
-async function shrink(images) {
+export async function shrink(images) {
   const small = Object.entries(images).map(async ([name, image]) => [name, await sharp(image).resize(448, 448).webp({ quality: 86, smartSubsample: true }).toBuffer()]);
   return Object.fromEntries(await Promise.all(small));
 }

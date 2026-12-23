@@ -198,6 +198,7 @@ npm run dev
 | `npm run make:tomahawk` | 토마호크 모델 다시 만들기 |
 | `npm run make:agaou` | 아가우 모델 다시 만들기 (토마호크 몸체에 축전지와 감은 줄, 파란 관) |
 | `npm run make:maimai` | 마이마이 모델 다시 만들기 (첫 자동차) |
+| `npm run make:maimai-p126` | 마이마이 P126 모델 다시 만들기 (마이마이와 같은 윗몸에 다른 범퍼, 전조등, 휠, 실내) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -437,3 +438,4 @@ npm run dev
 | `tomahawk.glb` | 직접 제작 (`scripts/make-tomahawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 머리의 글자는 지어냄 |
 | `agaou.glb` | 직접 제작 (`scripts/make-agaou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이의 흰 무늬는 직접 그림 |
 | `maimai.glb` | 직접 제작 (`scripts/make-maimai.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 로고와 번호판, 스티커는 직접 그림 |
+| `maimai-p126.glb` | 직접 제작 (`scripts/make-maimai-p126.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 로고와 번호판, 스티커는 직접 그림. 뒷면은 지어냄 |
