@@ -38,12 +38,14 @@ import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
+import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -113,11 +115,14 @@ describe('총구', () => {
     ['동무의 망치', buildHammerParts, BURYA_BARREL_Y],
     ['라이카', buildLaikaParts, BURYA_BARREL_Y],
     ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
+    ['시구레', buildShigureParts, SHIGURE_Y],
+    ['DS1 펄서', buildPulsarParts, PULSAR_BARREL_Y],
+    ['버즈소', buildBuzzsawParts, PULSAR_BARREL_Y],
     ['버짓 암즈 기요틴', buildGuillotineParts, GUILLOTINE_Y],
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
     expect(hit.depth).toBeGreaterThan(0.06);
-  });
+  }, 20000); // 모델 만들기가 느린 배포 서버에서도 제한 시간을 넘기지 않게 한다
 });
