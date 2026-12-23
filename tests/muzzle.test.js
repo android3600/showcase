@@ -3,8 +3,11 @@ import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
+import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
+import { buildKappaParts } from '../scripts/make-kappa.mjs';
+import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
@@ -60,6 +63,9 @@ describe('총구', () => {
     ['연소', buildScorchParts, 52.5 / 80],
     ['HA-4 그리트', buildGritParts, 480 / 540],
     ['카타훌라', buildCatahoulaParts, 480 / 540],
+    ['쓰나미 카파', buildKappaParts, 95 / 900],
+    ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
+    ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

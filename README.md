@@ -48,6 +48,9 @@ npm run dev
 | `npm run make:scorch` | 연소 모델 다시 만들기 |
 | `npm run make:grit` | HA-4 그리트 모델 다시 만들기 |
 | `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
+| `npm run make:kappa` | 쓰나미 카파 모델 다시 만들기 |
+| `npm run make:kappa-xmod2` | 카파 X-MOD2 모델 다시 만들기 (카파 몸체에 큰 총구 덮개, 주황색 등판) |
+| `npm run make:crime-stopper` | 크라임 스토퍼 모델 다시 만들기 (카파와 같은 모양, 붉은 덮개와 검은 등판) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -144,3 +147,6 @@ npm run dev
 | `scorch.glb` | 직접 제작 (`scripts/make-scorch.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 카드 그림과 장식도 직접 그림 |
 | `grit.glb` | 직접 제작 (`scripts/make-grit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
 | `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
+| `kappa.glb` | 직접 제작 (`scripts/make-kappa.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
+| `kappa-xmod2.glb` | 직접 제작 (`scripts/make-kappa-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
+| `crime-stopper.glb` | 직접 제작 (`scripts/make-crime-stopper.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |

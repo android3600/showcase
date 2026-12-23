@@ -38,6 +38,9 @@
     "make:scorch": "node scripts/make-scorch.mjs",
     "make:grit": "node scripts/make-grit.mjs",
     "make:catahoula": "node scripts/make-catahoula.mjs",
+    "make:kappa": "node scripts/make-kappa.mjs",
+    "make:kappa-xmod2": "node scripts/make-kappa-xmod2.mjs",
+    "make:crime-stopper": "node scripts/make-crime-stopper.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
