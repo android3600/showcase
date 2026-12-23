@@ -148,6 +148,8 @@
     "make:murphys-law": "node scripts/make-murphys-law.mjs",
     "make:cottonmouth": "node scripts/make-cottonmouth.mjs",
     "make:iconic-crowbar": "node scripts/make-iconic-crowbar.mjs",
+    "make:cut-o-matic": "node scripts/make-cut-o-matic.mjs",
+    "make:cut-o-matic-xmod2": "node scripts/make-cut-o-matic-xmod2.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
