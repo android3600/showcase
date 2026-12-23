@@ -22,6 +22,8 @@ import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { BARREL_Y as EREBUS_Y, buildErebusParts } from '../scripts/make-erebus.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
+import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
+import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -130,6 +132,8 @@ describe('총구', () => {
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],
     ['아라사카 센코 LX', buildSenkoParts, SENKO_Y],
     ['라이쥬', buildRaijuParts, SENKO_Y],
+    ['버짓 암즈 기요틴', buildGuillotineParts, GUILLOTINE_Y],
+    ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
