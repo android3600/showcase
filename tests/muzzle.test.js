@@ -5,6 +5,7 @@ import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
+import { buildCarmenParts } from '../scripts/make-carmen.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
@@ -55,6 +56,8 @@ import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs'
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
+import { BARREL_Y as UMBRA_Y, buildUmbraParts } from '../scripts/make-umbra.mjs';
+import { buildUmbraXmod2Parts } from '../scripts/make-umbra-xmod2.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
@@ -136,6 +139,9 @@ describe('총구', () => {
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
+    ['DA8 움브라', buildUmbraParts, UMBRA_Y],
+    ['움브라 X-MOD2', buildUmbraXmod2Parts, UMBRA_Y],
+    ['카르멘', buildCarmenParts, UMBRA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
