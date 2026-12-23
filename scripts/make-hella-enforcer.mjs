@@ -73,10 +73,12 @@ const buildArmorPipes = () => withTwin([
   ...[[-1.62, 0.82], [1.62, 0.8], [1.95, 0.8]].map(([x, y]) => boxAt(x, y, 0.94, 0.09, 0.035, 0.14)), boxAt(-1.17, 0.42, 0.94, 0.05, 0.09, 0.12), boxAt(1.2, 0.45, 0.95, 0.07, 0.09, 0.14),
 ]);
 const ARMOR_BOLTS = [[2.0, 0.765], [1.81, 0.765], [1.615, 0.765], [2.055, 0.53], [1.82, 0.53], [1.585, 0.53], [2.0, 0.44, 1], [1.81, 0.44, 1], [1.615, 0.44, 1], [2.27, 0.475], [2.11, 0.475], [1.52, 0.475], [1.32, 0.475], [1.895, 0.18, 1], [1.655, 0.18, 1]];
+/** 등 상자를 떼어 낸 받침의 자리 */
+const BRACKETS = [[-1.76, 0.855], [-1.5, 0.87], [1.68, 0.89], [1.93, 0.875]];
 const PANEL_X = [[1.02, 0.77], [0.755, 0.485], [0.47, 0.19]];
 /** 앞문의 경찰 판: 얇은 판에서 앞쪽이 두껍게 튀어나온 상자가 된다 */
 const DOOR_BOX = [[-0.385, 0.985], [-1.0, 0.955], [-1.01, 0.84], [-0.88, 0.755], [-0.56, 0.755], [-0.385, 0.875]];
-const buildArmor = () => withTwin([
+const buildArmor = ({ police }) => withTwin([
   slab(ARMOR, SIDE - 0.02, 0.035), slab([[1.545, 0.15], [2.04, 0.15], [2.04, 0.49], [1.545, 0.49]], SIDE + 0.008, 0.018),
   ...[[1.26, 1.5], [2.09, 2.25]].map(([a, b]) => slab([[a, 0.15], [b, 0.15], [b, 0.5], [a, 0.5]], SIDE + 0.006, 0.014)),
   ...[1.38, 2.17].flatMap((x) => [0.24, 0.435].map((y) => boxAt(x, y, SIDE + 0.018, 0.075, 0.034, 0.012, 0.004))),
@@ -84,18 +86,20 @@ const buildArmor = () => withTwin([
   ...PANEL_X.map(([a, b], i) => wrap(body.side, [[b, 1.035], [a + (i ? 0 : 0.1), 1.035], [a + (i ? 0 : -0.085), 1.342], [b, 1.342]], { lift: 0.03, depth: 0.045, bevel: 0.006, detail: 0.1 })),
   wrap(body.side, [[0.18, 0.985], [1.145, 0.985], [1.12, 1.05], [0.18, 1.05]], { lift: 0.04, depth: 0.05, bevel: 0.006, detail: 0.1 }),
   ...PANEL_X.map(([a, b]) => attach(body.side, (a + b) / 2, 1.23, box(0.11, 0.05, 0.02, 0.01).translate(0, 0, 0.03))),
-  wrap(body.side, [[0.145, 0.88], [0.14, 0.975], [-0.4, 0.99], [-0.4, 0.88]], { lift: 0.022, depth: 0.03, bevel: 0.004, detail: 0.1 }),
-  slab(DOOR_BOX, 0.89, 0.15, 0.022), slab([[-0.45, 0.94], [-0.92, 0.925], [-0.92, 0.85], [-0.45, 0.85]], 1.03, 0.025),
-  // 바퀴 위의 작은 등 상자
-  ...[[-1.72, 0.885], [1.9, 0.905]].map(([x, y]) => lampBox(x, y)),
+  // 앞문의 경찰 판과 바퀴 위의 작은 등 상자. 경찰차가 아니면 등 상자를 떼어 낸 받침만 남는다
+  ...(police ? [
+    wrap(body.side, [[0.145, 0.88], [0.14, 0.975], [-0.4, 0.99], [-0.4, 0.88]], { lift: 0.022, depth: 0.03, bevel: 0.004, detail: 0.1 }),
+    slab(DOOR_BOX, 0.89, 0.15, 0.022), slab([[-0.45, 0.94], [-0.92, 0.925], [-0.92, 0.85], [-0.45, 0.85]], 1.03, 0.025),
+    ...[[-1.72, 0.885], [1.9, 0.905]].map(([x, y]) => lampBox(x, y)),
+  ] : BRACKETS.map(([x, y]) => attach(body.side, x, y, box(0.075, 0.11, 0.014, 0.004).translate(0, 0, 0.006)))),
 ]);
 /** 앞뒤 펜더에 붙은 등 상자의 자리 */
 function lampBox(x, y) { return boxAt(x, y, 0.965, 0.34, 0.07, 0.07, 0.008); }
 
-const buildBolts = () => withTwin([
+const buildBolts = ({ police }) => withTwin([
   ...ARMOR_BOLTS.map(([x, y, raised = 0]) => hexBolt(x, y, SIDE + 0.024 + raised * 0.008)),
   ...PANEL_X.flatMap(([a, b]) => [0.25, 0.75].map((t) => attach(body.side, THREE.MathUtils.lerp(a, b, t), 1.018, hexBolt(0, 0, 0.044, 0.01)))),
-  ...[-0.5, -0.86].map((x) => hexBolt(x, 0.8, 1.043, 0.011)),
+  ...(police ? [-0.5, -0.86].map((x) => hexBolt(x, 0.8, 1.043, 0.011)) : BRACKETS.flatMap(([x, y]) => [-1, 1].map((side) => attach(body.side, x + side * 0.018, y + 0.03, hexBolt(0, 0, 0.016, 0.009))))),
 ]);
 /** 앞문 창틀. 지붕 옆 판과 겹치는 자리에서 칠이 섞여 보이지 않게 문 색으로 한 겹 덮는다 */
 const buildWindowSurround = () => withTwin([
@@ -171,9 +175,9 @@ function wedge([a, b], w, h) {
   return g.translate(BAR.x, BAR.y, b);
 }
 const lensCells = (kind) => sirenCells(kind).map((cell) => wedge(cell, 0.105, 0.05));
-const buildSirenCase = () => [
-  ...sirenCells('case').map((cell) => wedge(cell, 0.115, 0.064)), boxAt(BAR.x, 1.464, 0, 0.2, 0.028, 1.2, 0.008),
-  ...withTwin([boxAt(BAR.x, 1.44, 0.42, 0.13, 0.06, 0.09), boxAt(-0.31, 1.455, 0.36, 0.12, 0.05, 0.06), boxAt(-0.31, 1.47, 0.55, 0.13, 0.05, 0.13, 0.015)]), boxAt(-0.31, 1.468, 0, 0.12, 0.05, 0.06),
+const buildSirenCase = ({ police }) => [
+  ...(police ? [...sirenCells('case').map((cell) => wedge(cell, 0.115, 0.064)), boxAt(BAR.x, 1.464, 0, 0.2, 0.028, 1.2, 0.008)] : []),
+  ...withTwin([...(police ? [boxAt(BAR.x, 1.44, 0.42, 0.13, 0.06, 0.09)] : []), boxAt(-0.31, 1.455, 0.36, 0.12, 0.05, 0.06), boxAt(-0.31, 1.47, 0.55, 0.13, 0.05, 0.13, 0.015)]), boxAt(-0.31, 1.468, 0, 0.12, 0.05, 0.06),
 ];
 /** 경광등을 감싸는 가는 철사 */
 const buildCage = () => ['blue', 'red'].flatMap((kind) => sirenCells(kind)).flatMap(([a, b]) => {
@@ -185,7 +189,7 @@ const buildCage = () => ['blue', 'red'].flatMap((kind) => sirenCells(kind)).flat
   });
 });
 const TORCH = 1.63;
-const buildRoofRack = () => [
+const buildRoofRack = ({ police }) => [
   boxAt(-0.31, 1.475, 0, 0.09, 0.03, 1.14),
   ...withTwin([
     // 바깥 가로대와 뒤로 흘러내리는 다리
@@ -196,7 +200,8 @@ const buildRoofRack = () => [
     beam([1.0, 1.455, 0.56], [1.0, 1.45, 0.16], 0.03, 0.035), beam([1.0, 1.45, 0.17], [0.95, 1.45, 0.06], 0.03, 0.035),
   ]),
   beam([0.95, 1.45, 0.07], [0.95, 1.45, -0.07], 0.03, 0.035), boxAt(0.95, 1.435, 0, 0.12, 0.03, 0.12), boxAt(0.95, 1.46, 0.035, 0.06, 0.05, 0.03), boxAt(0.95, 1.46, -0.035, 0.06, 0.05, 0.03),
-  beam([0.7, 1.468, 0], [0.12, 1.478, 0], 0.09, 0.035), boxAt(0.18, 1.53, 0, 0.16, 0.1, 0.05), boxAt(0.18, 1.6, 0, 0.12, 0.05, 0.17, 0.02),
+  beam([0.7, 1.468, 0], [0.12, 1.478, 0], 0.09, 0.035),
+  ...(police ? [boxAt(0.18, 1.53, 0, 0.16, 0.1, 0.05), boxAt(0.18, 1.6, 0, 0.12, 0.05, 0.17, 0.02)] : []),
 ];
 /** 앞을 보는 둥근 등 통. 앞끝이 (x, y, z) 이다 */
 function torch(x, y, z, radius, length) {
@@ -235,10 +240,9 @@ const buildRubber = () => withTwin(POSTS.map(([x, z, w]) => boxAt(x + 0.058, 0.3
 
 const WORK_LAMPS = [0.215, 0.105, -0.105, -0.215];
 /** 희게 켜진 등: 앞 범퍼의 작업등, 펜더 등, 탐조등 둘 */
-const buildLights = () => [
+const buildLights = ({ police }) => [
   ...WORK_LAMPS.map((z) => boxAt(-2.812, 0.765, z, 0.014, 0.036, 0.082, 0.005)),
-  ...withTwin([[-1.65, 0.885], [1.83, 0.905]].map(([x, y]) => boxAt(x, y, 1.0, 0.09, 0.036, 0.008, 0.003))),
-  torchLens(-0.1, TORCH, 0, 0.05), torchLens(...SPOT, 0.082),
+  ...(police ? [...withTwin([[-1.65, 0.885], [1.83, 0.905]].map(([x, y]) => boxAt(x, y, 1.0, 0.09, 0.036, 0.008, 0.003))), torchLens(-0.1, TORCH, 0, 0.05), torchLens(...SPOT, 0.082)] : []),
 ];
 const buildWorkBar = () => [
   boxAt(-2.775, 0.765, 0, 0.055, 0.065, 0.57), ...WORK_LAMPS.map((z) => boxAt(-2.8, 0.765, z, 0.02, 0.052, 0.1, 0.006)), boxAt(-2.803, 0.765, 0, 0.014, 0.03, 0.075, 0.004),
@@ -273,39 +277,52 @@ const onSides = (name, x, y, z, w, h) => [decalPlane(SHEET, name, w, h).translat
 const onWindows = (name, x, y, w, h, lift) => [sticker(body.side, name, x, y, w, h, lift), sticker(body.right, name, -x, y, w, h, lift)];
 const behind = (name, x, y, z, w, h) => decalPlane(SHEET, name, w, h).rotateY(Math.PI / 2).translate(x, y, z).toNonIndexed();
 
-const buildBadges = () => [
+/** 경찰차가 아니어도 붙어 있는 표시: 표시창 번호, 장갑판과 옆창 판의 주의 딱지 */
+const buildMarks = () => [
   sticker(body.top, 'unit', -0.475, noseAt(0.672), 0.085, 0.024, 0.0245), sticker(body.top, 'unit', 0.5, tailAt(0.872), 0.115, 0.0366, 0.0155, Math.PI),
+  ...onSides('warning', 1.8, 0.33, SIDE + 0.0275, 0.075, 0.0225), ...onWindows('stand-clear', 0.33, 1.3, 0.17, 0.047, 0.0315), ...onWindows('caution', 0.33, 1.1, 0.07, 0.026, 0.0315),
+];
+const buildPoliceMarks = () => [
   print('trunk', rect(-0.6, 0.6, topAt(1.8), topAt(2.34)), (x, z) => [(0.6 - z) / 1.2, (x - 1.78) / 0.58]),
   print('roof-code', rect(-0.42, 0.42, topAt(0.1), topAt(0.87)), (x, z) => [(0.87 - x) / 0.84, (0.42 - z) / 0.84]),
-  ...onSides('police', 1.81, 0.655, SIDE + 0.0165, 0.33, 0.066), ...onSides('stand-clear', 1.79, 0.245, SIDE + 0.0275, 0.23, 0.064), ...onSides('shield', 2.175, 0.335, SIDE + 0.0215, 0.09, 0.106), ...onSides('warning', 1.8, 0.33, SIDE + 0.0275, 0.075, 0.0225),
-  ...onWindows('stand-clear', 0.33, 1.3, 0.17, 0.047, 0.0315), ...onWindows('caution', 0.33, 1.1, 0.07, 0.026, 0.0315), ...onWindows('police', -0.09, 0.932, 0.24, 0.048, 0.0235), ...onWindows('shield', -0.27, 0.932, 0.045, 0.053, 0.0235),
+  ...onSides('police', 1.81, 0.655, SIDE + 0.0165, 0.33, 0.066), ...onSides('stand-clear', 1.79, 0.245, SIDE + 0.0275, 0.23, 0.064), ...onSides('shield', 2.175, 0.335, SIDE + 0.0215, 0.09, 0.106),
+  ...onWindows('police', -0.09, 0.932, 0.24, 0.048, 0.0235), ...onWindows('shield', -0.27, 0.932, 0.045, 0.053, 0.0235),
   ...onSides('caution', -0.7, 0.8, 1.0415, 0.07, 0.026),
   behind('stand-clear', 2.7065, 0.44, 0, 0.3, 0.083),
 ];
 
-export const LOOK = {
-  wheels: steelDiscs,
-  paint: { doors: 'doors', mirrors: 'doors' }, dust: { strength: 0.6, tint: [0.62, 0.48, 0.36] },
-  trim: {
-    ...VOYAGE.trim, gadget: 0.115, hose: [[-2.74, 0.5, -0.12], [-2.8, 0.49, -0.12], [-2.81, 0.43, -0.11], [-2.81, 0.35, -0.08], [-2.79, 0.31, 0.0]],
-    trunkWell: false, roofGear: () => [], badges: buildBadges,
-  },
-  swap: {
-    headlight: VOYAGE.swap.headlight, taillights: VOYAGE.swap.taillights, reverse: VOYAGE.swap.reverse, 'tail-ribs': VOYAGE.swap['tail-ribs'],
-    mirrors: buildMirrors, 'front-doors': (list) => [...list, ...buildWindowSurround()],
-    handles: (list) => list.slice(0, 4), // 뒷문 손잡이는 바람구멍 판이 덮는다
-    black: (list) => [...list, ...buildVentSlots(), ...buildRubber(), ...buildWorkBar()],
-  },
-  extra: () => [
-    ...VOYAGE.extra().filter(([name]) => name === 'tail-panel'),
-    ['guard-plates', 'steel', buildGuardPlates()], ['guard-pipes', 'bar', buildGuardPipes()],
-    ['clamps', 'steel', withTwin(grip(-2.24, 1.005, 0.333, roofY(-2.24, 0.333)))],
-    ['armor-pipes', 'bar', buildArmorPipes()], ['armor', 'armor', buildArmor()], ['bolts', 'bolt', buildBolts()], ['vent-plates', 'handle', buildVentPlate()],
-    ['mesh', 'armor', [mesh(WINDSHIELD), mesh(BACKLIGHT)]], ['mesh-frames', 'armor', [...meshFrame(WINDSHIELD), ...meshFrame(BACKLIGHT)]],
-    ['siren-case', 'black', buildSirenCase()], ['siren-red', 'siren-red', lensCells('red')], ['siren-blue', 'siren-blue', lensCells('blue')], ['siren-cage', 'bolt', buildCage()],
-    ['roof-rack', 'steel', buildRoofRack()], ['spotlights', 'armor', [torch(-0.1, TORCH, 0, 0.05, 0.42), ...buildSpotlight()]],
-    ['rear-pipes', 'bar', buildRearPipes()], ['rear-blocks', 'armor', buildRearBlocks()], ['lights', 'white', buildLights()],
-  ],
-};
+/**
+ * 인포서와 그 변형의 모양
+ * @param {{ police?: boolean, vents?: boolean, badges?: () => THREE.BufferGeometry[] } & Parameters<typeof runHella>[3]} [options]
+ *   police 는 경광등, 탐조등, 앞문의 경찰 판, 등 상자, 글자를 달지, vents 는 뒷문 손잡이를 바람구멍 판으로 덮을지, badges 는 그 차에만 붙는 표시
+ */
+export function enforcerLook({ police = true, vents = true, badges = () => [], wheels = steelDiscs, ...look } = {}) {
+  const kit = { police };
+  return {
+    wheels, ...look,
+    trim: {
+      ...VOYAGE.trim, gadget: 0.115, hose: [[-2.74, 0.5, -0.12], [-2.8, 0.49, -0.12], [-2.81, 0.43, -0.11], [-2.81, 0.35, -0.08], [-2.79, 0.31, 0.0]],
+      trunkWell: false, roofGear: () => [], badges: () => [...buildMarks(), ...(police ? buildPoliceMarks() : []), ...badges()],
+    },
+    swap: {
+      headlight: VOYAGE.swap.headlight, taillights: VOYAGE.swap.taillights, reverse: VOYAGE.swap.reverse, 'tail-ribs': VOYAGE.swap['tail-ribs'],
+      ...(police ? { mirrors: buildMirrors, 'front-doors': (list) => [...list, ...buildWindowSurround()] } : {}),
+      handles: (list) => (vents ? list.slice(0, 4) : list), // 뒷문 손잡이는 바람구멍 판이 덮는다
+      black: (list) => [...list, ...(vents ? buildVentSlots() : []), ...buildRubber(), ...buildWorkBar()],
+    },
+    extra: () => [
+      ...VOYAGE.extra().filter(([name]) => name === 'tail-panel'),
+      ['guard-plates', 'steel', buildGuardPlates()], ['guard-pipes', 'bar', buildGuardPipes()],
+      ['clamps', 'steel', withTwin(grip(-2.24, 1.005, 0.333, roofY(-2.24, 0.333)))],
+      ['armor-pipes', 'bar', buildArmorPipes()], ['armor', 'armor', buildArmor(kit)], ['bolts', 'bolt', buildBolts(kit)], ...(vents ? [['vent-plates', 'handle', buildVentPlate()]] : []),
+      ['mesh', 'armor', [mesh(WINDSHIELD), mesh(BACKLIGHT)]], ['mesh-frames', 'armor', [...meshFrame(WINDSHIELD), ...meshFrame(BACKLIGHT)]],
+      ['siren-case', 'black', buildSirenCase(kit)],
+      ...(police ? [['siren-red', 'siren-red', lensCells('red')], ['siren-blue', 'siren-blue', lensCells('blue')], ['siren-cage', 'bolt', buildCage()]] : []),
+      ['roof-rack', 'steel', buildRoofRack(kit)], ...(police ? [['spotlights', 'armor', [torch(-0.1, TORCH, 0, 0.05, 0.42), ...buildSpotlight()]]] : []),
+      ['rear-pipes', 'bar', buildRearPipes()], ['rear-blocks', 'armor', buildRearBlocks()], ['lights', 'white', buildLights(kit)],
+    ],
+  };
+}
+export const LOOK = enforcerLook({ paint: { doors: 'doors', mirrors: 'doors' }, dust: { strength: 0.6, tint: [0.62, 0.48, 0.36] } });
 
 await runHella(import.meta.url, 'hella-enforcer', buildEnforcerTextures, LOOK);

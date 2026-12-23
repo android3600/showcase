@@ -193,6 +193,8 @@
     "make:hella-v": "node scripts/make-hella-v.mjs",
     "make:hella-voyage": "node scripts/make-hella-voyage.mjs",
     "make:hella-enforcer": "node scripts/make-hella-enforcer.mjs",
+    "make:hella-barghest": "node scripts/make-hella-barghest.mjs",
+    "make:hella-death-race": "node scripts/make-hella-death-race.mjs",
     "make:hella-6th-street": "node scripts/make-hella-6th-street.mjs",
     "make:hella-combat-cab": "node scripts/make-hella-combat-cab.mjs",
     "make:hella-scavenger": "node scripts/make-hella-scavenger.mjs",

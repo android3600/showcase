@@ -7,6 +7,8 @@ import { LOOK as SCAVENGER } from '../scripts/make-hella-scavenger.mjs';
 import { LOOK as V } from '../scripts/make-hella-v.mjs';
 import { LOOK as VOYAGE } from '../scripts/make-hella-voyage.mjs';
 import { LOOK as ENFORCER } from '../scripts/make-hella-enforcer.mjs';
+import { LOOK as BARGHEST } from '../scripts/make-hella-barghest.mjs';
+import { LOOK as DEATH_RACE } from '../scripts/make-hella-death-race.mjs';
 
 const material = new THREE.MeshBasicMaterial();
 const SEE_THROUGH = ['glass', 'lens', 'livery', 'decals'];
@@ -111,6 +113,21 @@ describe('아처 헬라', () => {
     expect(enforcer.left(2.15, 0.64)).toBe('armor');
     for (const { geometry } of enforcer.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
     expect(enforcer.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(320000);
+  }, 60000);
+
+  it('바게스트와 데스레이스는 인포서의 장갑을 그대로 두르고 경광등과 경찰 판이 없다', () => {
+    const [barghest, race] = [BARGHEST, DEATH_RACE].map(inspect);
+    for (const car of [barghest, race]) {
+      const names = car.parts.map(({ name }) => name);
+      for (const gone of ['siren-red', 'siren-blue', 'siren-cage', 'spotlights']) expect(names).not.toContain(gone);
+      expect([car.front(0.5, 0.335), car.back(0.84, 0)]).toEqual(['guard-plates', 'rear-pipes']);
+      // 경찰 판이 있던 자리에 앞문이 보인다
+      for (const look of [car.left, car.right]) expect([look(WHEELS[1], AXLE), look(0.63, 1.15), look(-0.7, 0.83)]).toEqual(['armor', 'armor', 'front-doors']);
+      for (const { geometry } of car.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
+    }
+    expect([barghest.surface('wheels'), race.surface('wheels')]).toEqual(['wheel', 'steel']);
+    // 바게스트는 뒷문 손잡이를 바람구멍 판이 덮고, 데스레이스는 손잡이가 드러난다
+    expect([barghest.left(1.0, 0.868), race.left(1.06, 0.868)]).toEqual(['vent-plates', 'handles']);
   }, 60000);
 
   it('V의 헬라는 뒤 범퍼 대신 관과 전선이 묶여 있고, 왼쪽에만 소음기가 나와 있다', () => {
