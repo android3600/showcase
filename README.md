@@ -173,6 +173,15 @@ npm run dev
 | `npm run make:machete` | 마체테 모델 다시 만들기 (블레이드) |
 | `npm run make:kukri` | 쿠크리 모델 다시 만들기 (블레이드) |
 | `npm run make:butchers-cleaver` | 도살자의 클리버 모델 다시 만들기 (블레이드) |
+| `npm run make:katana` | 카타나 모델 다시 만들기 (블레이드) |
+| `npm run make:cocktail-stick` | 칵테일 스틱 모델 다시 만들기 (카타나와 같은 몸체, 보랏빛 칠) |
+| `npm run make:scalpel` | 스칼펠 모델 다시 만들기 (카타나와 같은 몸체, 하늘색 손잡이) |
+| `npm run make:tsumetogi` | 쓰메토기 모델 다시 만들기 (카타나와 같은 몸체, 노란 손잡이) |
+| `npm run make:black-unicorn` | 검은 유니콘 모델 다시 만들기 (블레이드, S자 코등이와 빛나는 룬 문자) |
+| `npm run make:satori` | 사토리 모델 다시 만들기 (블레이드, 끈을 감은 손잡이) |
+| `npm run make:jinchu-maru` | 진추-마루 모델 다시 만들기 (블레이드, 십자 코등이) |
+| `npm run make:byakko` | 뱍코 모델 다시 만들기 (블레이드, 코등이 없는 손잡이와 금빛 덧쇠) |
+| `npm run make:errata` | 에라타 모델 다시 만들기 (블레이드, 달아오른 칼날) |
 | `npm run make:gwynbleidd` | 그윈블리드 모델 다시 만들기 (검) |
 | `npm run make:knife` | 나이프 모델 다시 만들기 (투척 나이프) |
 | `npm run make:stinger` | 스팅어 모델 다시 만들기 (투척 나이프) |
@@ -398,6 +407,15 @@ npm run dev
 | `machete.glb` | 직접 제작 (`scripts/make-machete.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `kukri.glb` | 직접 제작 (`scripts/make-kukri.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `butchers-cleaver.glb` | 직접 제작 (`scripts/make-butchers-cleaver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `katana.glb` | 직접 제작 (`scripts/make-katana.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 제조사 이름은 직접 그림 |
+| `cocktail-stick.glb` | 직접 제작 (`scripts/make-cocktail-stick.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 제조사 이름은 직접 그림 |
+| `scalpel.glb` | 직접 제작 (`scripts/make-scalpel.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이의 붉은 글자는 지어냄 |
+| `tsumetogi.glb` | 직접 제작 (`scripts/make-tsumetogi.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이의 붉은 글자는 지어냄 |
+| `black-unicorn.glb` | 직접 제작 (`scripts/make-black-unicorn.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칼날의 룬 문자는 지어냄 |
+| `satori.glb` | 직접 제작 (`scripts/make-satori.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `jinchu-maru.glb` | 직접 제작 (`scripts/make-jinchu-maru.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 제조사 이름과 무늬는 직접 그림 |
+| `byakko.glb` | 직접 제작 (`scripts/make-byakko.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 문장은 직접 그림 |
+| `errata.glb` | 직접 제작 (`scripts/make-errata.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `gwynbleidd.glb` | 직접 제작 (`scripts/make-gwynbleidd.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `knife.glb` | 직접 제작 (`scripts/make-knife.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `stinger.glb` | 직접 제작 (`scripts/make-stinger.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
