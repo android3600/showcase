@@ -160,6 +160,9 @@
     "make:baseball-bat-xmod2": "node scripts/make-baseball-bat-xmod2.mjs",
     "make:gold-plated-bat": "node scripts/make-gold-plated-bat.mjs",
     "make:baby-boomer": "node scripts/make-baby-boomer.mjs",
+    "make:machete": "node scripts/make-machete.mjs",
+    "make:kukri": "node scripts/make-kukri.mjs",
+    "make:butchers-cleaver": "node scripts/make-butchers-cleaver.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
