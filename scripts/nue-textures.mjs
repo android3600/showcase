@@ -42,8 +42,8 @@ export async function silver() {
   });
 }
 
-/** 오돌토돌한 고무 손잡이: 칸마다 알갱이를 하나씩 흩어 놓는다 */
-export function pebbles() {
+/** 오돌토돌한 고무 손잡이: 칸마다 알갱이를 하나씩 흩어 놓는다. tone 은 밝기 */
+export function pebbles(tone = 1) {
   const size = 512;
   const cells = 30;
   const random = createRandom(45);
@@ -62,7 +62,7 @@ export function pebbles() {
     }
     const bump = smooth(next - near, 0, 0.45);
     const cloud = layered((x / size) * 6, (y / size) * 6, 4, 6, 6);
-    const base = 0.03 + 0.032 * bump + 0.012 * (cloud - 0.5);
+    const base = tone * (0.03 + 0.032 * bump + 0.012 * (cloud - 0.5));
     return {
       color: [base, base * 1.04, base * 1.07],
       ao: mix(0.7, 1, bump),
@@ -76,8 +76,8 @@ export function pebbles() {
 /** 각인 모음에서 각 각인의 자리 [왼쪽, 위, 폭, 높이] (화소) */
 export const DECALS = { size: 1024, maker: [0, 0, 1024, 160] };
 
-/** 슬라이드 옆면의 제조사 각인. 파도 표식과 글자를 직접 그렸고 게임 이미지는 쓰지 않는다 */
-function decals() {
+/** 슬라이드 옆면의 제조사 각인. 파도 표식과 글자를 직접 그렸고 게임 이미지는 쓰지 않는다. shine 은 파인 모서리의 색 */
+export function decals(shine = '#b9beba') {
   const mark = (ink) => `<g fill="none" stroke="${ink}" stroke-width="13" stroke-linejoin="round">
       <path d="M20 26 H156 V134 H20 z"/>
       <path d="M22 112 C52 112 56 56 96 56 C122 56 128 82 108 86 M70 112 C92 112 96 100 154 104"/></g>
@@ -91,7 +91,7 @@ function decals() {
       <path d="M980 26 V136"/></g>`;
   // 파낸 글자처럼 아래쪽 모서리에 밝은 획을 깐다
   return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${DECALS.size}" height="${DECALS.size}">
-    <g transform="translate(3 6)" opacity="0.75">${mark('#b9beba')}</g>${mark('#0c0d0c')}</svg>`))
+    <g transform="translate(3 6)" opacity="0.75">${mark(shine)}</g>${mark('#0c0d0c')}</svg>`))
     .ensureAlpha().webp({ quality: 90 }).toBuffer();
 }
 
