@@ -41,6 +41,9 @@
     "make:chao": "node scripts/make-chao.mjs",
     "make:ogou": "node scripts/make-ogou.mjs",
     "make:blackwall": "node scripts/make-blackwall.mjs",
+    "make:yukimura": "node scripts/make-yukimura.mjs",
+    "make:skippy": "node scripts/make-skippy.mjs",
+    "make:genjiroh": "node scripts/make-genjiroh.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
