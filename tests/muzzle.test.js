@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
+import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
@@ -64,6 +65,7 @@ describe('총구', () => {
     ['카타훌라', buildCatahoulaParts, 480 / 540],
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
+    ['블랙월 건', buildBlackwallParts, 96 / 270],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
