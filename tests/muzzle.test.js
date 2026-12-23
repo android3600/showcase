@@ -7,6 +7,7 @@ import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
+import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
@@ -26,6 +27,7 @@ import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
 import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
 import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-hercules.mjs';
+import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts/make-hypercritical.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -65,6 +67,9 @@ import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
+import { BARREL_Y as KYUBI_Y, buildKyubiParts } from '../scripts/make-kyubi.mjs';
+import { buildKyubiXmod2Parts } from '../scripts/make-kyubi-xmod2.mjs';
+import { buildHawkParts } from '../scripts/make-hawk.mjs';
 import { buildCarmenParts } from '../scripts/make-carmen.mjs';
 import { BARREL_Y as UMBRA_Y, buildUmbraParts } from '../scripts/make-umbra.mjs';
 import { buildUmbraXmod2Parts } from '../scripts/make-umbra-xmod2.mjs';
@@ -167,6 +172,11 @@ describe('총구', () => {
     ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
     ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
     ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
+    ['하이퍼크리티컬', buildHypercriticalParts, HYPERCRITICAL_Y],
+    ['쓰나미 큐비', buildKyubiParts, KYUBI_Y],
+    ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
+    ['호크', buildHawkParts, KYUBI_Y],
+    ['치누크', buildChinookParts, KYUBI_Y],
     ['DA8 움브라', buildUmbraParts, UMBRA_Y],
     ['움브라 X-MOD2', buildUmbraXmod2Parts, UMBRA_Y],
     ['카르멘', buildCarmenParts, UMBRA_Y],
