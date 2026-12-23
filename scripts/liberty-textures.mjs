@@ -1,10 +1,10 @@
-// 리버티와 콩고의 표면 질감. 두 총은 모양이 같고 질감과 각인만 다르다
+// 리버티, 콩고, 플랜 B, 프라이드의 표면 질감. 네 총은 모양이 같고 질감과 각인만 다르다
 import sharp from 'sharp';
 import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tools.mjs';
 import { grip, plainMetal } from './unity-textures.mjs';
 
-/** 결이 고운 무광 강철. 손이 닿는 곳이 조금 밝게 닳아 있다 */
-async function parkerized(base, seed) {
+/** 결이 고운 무광 강철. 손이 닿는 곳이 조금 밝게 닳아 있다. tint 는 빨강, 초록, 파랑의 비율 */
+async function parkerized(base, seed, tint = [1, 1.01, 0.95]) {
   const size = 1024;
   const scratch = await scuffs(size, 100, seed);
   return bake(size, size, 1, (x, y) => {
@@ -15,7 +15,7 @@ async function parkerized(base, seed) {
     const s = scratch(x, y);
     const tone = mix(base, base * 1.45, wear) + 0.03 * (cloud - 0.5) + 0.12 * s;
     return {
-      color: [tone, tone * 1.01, tone * 0.95],
+      color: tint.map((c) => tone * c),
       ao: 1,
       roughness: clamp(0.46 + 0.16 * (cloud - 0.5) + 0.05 * grain - 0.06 * wear),
       metalness: 0.8,
@@ -94,6 +94,33 @@ export async function buildKongouTextures() {
   const [body, gripMaps, dark, chamber, lip, decal] = await Promise.all([
     oilBlack(), grip(0.6), plainMetal([0.06, 0.055, 0.07], 0.28, 6), plainMetal([0.5, 0.035, 0.24], 0.2, 4),
     plainMetal([0.52, 0.5, 0.52], 0.24, 9), kongouDecals(),
+  ]);
+  return { body, grip: gripMaps, dark, chamber, lip, decal };
+}
+
+/** 플랜 B: 짙은 회색 몸체에 금색 부품. 글자는 약실의 구경 표시뿐이다 */
+export async function buildPlanBTextures() {
+  const [body, gripMaps, dark, chamber, lip, copper, decal] = await Promise.all([
+    parkerized(0.085, 17), grip(), plainMetal([0.05, 0.05, 0.053], 0.36, 6), plainMetal([0.72, 0.47, 0.14], 0.26, 4),
+    plainMetal([0.66, 0.4, 0.13], 0.28, 9), plainMetal([0.7, 0.34, 0.13], 0.24, 14), render(caliber('#1c1204')),
+  ]);
+  return { body, grip: gripMaps, dark, chamber, lip, copper, decal };
+}
+
+/** 프라이드: 고리 안에 똬리를 튼 뱀. 원본의 문양은 작아서 읽히지 않아 새로 그렸다 */
+const prideDecals = () => render(`
+  <g ${at(DECALS.emblem)} fill="none" stroke="#b9c6de" stroke-width="7" opacity="0.3">
+    <circle cx="170" cy="170" r="160"/><circle cx="170" cy="170" r="112" stroke-width="5"/>
+    <circle cx="170" cy="170" r="136" stroke-width="18" stroke-dasharray="16 7 5 7"/>
+    <path d="M206 116 C190 84 134 88 134 124 C134 166 208 156 208 204 C208 246 142 250 130 216" stroke-width="20" stroke-linecap="round"/>
+    <path d="M206 116 l22 10 M206 116 l12 -20" stroke-width="7" stroke-linecap="round"/>
+  </g>${caliber('#15130c')}`);
+
+/** 프라이드: 푸른빛이 도는 남색 강철에 은빛 부품 */
+export async function buildPrideTextures() {
+  const [body, gripMaps, dark, chamber, lip, decal] = await Promise.all([
+    parkerized(0.13, 23, [0.72, 0.88, 1.32]), grip(), plainMetal([0.1, 0.1, 0.108], 0.34, 6),
+    plainMetal([0.3, 0.26, 0.15], 0.3, 4), plainMetal([0.58, 0.51, 0.44], 0.26, 9), prideDecals(),
   ]);
   return { body, grip: gripMaps, dark, chamber, lip, decal };
 }

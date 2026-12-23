@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { buildKongouParts, buildLibertyParts } from '../scripts/make-liberty.mjs';
+import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts } from '../scripts/make-liberty.mjs';
 
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
 
-describe.each([['리버티', buildLibertyParts], ['콩고', buildKongouParts]])('%s', (_, build) => {
+describe.each([
+  ['리버티', buildLibertyParts], ['콩고', buildKongouParts], ['플랜 B', buildPlanBParts],
+  ['프라이드', buildPrideParts],
+])('%s', (_, build) => {
   const parts = build();
 
   it('총열이 앞으로, 손잡이가 아래로 향하고 좌우가 대칭이다', () => {

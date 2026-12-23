@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { buildKongouParts, buildLibertyParts } from '../scripts/make-liberty.mjs';
+import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts } from '../scripts/make-liberty.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -22,6 +22,8 @@ describe('총구', () => {
     ['여왕 폐하', buildMajestyParts, 367 / 520],
     ['리버티', buildLibertyParts, 181 / 289],
     ['콩고', buildKongouParts, 181 / 289],
+    ['플랜 B', buildPlanBParts, 181 / 289],
+    ['프라이드', buildPrideParts, 181 / 289],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

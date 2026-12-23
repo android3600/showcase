@@ -112,11 +112,17 @@ function buildBarrel() {
   ];
 }
 
-/** 가늠자, 가늠쇠, 공이치기, 방아쇠: 콩고에서는 자주색으로 칠하는 부품 */
-function buildAccents() {
+/** 가늠자와 가늠쇠 */
+function buildSights() {
   return [
     slab([[197, 82], [206, 80], [250, 93], [286, 91], [285, 106], [200, 106]], 0.12, 0.01),
     slab([[1023, 88], [1032, 81], [1062, 82], [1073, 95], [1071, 106], [1026, 106]], 0.045, 0.01),
+  ];
+}
+
+/** 공이치기와 방아쇠: 변형 모델에서 색을 달리하는 부품 */
+function buildAccents() {
+  return [
     slab(
       [[107, 190], [110, 172], [130, 156], [146, 157], [166, 180], [166, 206], [152, 210], [112, 210]], 0.058, 0.014,
       [[[119, 200], [118, 188], [126, 180], [134, 184], [135, 196], [129, 203]]],
@@ -126,43 +132,64 @@ function buildAccents() {
   ];
 }
 
-function buildDark() {
-  const dimple = GRIP_HALF - 0.002;
+/** 탄창 멈치와 옆면의 작은 핀 */
+function buildPins() {
   return [
-    box(343, 121, 414, 143, SLIDE_HALF + 0.003, 0.006), // 약실 뒤의 긴 틈
     slab([[301, 300], [310, 293], [345, 304], [364, 318], [366, 334], [352, 344], [332, 338], [303, 314]], GRIP_HALF + 0.012, 0.02),
-    box(1010, 300, 1090, 324, 0.13, 0.006), // 받침 앞쪽 홈의 바닥
     ...both((side) => screw(444, 205, side * (FRAME_HALF + 0.002), 0.028)),
     ...both((side) => screw(196, 215, side * (FRAME_HALF + 0.002), 0.02)),
-    ...[384, 464].flatMap((py) => [
-      ...both((side) => ring(231, py, side * GRIP_HALF, 0.056, 0.012)),
-      ...both((side) => screw(231, py, side * dimple, 0.026)),
-    ]),
+  ];
+}
+
+/** 손잡이 판의 나사 두 개 */
+function buildGripScrews() {
+  return [384, 464].flatMap((py) => [
+    ...both((side) => ring(231, py, side * GRIP_HALF, 0.056, 0.012)),
+    ...both((side) => screw(231, py, side * (GRIP_HALF - 0.002), 0.026)),
+  ]);
+}
+
+function buildDark() {
+  return [
+    box(343, 121, 414, 143, SLIDE_HALF + 0.003, 0.006), // 약실 뒤의 긴 틈
+    box(1010, 300, 1090, 324, 0.13, 0.006), // 받침 앞쪽 홈의 바닥
     pipe(1110, 1163, 0.082, 0.062, BARREL_Y), // 총구 안쪽
     pipe(1100, 1121, 0.054, 0.03, ROD_Y), // 총구 아래 막대 끝
   ];
 }
 
-/** 총을 이루는 부품의 표면 이름. 변형 모델은 accent 와 barrel 만 바꾼다 */
+/** 총을 이루는 부품의 표면 이름. 변형 모델은 필요한 것만 바꾼다 */
 const LIBERTY = { accent: 'dark', barrel: 'dark', decals: [['emblem', 0.29, 0.29, 987, 218, FRAME_HALF + 0.002]] };
 
 /**
  * @param {object} options
- * @param {string} options.accent 가늠쇠, 공이치기, 방아쇠를 칠할 표면 이름
+ * @param {string} options.accent 공이치기와 방아쇠를 칠할 표면 이름
+ * @param {string} [options.sights] 가늠자와 가늠쇠. 없으면 accent 와 같다
+ * @param {string} [options.pins] 탄창 멈치와 작은 핀
+ * @param {string} [options.disc] 옆면의 큰 원판
+ * @param {string} [options.screws] 손잡이 나사
  * @param {string} options.barrel 총열 끝을 칠할 표면 이름
  * @param {[string, number, number, number, number, number][]} options.decals 옆면 각인 [이름, 폭, 높이, 화소 x, 화소 y, z]
+ * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildLibertyParts({ accent, barrel, decals } = LIBERTY) {
+export function buildLibertyParts(
+  { accent, barrel, decals, sights = accent, pins = 'dark', disc = 'body', screws = 'dark', extra = [] } = LIBERTY,
+) {
   const parts = [
-    ['frame', 'body', [...buildFrame(), ...both((side) => screw(622, 193, side * (FRAME_HALF + 0.002), 0.084))], 1],
+    ['frame', 'body', buildFrame(), 1],
+    ['disc', disc, both((side) => screw(622, 193, side * (FRAME_HALF + 0.002), 0.084)), 1],
     ['slide', 'body', buildSlide(), 1],
     ['grip', 'grip', buildGrip(), 0.5],
     ['dark', 'dark', [...buildDark(), ...both((side) => ring(622, 193, side * FRAME_HALF, 0.09, 0.008))], 0.4],
     ['chamber', 'chamber', [box(409, 105, 536, 154, SLIDE_HALF - 0.025, 0.03)], 0.5],
     ['magazine', 'lip', [slab([[128, 531], [292, 540], [293, 552], [286, 558], [136, 551], [129, 545]], 0.215, 0.02)], 0.4],
+    ['pins', pins, buildPins(), 0.4],
+    ['screws', screws, buildGripScrews(), 0.4],
+    ['sights', sights, buildSights(), 0.4],
     ['accents', accent, buildAccents(), 0.4],
     ['barrel', barrel, buildBarrel(), 0.4],
+    ...extra,
   ].map(([name, surface, pieces, tile]) => ({
     name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
   }));
@@ -188,6 +215,77 @@ export const buildKongouParts = () => buildLibertyParts({
     ['motto', 1.12, 0.2734, 827, 218, FRAME_HALF + 0.002],
     ['seal', 0.105, 0.21, 185, 474, GRIP_HALF + 0.002],
   ],
+});
+
+/** 옆면에 선으로 새긴 DEX. 글자마다 나란한 선 여러 줄로 이루어진다 */
+function buildDexInlay() {
+  const [top, bottom] = [178, 253];
+  const middle = (top + bottom) / 2;
+  const gap = 8; // 나란한 선 사이의 간격
+  const lines = [];
+  for (let k = 0; k < 3; k += 1) {
+    const inset = k * gap;
+    // D: 겹겹이 휜 테두리와 안쪽의 세로줄
+    const bow = Array.from({ length: 25 }, (_, i) => {
+      const angle = Math.PI * (i / 24 - 0.5);
+      const radius = (bottom - top) / 2 - inset;
+      return [763 + Math.cos(angle) * radius, middle + Math.sin(angle) * radius];
+    });
+    lines.push([[673, top + inset], ...bow, [673, bottom - inset]]);
+    lines.push([[677 + inset, 202], [677 + inset, 229]]);
+    // E: 겹친 테두리와 가운데 두 줄
+    lines.push([[918, top + inset], [819 + inset, top + inset], [819 + inset, bottom - inset], [918, bottom - inset]]);
+  }
+  lines.push([[845, middle - gap / 2], [900, middle - gap / 2]], [[845, middle + gap / 2], [900, middle + gap / 2]]);
+  // X: 한쪽 빗줄이 앞을 지나고, 다른 쪽은 만나는 자리에서 끊긴다
+  for (let k = 0; k < 4; k += 1) {
+    const shift = k * 11;
+    lines.push([[946 + shift, top], [1024 + shift, bottom]]);
+    const back = (t) => [1057 - shift - 78 * t, top + (bottom - top) * t];
+    const crossing = (94.5 - shift) / 156;
+    lines.push([back(0), back(crossing - 0.17)], [back(crossing + 0.17), back(1)]);
+  }
+
+  const center = 867;
+  return both((side) => {
+    const strokes = lines.map((line) => stroke(line.map(([px, py]) => new THREE.Vector2(X(px) - X(center), Y(py)))));
+    const g = mergeGeometries(strokes).translate(0, 0, FRAME_HALF - 0.004);
+    // 반대쪽에서도 글자가 뒤집히지 않게 돌려 붙인다
+    if (side < 0) g.rotateY(Math.PI);
+    return g.translate(X(center), 0, 0);
+  });
+}
+
+/** 꺾은선을 일정한 폭의 얇은 띠로 만든다 */
+function stroke(points, width = 0.0145) {
+  const edge = (side) => points.map((point, i) => {
+    const before = point.clone().sub(points[i - 1] ?? points[i + 1].clone().lerp(point, 2)).normalize();
+    const after = (points[i + 1] ?? point.clone().add(before)).clone().sub(point).normalize();
+    const normal = new THREE.Vector2(-before.y - after.y, before.x + after.x).normalize();
+    const reach = width / 2 / (normal.x * -before.y + normal.y * before.x);
+    return point.clone().addScaledVector(normal, side * reach);
+  });
+  const shape = new THREE.Shape([...edge(1), ...edge(-1).reverse()]);
+  return new THREE.ExtrudeGeometry(shape, { depth: 0.008, bevelEnabled: false });
+}
+
+/** 플랜 B: 같은 모양에 금색 부품과 DEX 상감을 쓴다 */
+export const buildPlanBParts = () => buildLibertyParts({
+  accent: 'chamber',
+  barrel: 'copper',
+  sights: 'dark',
+  pins: 'chamber',
+  disc: 'chamber',
+  decals: [],
+  extra: [['inlay', 'chamber', buildDexInlay(), 0.4]],
+});
+
+/** 프라이드: 같은 모양에 은빛 총열과 손잡이 나사, 둥근 문양을 쓴다 */
+export const buildPrideParts = () => buildLibertyParts({
+  accent: 'dark',
+  barrel: 'lip',
+  screws: 'lip',
+  decals: [['emblem', 0.29, 0.29, 988, 218, FRAME_HALF + 0.002]],
 });
 
 export async function writeLiberty(outputPath) {
