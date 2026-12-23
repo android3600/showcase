@@ -26,6 +26,7 @@
     "make:nue": "node scripts/make-nue.mjs",
     "make:dorada": "node scripts/make-dorada.mjs",
     "make:taxes": "node scripts/make-taxes.mjs",
+    "make:riskit": "node scripts/make-riskit.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
