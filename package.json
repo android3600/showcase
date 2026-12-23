@@ -188,6 +188,7 @@
     "make:tomahawk": "node scripts/make-tomahawk.mjs",
     "make:agaou": "node scripts/make-agaou.mjs",
     "make:maimai": "node scripts/make-maimai.mjs",
+    "make:maimai-p126": "node scripts/make-maimai-p126.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
