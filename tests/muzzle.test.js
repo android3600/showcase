@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
+import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -22,6 +23,7 @@ import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
+import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
@@ -32,6 +34,7 @@ import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
+import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -92,6 +95,9 @@ describe('총구', () => {
     ['쓰나미 카파', buildKappaParts, 95 / 900],
     ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
     ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
+    ['메텔', buildMetelParts, METEL_BARREL_Y],
+    ['타이간', buildTaiganParts, METEL_BARREL_Y],
+    ['대머리 독수리', buildBaldEagleParts, METEL_BARREL_Y],
     ['DR-12 퀘이사', buildQuasarParts, QUASAR_BARREL_Y],
     ['그리스-그리스', buildGrisGrisParts, QUASAR_BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
