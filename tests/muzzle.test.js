@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
+import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
+import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
@@ -52,6 +54,8 @@ describe('총구', () => {
     ['카오스', buildChaosParts, 492 / 740],
     ['오마하', buildOmahaParts, 560 / 540],
     ['리지', buildLizzieParts, 560 / 540],
+    ['HA-4 그리트', buildGritParts, 480 / 540],
+    ['카타훌라', buildCatahoulaParts, 480 / 540],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

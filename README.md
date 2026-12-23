@@ -43,6 +43,8 @@ npm run dev
 | `npm run make:chaos` | 카오스 모델 다시 만들기 |
 | `npm run make:omaha` | 오마하 모델 다시 만들기 |
 | `npm run make:lizzie` | 리지 모델 다시 만들기 (오마하와 같은 모양, 자줏빛 칠과 스티커) |
+| `npm run make:grit` | HA-4 그리트 모델 다시 만들기 |
+| `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -134,3 +136,5 @@ npm run dev
 | `chaos.glb` | 직접 제작 (`scripts/make-chaos.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 갱단 표식도 직접 그림 |
 | `omaha.glb` | 직접 제작 (`scripts/make-omaha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `lizzie.glb` | 직접 제작 (`scripts/make-lizzie.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 스티커도 직접 그림 |
+| `grit.glb` | 직접 제작 (`scripts/make-grit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
+| `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |

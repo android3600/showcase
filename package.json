@@ -33,6 +33,8 @@
     "make:chaos": "node scripts/make-chaos.mjs",
     "make:omaha": "node scripts/make-omaha.mjs",
     "make:lizzie": "node scripts/make-lizzie.mjs",
+    "make:grit": "node scripts/make-grit.mjs",
+    "make:catahoula": "node scripts/make-catahoula.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
