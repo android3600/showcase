@@ -208,6 +208,8 @@ npm run dev
 | `npm run make:hella-6th-street` | 식스 스트리트 헬라 모델 다시 만들기 (헬라와 같은 차체에 위장 칠과 강철 휠) |
 | `npm run make:hella-combat-cab` | 컴뱃캡 헬라 모델 다시 만들기 (헬라와 같은 차체에 택시 칠) |
 | `npm run make:hella-scavenger` | 스캐빈저 헬라 모델 다시 만들기 (헬라와 같은 차체에 짝이 안 맞는 문과 낙서, 강철 휠) |
+| `npm run make:colby` | 손톤 콜비 C125 모델 다시 만들기 |
+| `npm run make:colby-panam` | 팬앰 팔머 임무용 콜비 모델 다시 만들기 (콜비와 같은 차체에 초록 칠, 검은 옆 판, 원판 휠, 지붕 짐) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -457,3 +459,5 @@ npm run dev
 | `hella-6th-street.glb` | 직접 제작 (`scripts/make-hella-6th-street.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 깃발과 새 그림, 글자는 직접 그림. 오른쪽 면은 지어냄 |
 | `hella-combat-cab.glb` | 직접 제작 (`scripts/make-hella-combat-cab.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 택시 표시와 글자는 직접 그림. 오른쪽 면은 지어냄 |
 | `hella-scavenger.glb` | 직접 제작 (`scripts/make-hella-scavenger.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 낙서는 직접 그림. 오른쪽 면은 지어냄 |
+| `colby.glb` | 직접 제작 (`scripts/make-colby.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글자, 표시, 번호판은 직접 그림. 바닥은 지어냄 |
+| `colby-panam.glb` | 직접 제작 (`scripts/make-colby-panam.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 유리의 낙서는 직접 그림. 뒷면과 오른쪽 면은 지어냄 |

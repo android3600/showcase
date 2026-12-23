@@ -198,6 +198,8 @@
     "make:hella-6th-street": "node scripts/make-hella-6th-street.mjs",
     "make:hella-combat-cab": "node scripts/make-hella-combat-cab.mjs",
     "make:hella-scavenger": "node scripts/make-hella-scavenger.mjs",
+    "make:colby": "node scripts/make-colby.mjs",
+    "make:colby-panam": "node scripts/make-colby-panam.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
