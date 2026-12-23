@@ -30,6 +30,7 @@
     "make:tamayura": "node scripts/make-tamayura.mjs",
     "make:malorian": "node scripts/make-malorian.mjs",
     "make:chaos": "node scripts/make-chaos.mjs",
+    "make:omaha": "node scripts/make-omaha.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
