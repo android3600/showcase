@@ -35,7 +35,7 @@ export const seamPull = (radius) => radius * 0.54;
  * 고리를 차례로 이어 껍질을 만든다. 고리마다 점의 수가 같아야 한다
  * @param {{ p: [number, number, number], uv: [number, number] }[][]} rings 처음 점과 끝 점이 같은 자리인 고리
  */
-function skin(rings) {
+export function skin(rings) {
   const position = [];
   const uv = [];
   const [a, b, c, normal] = Array.from({ length: 4 }, () => new THREE.Vector3());

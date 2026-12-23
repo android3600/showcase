@@ -144,6 +144,9 @@
     "make:crowbar": "node scripts/make-crowbar.mjs",
     "make:tire-iron": "node scripts/make-tire-iron.mjs",
     "make:electric-baton": "node scripts/make-electric-baton.mjs",
+    "make:murphys-law": "node scripts/make-murphys-law.mjs",
+    "make:cottonmouth": "node scripts/make-cottonmouth.mjs",
+    "make:iconic-crowbar": "node scripts/make-iconic-crowbar.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
