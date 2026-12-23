@@ -126,6 +126,8 @@
     "make:tactician": "node scripts/make-tactician.mjs",
     "make:headsman": "node scripts/make-headsman.mjs",
     "make:bloody-maria": "node scripts/make-bloody-maria.mjs",
+    "make:crusher": "node scripts/make-crusher.mjs",
+    "make:amstaff": "node scripts/make-amstaff.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
