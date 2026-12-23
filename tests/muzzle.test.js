@@ -1,8 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
+import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
+import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
@@ -25,6 +29,10 @@ describe('총구', () => {
     ['플랜 B', buildPlanBParts, 181 / 289],
     ['프라이드', buildPrideParts, 181 / 289],
     ['세라프', buildSeraphParts, 181 / 289],
+    ['렉싱턴', buildLexingtonParts, 280 / 405],
+    ['다잉 나이트', buildDyingNightParts, 280 / 405],
+    ['렉싱턴 X-MOD2', buildXmod2Parts, 280 / 405],
+    ['룩', buildRookParts, 280 / 405],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
