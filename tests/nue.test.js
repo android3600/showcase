@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { buildDoradaParts, buildNueParts, buildTaxesParts } from '../scripts/make-nue.mjs';
+import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
 
-describe.each([['누에', buildNueParts], ['라 칭고나 도라다', buildDoradaParts], ['데스 앤 택스', buildTaxesParts]])('%s', (_, build) => {
+describe.each([['누에', buildNueParts], ['라 칭고나 도라다', buildDoradaParts], ['데스 앤 택스', buildTaxesParts], ['리스크잇', buildRiskitParts]])('%s', (_, build) => {
   const parts = build();
 
   it('총열이 앞으로, 손잡이가 아래로 향하고 좌우가 대칭이다', () => {
