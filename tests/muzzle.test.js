@@ -47,6 +47,8 @@ import { buildProblemSolverParts } from '../scripts/make-problem-solver.mjs';
 import { BARREL_Y as SARATOGA_Y, buildSaratogaParts } from '../scripts/make-saratoga.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
+import { buildRaijuParts } from '../scripts/make-raiju.mjs';
+import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
@@ -124,6 +126,8 @@ describe('총구', () => {
     ['사라토가', buildSaratogaParts, SARATOGA_Y],
     ['펜리르', buildFenrirParts, SARATOGA_Y],
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],
+    ['아라사카 센코 LX', buildSenkoParts, SENKO_Y],
+    ['라이쥬', buildRaijuParts, SENKO_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

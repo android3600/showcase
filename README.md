@@ -80,6 +80,8 @@ npm run dev
 | `npm run make:saratoga` | 밀리테크 M221 사라토가 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:fenrir` | 펜리르 모델 다시 만들기 (사라토가와 같은 모양, 붉은 칠과 글씨) |
 | `npm run make:problem-solver` | 프로블럼 솔버 모델 다시 만들기 (사라토가와 같은 모양, 청록 칠과 붓 표식) |
+| `npm run make:senko` | 센코 LX 모델 다시 만들기 (무늬 가죽을 두른 서브 머신건 몸체) |
+| `npm run make:raiju` | 라이쥬 모델 다시 만들기 (센코 LX 와 같은 몸체, 붉은 칠과 회색 손잡이) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
