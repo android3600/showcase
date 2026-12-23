@@ -50,6 +50,7 @@ npm run dev
 | `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
 | `npm run make:chao` | 캉 타오 차오 모델 다시 만들기 |
 | `npm run make:ogou` | 오고우 모델 다시 만들기 (차오 몸체에 밧줄과 천, 손잡이 자수) |
+| `npm run make:blackwall` | 블랙월 건 모델 다시 만들기 |
 | `npm run make:kappa` | 쓰나미 카파 모델 다시 만들기 |
 | `npm run make:kappa-xmod2` | 카파 X-MOD2 모델 다시 만들기 (카파 몸체에 큰 총구 덮개, 주황색 등판) |
 | `npm run make:crime-stopper` | 크라임 스토퍼 모델 다시 만들기 (카파와 같은 모양, 붉은 덮개와 검은 등판) |
@@ -151,6 +152,7 @@ npm run dev
 | `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
 | `chao.glb` | 직접 제작 (`scripts/make-chao.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ogou.glb` | 직접 제작 (`scripts/make-ogou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 자수도 직접 그림 |
+| `blackwall-gun.glb` | 직접 제작 (`scripts/make-blackwall.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 경고 딱지와 글자도 직접 그림 |
 | `kappa.glb` | 직접 제작 (`scripts/make-kappa.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
 | `kappa-xmod2.glb` | 직접 제작 (`scripts/make-kappa-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
 | `crime-stopper.glb` | 직접 제작 (`scripts/make-crime-stopper.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
+import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
@@ -67,6 +68,7 @@ describe('총구', () => {
     ['카타훌라', buildCatahoulaParts, 480 / 540],
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
+    ['블랙월 건', buildBlackwallParts, 96 / 270],
     ['쓰나미 카파', buildKappaParts, 95 / 900],
     ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
     ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
