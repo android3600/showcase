@@ -74,6 +74,8 @@ npm run dev
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
 | `npm run make:coronation` | 코로네이션 모델 다시 만들기 (부르야 몸체에 긴 총열, 금빛 덮개와 손잡이) |
 | `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
+| `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
+| `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작

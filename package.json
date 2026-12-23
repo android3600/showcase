@@ -64,6 +64,8 @@
     "make:laika": "node scripts/make-laika.mjs",
     "make:coronation": "node scripts/make-coronation.mjs",
     "make:shigure": "node scripts/make-shigure.mjs",
+    "make:dian": "node scripts/make-dian.mjs",
+    "make:yinglong": "node scripts/make-yinglong.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

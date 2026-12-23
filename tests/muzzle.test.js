@@ -15,6 +15,7 @@ import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildHammerParts } from '../scripts/make-comrades-hammer.mjs';
 import { buildCoronationParts } from '../scripts/make-coronation.mjs';
+import { BARREL_Y as DIAN_Y, buildDianParts } from '../scripts/make-dian.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
@@ -46,6 +47,7 @@ import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigur
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
+import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
@@ -113,6 +115,8 @@ describe('총구', () => {
     ['라이카', buildLaikaParts, BURYA_BARREL_Y],
     ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
     ['시구레', buildShigureParts, SHIGURE_Y],
+    ['G-58 디안', buildDianParts, DIAN_Y],
+    ['잉롱', buildYinglongParts, DIAN_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

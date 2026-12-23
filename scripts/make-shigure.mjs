@@ -33,10 +33,10 @@ const plate = (outline, z, thickness = 0.02, bevel = 0.004) =>
   sides((side) => [slab(outline, thickness / 2, bevel).translate(0, 0, side * (z - thickness / 2))]);
 
 /** 화소 범위의 네 꼭짓점 */
-const rect = (left, top, right, bottom) => [[left, top], [right, top], [right, bottom], [left, bottom]];
+export const rect = (left, top, right, bottom) => [[left, top], [right, top], [right, bottom], [left, bottom]];
 
 /** 꺾은 선을 일정한 굵기(화소)의 윤곽으로 바꾼다 */
-function stroke(points, width) {
+export function stroke(points, width) {
   const direction = ([ax, ay], [bx, by]) => {
     const length = Math.hypot(bx - ax, by - ay);
     return [(bx - ax) / length, (by - ay) / length];
