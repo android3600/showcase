@@ -86,6 +86,7 @@ npm run dev
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
+| `npm run make:osprey` | 노코타 NDI 오스프레이 모델 다시 만들기 (스나이퍼 라이플 몸체, 탄창이 손잡이 뒤에 있음) |
 | `npm run make:masamune` | 마사무네 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
@@ -226,6 +227,7 @@ npm run dev
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `chesapeake.glb` | 직접 제작 (`scripts/make-chesapeake.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
 | `pizdets.glb` | 직접 제작 (`scripts/make-pizdets.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글자도 직접 그림 |
+| `osprey.glb` | 직접 제작 (`scripts/make-osprey.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ajax.glb` | 직접 제작 (`scripts/make-ajax.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `pit-bull.glb` | 직접 제작 (`scripts/make-pit-bull.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
