@@ -52,7 +52,7 @@ export function stroke(points, width) {
 }
 
 /** 꺾은 선을 매끄럽게 휘게 한다 */
-const bend = (points, count = 40) =>
+export const bend = (points, count = 40) =>
   new THREE.CatmullRomCurve3(points.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal')
     .getSpacedPoints(count).map(({ x, y }) => [x, y]);
 
