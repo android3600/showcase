@@ -1,4 +1,4 @@
-// 블랙월 건의 표면 질감: 초록 도장, 얼룩진 구리, 그을린 강철, 고무 전선, 직접 그린 표시
+// 워든의 표면 질감: 초록 도장, 얼룩진 구리, 그을린 강철, 고무 전선, 직접 그린 표시
 import sharp from 'sharp';
 import { satin } from './tamayura-textures.mjs';
 import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tools.mjs';
@@ -75,7 +75,7 @@ export function decals({ ink = '#b9d3c4', serial = '#8fb3a1', line = '#7fa391', 
   </svg>`)).ensureAlpha().webp({ quality: 90 }).toBuffer();
 }
 
-export async function buildBlackwallTextures() {
+export async function buildWardenTextures() {
   const [paint, tube, muzzle, polymer, cable, silver, dark, decal] = await Promise.all([
     satin([0.046, 0.094, 0.071], 0.3, 0.44, 92), copper(), burnt(), rubber(0.03, 1), rubber(0.02, 2),
     satin([0.62, 0.63, 0.64], 0.9, 0.3, 93), plainMetal([0.04, 0.041, 0.044], 0.42, 94), decals(),
