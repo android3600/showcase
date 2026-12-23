@@ -36,6 +36,9 @@
     "make:tycon": "node scripts/make-tycon.mjs",
     "make:pariah": "node scripts/make-pariah.mjs",
     "make:scorch": "node scripts/make-scorch.mjs",
+    "make:yukimura": "node scripts/make-yukimura.mjs",
+    "make:skippy": "node scripts/make-skippy.mjs",
+    "make:genjiroh": "node scripts/make-genjiroh.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
