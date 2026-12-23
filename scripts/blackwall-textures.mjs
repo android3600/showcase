@@ -35,7 +35,7 @@ function burnt() {
 }
 
 /** 빛을 거의 되쏘지 않는 고무와 플라스틱 */
-function rubber(tone, seed) {
+export function rubber(tone, seed) {
   const size = 256;
   return bake(size, size, 1, (x, y) => {
     const grain = noise(x / 2 + seed * 128, y / 2, 0, 128);
@@ -49,10 +49,11 @@ function rubber(tone, seed) {
 export const DECALS = {
   size: 1024, caution: [0, 0, 620, 280], hazard: [660, 0, 260, 300], gauge: [0, 320, 180, 660], panel: [220, 320, 780, 310],
   maker: [220, 660, 480, 110], serial: [220, 800, 480, 90], arrow: [740, 660, 120, 120],
+  logo: [220, 910, 480, 110], stamp: [720, 900, 300, 90], // 변형 모델이 쓰는 자리
 };
 
-/** 노란 경고 딱지, 눈금, 뚜껑 선, 작은 글자. 모두 직접 그렸고 게임 이미지는 쓰지 않는다 */
-function decals() {
+/** 노란 경고 딱지, 눈금, 뚜껑 선, 작은 글자. 모두 직접 그렸고 게임 이미지는 쓰지 않는다. ink 는 몸체에 찍힌 표시의 색, line 은 뚜껑 선 옆의 밝은 색, marks 는 더 그릴 도형 */
+export function decals({ ink = '#b9d3c4', serial = '#8fb3a1', line = '#7fa391', groove = '#0c1a14', marks = '' } = {}) {
   const { size } = DECALS;
   const font = 'font-family="Liberation Sans, Arial, sans-serif" font-weight="700"';
   const ticks = Array.from({ length: 21 }, (_, i) =>
@@ -62,15 +63,15 @@ function decals() {
     <path d="M100 34L176 164H24Z" fill="none" stroke="#17170f" stroke-width="16" stroke-linejoin="round"/><path d="M100 76V122M100 138V150" stroke="#17170f" stroke-width="14"/>
     <rect x="216" y="30" width="376" height="86" fill="#17170f"/><text x="404" y="96" ${font} font-size="66" text-anchor="middle" fill="#cdbb1f">CAUTION</text>
     <g stroke="#17170f" stroke-width="11"><path d="M216 146H580M216 176H540M30 212H590M30 242H470"/></g>
-    <g transform="translate(660 0)" fill="none" stroke="#b9d3c4" stroke-width="13" stroke-linejoin="round"><path d="M130 24L226 190H34Z"/><path d="M130 84V136M130 154V168"/>
+    <g transform="translate(660 0)" fill="none" stroke="${ink}" stroke-width="13" stroke-linejoin="round"><path d="M130 24L226 190H34Z"/><path d="M130 84V136M130 154V168"/>
       <path d="M30 232H230M60 270H200" stroke-width="15"/></g>
     <g transform="translate(0 320)" stroke="#24302b">${ticks}</g>
-    <g transform="translate(220 320)" fill="none" stroke-width="9"><rect x="14" y="20" width="752" height="282" rx="16" stroke="#7fa391" opacity="0.6"/>
-      <rect x="10" y="10" width="752" height="282" rx="16" stroke="#0c1a14"/></g>
+    <g transform="translate(220 320)" fill="none" stroke-width="9"><rect x="14" y="20" width="752" height="282" rx="16" stroke="${line}" opacity="0.6"/>
+      <rect x="10" y="10" width="752" height="282" rx="16" stroke="${groove}"/></g>
     <g transform="translate(220 660)" fill="#c3c8c6"><path d="M10 14h80v80h-80zM30 34v40h40v-40z" fill-rule="evenodd"/>
       <path d="M130 34h70v14h-70zM130 62h50v14h-50zM220 34h90v42h-90zM332 34h30v42h-30zM382 34h80v14h-80zM382 62h60v14h-60z"/></g>
-    <g transform="translate(220 800)" fill="#8fb3a1"><path d="M10 20h60v50h-60zM90 20h30v50h-30zM140 20h70v20h-70zM140 52h50v18h-50zM240 20h100v14h-100zM240 48h70v14h-70z"/></g>
-    <path d="M848 676V764L756 720Z" fill="#c3c8c6"/>
+    <g transform="translate(220 800)" fill="${serial}"><path d="M10 20h60v50h-60zM90 20h30v50h-30zM140 20h70v20h-70zM140 52h50v18h-50zM240 20h100v14h-100zM240 48h70v14h-70z"/></g>
+    <path d="M848 676V764L756 720Z" fill="#c3c8c6"/>${marks}
   </svg>`)).ensureAlpha().webp({ quality: 90 }).toBuffer();
 }
 
