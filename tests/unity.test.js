@@ -7,7 +7,7 @@ const boxOf = ({ geometry }) => new THREE.Box3().setFromBufferAttribute(geometry
 
 describe('buildUnityParts', () => {
   it('몸체, 슬라이드, 손잡이, 금속 부품, 각인이 있고 값이 정상이다', () => {
-    expect(parts.map((p) => p.name)).toEqual(['frame', 'slide', 'grip', 'steel', 'dark', 'decals']);
+    expect(parts.map((p) => p.name)).toEqual(['frame', 'slide', 'grip', 'steel', 'dark', 'void', 'decals']);
     for (const { geometry } of parts) {
       for (const key of ['position', 'normal', 'uv']) {
         expect([...geometry.getAttribute(key).array].every(Number.isFinite)).toBe(true);

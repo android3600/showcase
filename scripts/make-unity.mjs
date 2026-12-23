@@ -21,12 +21,16 @@ const GRIP_HALF = 0.235;
 
 /** 같은 몸체에 부품을 더하는 변형 모델도 이 도구를 쓴다 */
 export const shapes = createShapes(X, Y);
-const { tube, slab, screw, box, rail, ring, place } = shapes;
+const { slab, screw, box, rail, ring, place, pipe, plug } = shapes;
+const BARREL_Y = Y(208);
+const ROD_Y = Y(345); // 총구 아래 막대
+const MUZZLE = [208, 0.108]; // 슬라이드 앞에 뚫은 총열 구멍
 
-/** 앞쪽 끝으로 갈수록 좁힌다 */
+/** 앞쪽 끝으로 갈수록 좁힌다. 총열 구멍은 찌그러지지 않게 그대로 둔다 */
 function narrow(geometry, amount, middleY) {
   const p = geometry.getAttribute('position');
   for (let i = 0; i < p.count; i += 1) {
+    if (Math.hypot(p.getY(i) - BARREL_Y, p.getZ(i)) < 0.125) continue;
     const t = 1 - (amount * (p.getX(i) - X(NOSE))) / (X(FRONT) - X(NOSE));
     p.setY(i, middleY + (p.getY(i) - middleY) * (1 - (1 - t) * 0.35));
     p.setZ(i, p.getZ(i) * t);
@@ -58,8 +62,8 @@ function buildSlide(pin) {
     rear,
     ...serrations,
     rail([[-SLIDE_HALF, 272], [SLIDE_HALF, 272], [SLIDE_HALF, 234], [-SLIDE_HALF, 234]], 996, 1248),
-    rail(slideSection, 1243, NOSE + 3),
-    narrow(rail(slideSection, NOSE - 1, FRONT), 0.22, Y(205)),
+    rail(slideSection, 1243, NOSE + 3, 0.012, [MUZZLE]),
+    narrow(rail(slideSection, NOSE - 1, FRONT, 0.012, [MUZZLE]), 0.22, Y(205)),
     ...pin,
     // 가늠자와 가늠쇠
     box(588, 119, 730, 146, 0.13, 0.012),
@@ -112,7 +116,7 @@ function buildGrip() {
 function buildSteel(emblem) {
   return [
     box(998, 143, 1246, 246, SLIDE_HALF - 0.03, 0.03), // 약실
-    tube([[1905, 0.06], [1905, 0.098], [1922, 0.098], [1926, 0.09], [1926, 0.066], [1905, 0.06]], Y(208)), // 총구 테
+    pipe(1700, 1927, 0.098, 0.062, BARREL_Y), // 총열
     slab([[434, 1005], [768, 1017], [768, 1031], [434, 1019]], 0.215, 0.012), // 탄창 받침의 밝은 띠
     ...both((side) => ring(1428, 322, side * FRAME_HALF, 0.094, 0.009)),
     ...(emblem ? both((side) => ring(1637, 368, side * FRAME_HALF, 0.147, 0.0035)) : []),
@@ -140,8 +144,7 @@ function buildDark() {
     ...both((side) => ring(640, 865, side * GRIP_HALF, 0.056, 0.012)),
     ...both((side) => screw(640, 705, side * dimple, 0.026)),
     ...both((side) => screw(640, 865, side * dimple, 0.026)),
-    tube([[1900, 0], [1900, 0.064], [1918, 0.064], [1918, 0]], Y(208)), // 총구 안쪽
-    tube([[1900, 0], [1900, 0.05], [1919, 0.05], [1919, 0]], Y(345)), // 총구 아래 막대 끝
+    pipe(1890, 1931, 0.054, 0.03, ROD_Y), // 총구 아래 막대 끝
   ];
 }
 
@@ -177,6 +180,8 @@ export function buildUnityParts({ frameTile = 0.7, emblem = true, rail: railSurf
     ['dark', buildDark(), 0.4],
   ].map(([name, pieces, tile]) => ({ name, geometry: join(name, pieces, tile), material: { surface: name } }));
   shade(parts.map((part) => part.geometry));
+  const holes = [plug(1880, 0.0625, BARREL_Y), plug(1918, 0.031, ROD_Y), ...(extra.void ?? [])];
+  parts.push({ name: 'void', geometry: mergeGeometries(holes.map((g) => finish(g, 1))), material: { surface: 'void' } });
   const decals = mergeGeometries([...buildDecals(emblem), ...(extra.decal ?? [])]).toNonIndexed();
   parts.push({ name: 'decals', geometry: decals, material: { surface: 'decal' } });
   return parts;

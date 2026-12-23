@@ -16,7 +16,7 @@ const WOOD = { surface: 'wood' };
 
 // 길이 방향은 Y. 날 끝이 -Y, 폼멜이 +Y, 칼날과 가드가 만나는 곳이 y = 0
 const BLADE = { length: 0.62, width: 0.085, thickness: 0.018, tip: 0.15 };
-const GUARD = { width: 0.26, height: 0.034, depth: 0.036, block: 0.03 };
+const GUARD = { height: 0.034, depth: 0.036 };
 const GRIP = { length: 0.24, radius: 0.0165, bulge: 0.004 };
 const POMMEL = { length: 0.1 };
 const GROOVES = [0.28, 0.5, 0.72];
@@ -138,37 +138,55 @@ function buildBlade() {
   return geometry;
 }
 
-/** 가운데가 살짝 두껍고 양 끝이 육면체 블록인 십자 막대 */
+/** [반지름, 높이] 목록을 세로축으로 돌린 여덟모 부품. 목록은 아래에서 위로 적는다 */
+function octagon(points) {
+  const g = new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), 8, Math.PI / 8);
+  return flat(g);
+}
+
+/** 가드의 한쪽 팔. 가운데에서 바깥으로 [굵기, 거리] 를 적는다. 끝에는 깎은 마디가 달려 있다 */
+const ARM = [
+  [0.0155, 0], [0.0155, 0.005], [0.0118, 0.01], [0.0098, 0.036], [0.0112, 0.06], [0.0155, 0.064], [0.0155, 0.069],
+  [0.0118, 0.073], [0.0185, 0.081], [0.0185, 0.092], [0.0125, 0.1], [0.005, 0.103], [0, 0.103],
+];
+const ARM_START = 0.026;
+
+/** 칼날 위로 뾰족하게 내려온 몸통과, 칼날 쪽으로 살짝 휜 두 팔 */
 function buildGuard() {
   const y = GUARD.height / 2;
-  const half = GUARD.width / 2 - GUARD.block;
-
-  // 가운데에서 양 끝으로 가늘어지는 팔각 막대
   const arms = [-1, 1].map((side) => {
-    const arm = new THREE.CylinderGeometry(0.0105, 0.0165, half, 8, 12);
-    arm.translate(0, half / 2, 0);
+    const arm = octagon(ARM);
     arm.rotateZ((-side * Math.PI) / 2);
-    arm.translate(0, y, 0);
+    arm.translate(side * ARM_START, y, 0);
+    const p = arm.getAttribute('position');
+    for (let i = 0; i < p.count; i += 1) p.setY(i, p.getY(i) - 0.9 * p.getX(i) ** 2);
     return flat(arm);
   });
-  const ends = [-1, 1].map((side) => {
-    const block = new THREE.BoxGeometry(GUARD.block, GUARD.block, GUARD.block);
-    block.translate(side * (half + GUARD.block / 2), y, 0);
-    return flat(block);
-  });
-  const center = new THREE.BoxGeometry(0.056, GUARD.height, GUARD.depth, 10, 6, 6);
-  center.translate(0, y, 0);
 
-  // 가운데 몸통과 끝 블록에 맞닿는 막대 부분, 칼날이 꽂힌 자리를 어둡게 한다
-  const shade = (x, yy, z) => {
-    const d = Math.abs(x);
-    if (d > 0.0285 && d < half - 0.0005) {
-      return 1 - 0.6 * Math.exp(-(d - 0.028) / 0.008) - 0.5 * Math.exp(-(half - d) / 0.006);
-    }
-    if (d <= 0.0285 && yy < 0.001) return Math.abs(z) < 0.013 ? 0.4 : 0.85;
-    return 1;
+  const top = GUARD.height;
+  const outline = [[-0.026, top], [0.026, top], [0.031, top - 0.006], [0.031, 0.007], [0.022, -0.003], [0, -0.03],
+    [-0.022, -0.003], [-0.031, 0.007], [-0.031, top - 0.006]];
+  const bevel = 0.005;
+  const center = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, v]) => new THREE.Vector2(x, v))), {
+    depth: GUARD.depth - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 1,
+  });
+  center.translate(0, 0, bevel - GUARD.depth / 2);
+  // 앞뒤 면에 박힌 마름모 장식
+  const studs = [-1, 1].map((side) => {
+    const stud = new THREE.CylinderGeometry(0.0045, 0.0095, 0.004, 4);
+    stud.rotateX((side * Math.PI) / 2);
+    return flat(stud.translate(0, y - 0.002, side * (GUARD.depth / 2 + 0.0015)));
+  });
+
+  // 몸통과 만나는 곳과 마디 사이의 골을 어둡게 한다
+  const shadeArm = (x) => {
+    const d = Math.abs(x) - ARM_START;
+    return 1 - 0.55 * Math.exp(-Math.max(0, d - 0.005) / 0.007) - 0.45 * Math.exp(-(((d - 0.073) / 0.004) ** 2));
   };
-  return mergeIron([...arms, ...ends, flat(center)], shade);
+  return mergeGeometries([
+    mergeIron(arms, shadeArm),
+    mergeIron([flat(center), ...studs]),
+  ]);
 }
 
 /** 가운데가 볼록하고 고리 홈이 3줄 있는 손잡이 */
@@ -199,16 +217,16 @@ function buildFerrules() {
   );
 }
 
-/** 위로 가며 퍼지는 원뿔대와 얇은 뚜껑 */
+/** 목에 테를 두르고 위로 퍼지다가 깎인 머리로 끝나는 여덟모 폼멜. 꼭대기에 슴베를 두드려 고정한 단추가 있다 */
 function buildPommel() {
-  const cap = 0.016;
-  const bodyHeight = POMMEL.length - cap;
-  const body = new THREE.CylinderGeometry(0.037, 0.019, bodyHeight, 8, 12);
-  body.translate(0, POMMEL_Y + bodyHeight / 2, 0);
-  const lid = new THREE.CylinderGeometry(0.03, 0.041, cap, 8);
-  lid.translate(0, POMMEL_Y + bodyHeight + cap / 2, 0);
-  // 손잡이와 만나는 목 부분을 어둡게 한다
-  return mergeIron([flat(body), flat(lid)], (x, y) => 1 - 0.5 * Math.exp(-(y - POMMEL_Y) / 0.008));
+  const profile = [
+    [0.0165, 0], [0.0215, 0.003], [0.0215, 0.009], [0.0172, 0.013], [0.0205, 0.028], [0.0275, 0.05], [0.0345, 0.066],
+    [0.0385, 0.071], [0.0385, 0.079], [0.031, 0.088], [0.0165, 0.093], [0.0105, 0.0935], [0.0105, 0.098], [0.0075, 0.1], [0, 0.1],
+  ];
+  const body = octagon(profile.map(([r, y]) => [r, POMMEL_Y + (y * POMMEL.length) / 0.1]));
+  // 테와 몸통 사이, 단추 둘레의 골을 어둡게 한다
+  const dip = (y, at, width) => Math.exp(-(((y - POMMEL_Y - at) / width) ** 2));
+  return mergeIron([body], (x, y) => 1 - 0.55 * dip(y, 0.013, 0.005) - 0.5 * dip(y, 0.0933, 0.002));
 }
 
 /**

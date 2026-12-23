@@ -7,7 +7,7 @@ const boxOf = ({ geometry }) => new THREE.Box3().setFromBufferAttribute(geometry
 
 describe('buildPistolParts', () => {
   it('몸체, 금속 부품, 딱지가 있고 값이 정상이다', () => {
-    expect(parts.map((p) => p.name)).toEqual(['shell', 'metal', 'decals']);
+    expect(parts.map((p) => p.name)).toEqual(['shell', 'metal', 'void', 'decals']);
     for (const { geometry } of parts) {
       for (const key of ['position', 'normal', 'uv']) {
         expect([...geometry.getAttribute(key).array].every(Number.isFinite)).toBe(true);

@@ -1,0 +1,30 @@
+import { describe, it, expect } from 'vitest';
+import * as THREE from 'three';
+import { buildKongouParts, buildLibertyParts } from '../scripts/make-liberty.mjs';
+import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { buildUnityParts } from '../scripts/make-unity.mjs';
+
+/** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
+function lookInto(parts, y) {
+  const front = Math.max(...parts.map(({ geometry }) =>
+    new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position')).max.x));
+  const ray = new THREE.Raycaster(new THREE.Vector3(front + 1, y, 0.003), new THREE.Vector3(-1, 0, 0));
+  const hits = parts.flatMap(({ name, geometry }) =>
+    ray.intersectObject(new THREE.Mesh(geometry)).map(({ distance }) => ({ name, depth: distance - 1 })));
+  return hits.sort((a, b) => a.depth - b.depth)[0];
+}
+
+describe('총구', () => {
+  it.each([
+    ['슬로토매틱', buildPistolParts, 0.68],
+    ['유니티', buildUnityParts, 367 / 520],
+    ['여왕 폐하', buildMajestyParts, 367 / 520],
+    ['리버티', buildLibertyParts, 181 / 289],
+    ['콩고', buildKongouParts, 181 / 289],
+  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
+    const hit = lookInto(build(), y);
+    expect(hit.name).toBe('void');
+    expect(hit.depth).toBeGreaterThan(0.06);
+  });
+});

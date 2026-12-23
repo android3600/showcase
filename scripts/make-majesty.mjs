@@ -7,7 +7,7 @@ import { buildMajestyTextures, DECALS } from './majesty-textures.mjs';
 import { buildUnityParts, shapes } from './make-unity.mjs';
 import { both, writeModel } from './model-tools.mjs';
 
-const { X, Y, tube, block, slab, screw, box, rail, ring, place } = shapes;
+const { X, Y, tube, block, slab, screw, box, rail, ring, place, pipe, plug } = shapes;
 const SILENCER_HALF = 0.165;
 const UNIT_HALF = 0.19; // 레이저 장치 몸통
 const POD_HALF = 0.215; // 그 위로 도드라진 뭉치
@@ -19,7 +19,7 @@ function buildSilencer() {
     [-SILENCER_HALF, 300], [-SILENCER_HALF + 0.035, 319], [SILENCER_HALF - 0.035, 319], [SILENCER_HALF, 300],
     [SILENCER_HALF, 190], [SILENCER_HALF - 0.075, 124], [-SILENCER_HALF + 0.075, 124], [-SILENCER_HALF, 190],
   ];
-  const body = rail(section, 1962, 2643, 0.014);
+  const body = rail(section, 1962, 2643, 0.014, [[208, 0.092]]);
   const p = body.getAttribute('position');
   for (let i = 0; i < p.count; i += 1) {
     if (p.getX(i) > X(2400)) p.setX(i, p.getX(i) - ((Y(124) - p.getY(i)) / (Y(124) - Y(319))) * 0.06);
@@ -47,16 +47,16 @@ function buildUnitDark() {
       slot.rotateZ(-0.6);
       return slot.translate(X(1572), Y(605), side * POD_HALF);
     }),
-    tube([[2600, 0], [2600, 0.062], [2634, 0.062], [2634, 0]], BARREL_Y), // 소음기 구멍
-    tube([[1900, 0], [1900, 0.06], [1921, 0.06], [1921, 0]], Y(610)), // 레이저 렌즈
+    // 레이저 렌즈: 테 안쪽에 앉은 볼록한 유리
+    tube([[1912, 0.066], [1920, 0.06], [1925, 0.045], [1928, 0.024], [1929, 0]], Y(610)),
   ];
 }
 
 function buildShiny() {
   return [
     tube([[1912, 0], [1912, 0.105], [1932, 0.105], [1934, 0.096], [1950, 0.096], [1952, 0.108], [1968, 0.108], [1968, 0]], BARREL_Y),
-    tube([[2600, 0.062], [2600, 0.082], [2636, 0.082], [2636, 0.062], [2600, 0.062]], BARREL_Y),
-    tube([[1900, 0.06], [1900, 0.082], [1924, 0.082], [1924, 0.06], [1900, 0.06]], Y(610)),
+    pipe(2440, 2614, 0.091, 0.062, BARREL_Y), // 소음기 속 관
+    pipe(1900, 1938, 0.09, 0.064, Y(610)), // 렌즈 테
     ...[[2215, 206], [2566, 206]].flatMap(([px, py]) => both((side) => ring(px, py, side * (SILENCER_HALF + 0.003), 0.038, 0.012))),
     ...[[2215, 206], [2566, 206]].flatMap(([px, py]) => both((side) => screw(px, py, side * SILENCER_HALF, 0.02))),
     ...both((side) => ring(1655, 752, side * POD_HALF, 0.118, 0.014)),
@@ -73,6 +73,7 @@ export function buildMajestyParts() {
     extra: {
       frame: buildUnit(),
       steel: buildShiny(),
+      void: [plug(2565, 0.0625, BARREL_Y)],
       dark: [...buildSilencer(), ...buildUnitDark()],
       decal: [
         ...place(DECALS, 'logo', 0.5, 0.109, 2388, 252, SILENCER_HALF + 0.002),

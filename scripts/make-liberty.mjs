@@ -19,8 +19,9 @@ const SLIDE_HALF = 0.2;
 const FRAME_HALF = 0.19;
 const GRIP_HALF = 0.235;
 const BARREL_Y = Y(139);
+const ROD_Y = Y(228); // 총구 아래 막대
 
-const { tube, slab, screw, box, rail, ring, place } = createShapes(X, Y);
+const { tube, slab, screw, box, rail, ring, place, pipe, plug } = createShapes(X, Y);
 
 /** 위쪽 모서리가 깎인 슬라이드 단면 */
 const slideSection = [
@@ -105,7 +106,7 @@ function buildBarrel() {
   const middle = Math.PI / 2;
   return [
     tube([[1108, 0], [1108, 0.127], [1144, 0.127], [1144, 0.085]], BARREL_Y),
-    tube([[1161, 0.06], [1161, 0.127], [1166, 0.127], [1171, 0.117], [1172, 0.105], [1172, 0.066], [1161, 0.06]], BARREL_Y),
+    pipe(1161, 1172, 0.127, 0.066, BARREL_Y),
     wall(middle - 0.75, middle + 0.75, 1143, 1162),
     wall(-middle - 0.75, -middle + 0.75, 1143, 1162),
   ];
@@ -137,8 +138,8 @@ function buildDark() {
       ...both((side) => ring(231, py, side * GRIP_HALF, 0.056, 0.012)),
       ...both((side) => screw(231, py, side * dimple, 0.026)),
     ]),
-    tube([[1140, 0], [1140, 0.07], [1166, 0.07], [1166, 0.05], [1150, 0.05], [1150, 0]], BARREL_Y), // 총구 안쪽
-    tube([[1104, 0], [1104, 0.05], [1118, 0.05], [1118, 0]], Y(228)), // 총구 아래 막대 끝
+    pipe(1110, 1163, 0.082, 0.062, BARREL_Y), // 총구 안쪽
+    pipe(1100, 1121, 0.054, 0.03, ROD_Y), // 총구 아래 막대 끝
   ];
 }
 
@@ -166,6 +167,9 @@ export function buildLibertyParts({ accent, barrel, decals } = LIBERTY) {
     name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
   }));
   shade(parts.map((part) => part.geometry));
+
+  const holes = [plug(1144, 0.0625, BARREL_Y), plug(1115, 0.031, ROD_Y), tube([[1141, 0.084], [1163, 0.084]], BARREL_Y)];
+  parts.push({ name: 'void', geometry: mergeGeometries(holes.map((g) => finish(g, 1))), material: { surface: 'void' } });
 
   const plates = [...decals, ['caliber', 0.25, 0.0635, 474, 134, SLIDE_HALF - 0.023]];
   parts.push({

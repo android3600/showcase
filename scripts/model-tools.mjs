@@ -2,7 +2,7 @@
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { Document, Logger, NodeIO } from '@gltf-transform/core';
-import { EXTMeshoptCompression, EXTTextureWebP, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { EXTMeshoptCompression, EXTTextureWebP, KHRMaterialsUnlit, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { meshopt, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import * as THREE from 'three';
@@ -59,12 +59,13 @@ export function createShapes(X, Y) {
     return block((X(left) + X(right)) / 2, (Y(top) + Y(bottom)) / 2, 0, X(right) - X(left), Y(top) - Y(bottom), 2 * halfDepth, radius);
   }
 
-  /** 앞에서 본 단면 [z, 화소 y] 을 앞뒤로 길게 뽑는다 */
-  function rail(section, left, right, bevel = 0.012) {
+  /** 앞에서 본 단면 [z, 화소 y] 을 앞뒤로 길게 뽑는다. holes 는 앞뒤로 뚫을 구멍 [화소 y, 반지름] */
+  function rail(section, left, right, bevel = 0.012, holes = []) {
     const shape = new THREE.Shape(section.map(([z, py]) => new THREE.Vector2(-z, Y(py))));
+    shape.holes = holes.map(([py, radius]) => new THREE.Path().absarc(0, Y(py), radius, 0, 2 * Math.PI, true));
     const g = new THREE.ExtrudeGeometry(shape, {
       depth: X(right) - X(left) - 2 * bevel,
-      bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 3,
+      bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 40,
     });
     g.rotateY(Math.PI / 2);
     g.translate(X(left) + bevel, 0, 0);
@@ -87,7 +88,18 @@ export function createShapes(X, Y) {
     });
   }
 
-  return { X, Y, tube, block, slab, screw, box, rail, ring, place };
+  /** 총구처럼 앞으로 열린 관. 구멍 안쪽 벽까지 있고, 입구 모서리를 깎았다 */
+  function pipe(left, right, outer, inner, y) {
+    const lip = Math.min(0.012, (outer - inner) / 3);
+    const bevel = lip / (X(1) - X(0)); // 화소로 바꾼 길이
+    return tube([[left, inner], [left, outer], [right - bevel, outer], [right, outer - lip], [right, inner + lip],
+      [right - bevel, inner], [left, inner]], y);
+  }
+
+  /** 구멍 속 깊은 곳을 막는 원판. 빛이 닿지 않는 'void' 표면으로 쓴다 */
+  const plug = (px, radius, y) => tube([[px, radius], [px, 0]], y);
+
+  return { X, Y, tube, block, slab, screw, box, rail, ring, place, pipe, plug };
 }
 
 /** 붙임 딱지: 딱지 모음(sheet)에서 name 자리를 펴 바른 판 */
@@ -164,6 +176,11 @@ export async function writeModel(outputPath, modelName, parts, surfaces, decalIm
     .setBaseColorTexture(texture('decal-color', decalImage))
     .setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.55);
 
+  // 빛이 닿지 않는 구멍 속: 조명을 받지 않는 검정
+  materials.void = doc.createMaterial('void')
+    .setBaseColorFactor([0.002, 0.002, 0.002, 1]).setMetallicFactor(0).setRoughnessFactor(1)
+    .setExtension('KHR_materials_unlit', doc.createExtension(KHRMaterialsUnlit).createUnlit());
+
   for (const { name, geometry, material } of parts) {
     const accessor = (key, type) => doc.createAccessor(`${name}-${key}`).setType(type).setBuffer(buffer)
       .setArray(new Float32Array(geometry.getAttribute(key).array));
@@ -181,7 +198,7 @@ export async function writeModel(outputPath, modelName, parts, surfaces, decalIm
   await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder }));
   await mkdir(dirname(outputPath), { recursive: true });
   await new NodeIO()
-    .registerExtensions([EXTTextureWebP, EXTMeshoptCompression, KHRMeshQuantization])
+    .registerExtensions([EXTTextureWebP, EXTMeshoptCompression, KHRMaterialsUnlit, KHRMeshQuantization])
     .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder })
     .write(outputPath, doc);
 }

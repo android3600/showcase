@@ -17,7 +17,7 @@ const AXIS_Y = Y(62); // 총열 가운데 높이
 const GRIP_ANGLE = -0.258; // 손잡이가 뒤로 기운 각도
 const GRIP_HALF = 0.19; // 손잡이 두께의 절반
 
-const { tube: tubeAt, block, slab, screw } = createShapes(X, Y);
+const { tube: tubeAt, block, slab, screw, plug } = createShapes(X, Y);
 const tube = (points) => tubeAt(points, AXIS_Y);
 const decal = (...args) => decalPlane(DECALS, ...args);
 
@@ -184,6 +184,7 @@ export function buildPistolParts() {
   return [
     { name: 'shell', geometry: shell, material: { surface: 'plastic' } },
     { name: 'metal', geometry: metal, material: { surface: 'metal' } },
+    { name: 'void', geometry: finish(plug(293, 0.0615, AXIS_Y), 1), material: { surface: 'void' } },
     { name: 'decals', geometry: decals, material: { surface: 'decal' } },
   ];
 }
