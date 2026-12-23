@@ -1,5 +1,5 @@
-// 피즈데츠의 표면 질감: 두 톤의 주황색 칠, 검은 강철, 노란 끈, 직접 그린 글자. 모양은 블랙월 건의 변형이다
-import { decals, rubber } from './blackwall-textures.mjs';
+// 피즈데츠의 표면 질감: 두 톤의 주황색 칠, 검은 강철, 노란 끈, 직접 그린 글자. 모양은 워든의 변형이다
+import { decals, rubber } from './warden-textures.mjs';
 import { camouflage } from './chesapeake-textures.mjs';
 import { satin } from './tamayura-textures.mjs';
 import { plainMetal } from './unity-textures.mjs';

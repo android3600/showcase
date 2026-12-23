@@ -1,7 +1,7 @@
-// 체서피크의 표면 질감: 붉은 바탕에 잿빛 얼룩무늬, 검은 강철 통, 열에 물든 총열. 모양은 블랙월 건과 같다
+// 체서피크의 표면 질감: 붉은 바탕에 잿빛 얼룩무늬, 검은 강철 통, 열에 물든 총열. 모양은 워든과 같다
 import sharp from 'sharp';
-import { decals, rubber } from './blackwall-textures.mjs';
-import { CAMO_TILE } from './make-blackwall.mjs';
+import { decals, rubber } from './warden-textures.mjs';
+import { CAMO_TILE } from './make-warden.mjs';
 import { satin } from './tamayura-textures.mjs';
 import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tools.mjs';
 import { plainMetal } from './unity-textures.mjs';

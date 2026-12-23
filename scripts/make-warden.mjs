@@ -1,12 +1,12 @@
-// 블랙월 건 모델 만들기: 도형을 조립해 models/blackwall-gun.glb 로 내보낸다
+// 워든 모델 만들기: 도형을 조립해 models/warden.glb 로 내보낸다
 // 사용자가 준 옆모습 그림을 보고 비율을 잡았고, 보이지 않는 면은 상상해서 채웠다.
-// 모양만 있는 전시용 모델이며, 수치를 바꾼 뒤 npm run make:blackwall 로 다시 뽑는다.
+// 모양만 있는 전시용 모델이며, 수치를 바꾼 뒤 npm run make:warden 로 다시 뽑는다.
 import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { buildBlackwallTextures, DECALS } from './blackwall-textures.mjs';
+import { buildWardenTextures, DECALS } from './warden-textures.mjs';
 import { both, createShapes, decalPlane, finish, shade, smoothOutline, writeModel } from './model-tools.mjs';
 
 // 그림을 폭 1512 로 키워 잰 화소 위치. 270화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -303,7 +303,7 @@ const buildDecals = () => [
  * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildBlackwallParts({
+export function buildWardenParts({
   body = ['paint', 0.8], stock = 'copper', muzzle = 'burnt', rail: rails = ['dark', 0.5], handle = ['polymer', 0.3],
   muzzleShape = buildMuzzle, marks = () => [], extra = [],
 } = {}) {
@@ -335,7 +335,7 @@ export function buildBlackwallParts({
 /** 얼룩무늬 칠 한 장이 덮는 길이. 총 전체를 한 번에 덮어 얼룩 자리가 원본 그림과 맞는다 */
 export const CAMO_TILE = 4;
 
-/** 블랙월 건에서는 검지만 변형에서는 몸체와 같은 색인 곳: 총열 뿌리, 몸체 위의 단추와 받침, 손잡이 밑 고리, 배터리 바닥의 줄 */
+/** 워든에서는 검지만 변형에서는 몸체와 같은 색인 곳: 총열 뿌리, 몸체 위의 단추와 받침, 손잡이 밑 고리, 배터리 바닥의 줄 */
 const buildPaintedTrim = () => [
   tube([[1001, 0.1], [1001, 0.115], [1060, 0.115], [1062, 0.112], [1062, 0.1]], BARREL_Y),
   slab([[846, 205], [856, 187], [872, 179], [928, 179], [928, 205]], 0.103, 0.01),
@@ -348,7 +348,7 @@ const buildPaintedTrim = () => [
 const CAMO = { body: ['camo', CAMO_TILE], rail: ['camo', CAMO_TILE], handle: ['camo', CAMO_TILE], stock: 'gunmetal' };
 
 /** 체서피크: 붉은 바탕에 잿빛 얼룩. 조준 장치 아래도 붉고 총열은 열에 물들었다 */
-export const buildChesapeakeParts = () => buildBlackwallParts({
+export const buildChesapeakeParts = () => buildWardenParts({
   ...CAMO,
   muzzle: 'blued',
   extra: [
@@ -387,7 +387,7 @@ const buildStamp = () => both((side) => {
 });
 
 /** 피즈데츠: 두 톤의 주황색 몸체에 소브오일 글자, 노란 끈, 막힌 총열 덮개 */
-export const buildPizdetsParts = () => buildBlackwallParts({
+export const buildPizdetsParts = () => buildWardenParts({
   ...CAMO,
   muzzle: 'gunmetal',
   muzzleShape: buildCan,
@@ -401,15 +401,15 @@ export const buildPizdetsParts = () => buildBlackwallParts({
   ],
 });
 
-export async function writeBlackwall(outputPath) {
-  const { decal, ...surfaces } = await buildBlackwallTextures();
-  await writeModel(outputPath, 'blackwall-gun', buildBlackwallParts(), surfaces, decal);
+export async function writeWarden(outputPath) {
+  const { decal, ...surfaces } = await buildWardenTextures();
+  await writeModel(outputPath, 'warden', buildWardenParts(), surfaces, decal);
 }
 
 // 직접 실행했을 때만 파일을 쓴다
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const output = resolve(dirname(fileURLToPath(import.meta.url)), '../models/blackwall-gun.glb');
-  await writeBlackwall(output);
+  const output = resolve(dirname(fileURLToPath(import.meta.url)), '../models/warden.glb');
+  await writeWarden(output);
   const { size } = await stat(output);
-  console.log(`models/blackwall-gun.glb 생성 (${(size / 1024).toFixed(0)}KB)`);
+  console.log(`models/warden.glb 생성 (${(size / 1024).toFixed(0)}KB)`);
 }
