@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
@@ -36,10 +37,12 @@ import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.m
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
+import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
+import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
@@ -143,6 +146,9 @@ describe('총구', () => {
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
+    ['모론 라베', buildMoronLabeParts, AJAX_Y],
+    ['핏불', buildPitBullParts, AJAX_Y],
     ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
