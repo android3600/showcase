@@ -74,6 +74,7 @@ npm run dev
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
 | `npm run make:coronation` | 코로네이션 모델 다시 만들기 (부르야 몸체에 긴 총열, 금빛 덮개와 손잡이) |
 | `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
+| `npm run make:erebus` | 에레보스 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -195,3 +196,4 @@ npm run dev
 | `comrades-hammer.glb` | 직접 제작 (`scripts/make-comrades-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `laika.glb` | 직접 제작 (`scripts/make-laika.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `coronation.glb` | 직접 제작 (`scripts/make-coronation.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `erebus.glb` | 직접 제작 (`scripts/make-erebus.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |

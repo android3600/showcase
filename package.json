@@ -64,6 +64,7 @@
     "make:laika": "node scripts/make-laika.mjs",
     "make:coronation": "node scripts/make-coronation.mjs",
     "make:shigure": "node scripts/make-shigure.mjs",
+    "make:erebus": "node scripts/make-erebus.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
