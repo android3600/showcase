@@ -86,6 +86,7 @@ npm run dev
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
+| `npm run make:nowaki` | 노와키 모델 다시 만들기 (운반 손잡이가 달린 어썰트 라이플 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -215,3 +216,4 @@ npm run dev
 | `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `guillotine.glb` | 직접 제작 (`scripts/make-guillotine.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
+| `nowaki.glb` | 직접 제작 (`scripts/make-nowaki.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |

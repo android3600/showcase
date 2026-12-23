@@ -32,6 +32,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
@@ -136,6 +137,7 @@ describe('총구', () => {
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
+    ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
