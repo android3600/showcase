@@ -21,6 +21,11 @@ import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { BARREL_Y as EREBUS_Y, buildErebusParts } from '../scripts/make-erebus.mjs';
+import { BARREL_Y as GRAD_Y, buildGradParts } from '../scripts/make-grad.mjs';
+import { buildOFiveParts } from '../scripts/make-o-five.mjs';
+import { buildOverwatchParts } from '../scripts/make-overwatch.mjs';
+import { buildSparkyParts } from '../scripts/make-sparky.mjs';
+import { buildBorzayaParts } from '../scripts/make-borzaya.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
@@ -148,6 +153,11 @@ describe('총구', () => {
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
+    ['테크트로니카 SPT32 그라드', buildGradParts, GRAD_Y],
+    ['오버워치', buildOverwatchParts, GRAD_Y],
+    ['오’파이브', buildOFiveParts, GRAD_Y],
+    ['스파키', buildSparkyParts, GRAD_Y],
+    ['보르자야', buildBorzayaParts, GRAD_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

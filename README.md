@@ -93,6 +93,11 @@ npm run dev
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:moron-labe` | 모론 라베 모델 다시 만들기 (아약스 변형) |
 | `npm run make:pit-bull` | 핏불 모델 다시 만들기 (아약스 변형) |
+| `npm run make:grad` | 테크트로니카 SPT32 그라드 모델 다시 만들기 (스나이퍼 라이플 몸체) |
+| `npm run make:overwatch` | 오버워치 모델 다시 만들기 (그라드 변형, 소음기) |
+| `npm run make:o-five` | 오’파이브 모델 다시 만들기 (그라드 변형, 짧은 조준경) |
+| `npm run make:sparky` | 스파키 모델 다시 만들기 (그라드 변형, 청록색 조준경과 전선) |
+| `npm run make:borzaya` | 보르자야 모델 다시 만들기 (그라드 변형, 접이식 가늠자) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -227,3 +232,8 @@ npm run dev
 | `ajax.glb` | 직접 제작 (`scripts/make-ajax.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `pit-bull.glb` | 직접 제작 (`scripts/make-pit-bull.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `grad.glb` | 직접 제작 (`scripts/make-grad.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 표식도 직접 그림 |
+| `overwatch.glb` | 직접 제작 (`scripts/make-overwatch.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 새김과 딱지, 서명도 직접 그림 |
+| `o-five.glb` | 직접 제작 (`scripts/make-o-five.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `sparky.glb` | 직접 제작 (`scripts/make-sparky.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `borzaya.glb` | 직접 제작 (`scripts/make-borzaya.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 표식도 직접 그림 |
