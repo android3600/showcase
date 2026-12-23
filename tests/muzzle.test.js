@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
-import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
+import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
@@ -140,6 +140,8 @@ describe('총구', () => {
     ['잉롱', buildYinglongParts, DIAN_Y],
     ['신겐', buildShingenParts, SHINGEN_Y],
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['체서피크', buildChesapeakeParts, 96 / 270],
+    ['피즈데츠', buildPizdetsParts, 96 / 270],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

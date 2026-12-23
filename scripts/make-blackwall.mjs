@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildBlackwallTextures, DECALS } from './blackwall-textures.mjs';
-import { both, createShapes, finish, shade, smoothOutline, writeModel } from './model-tools.mjs';
+import { both, createShapes, decalPlane, finish, shade, smoothOutline, writeModel } from './model-tools.mjs';
 
 // 그림을 폭 1512 로 키워 잰 화소 위치. 270화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 const SCALE = 270;
@@ -179,13 +179,16 @@ const buildPackTrim = () => [
   slab([[634, 545], [652, 551], [650, 560], [631, 552]], 0.07, 0.006),
 ];
 
+/** 뒤에서 배터리로 이어지는 굵은 전선의 길 */
+const LOOP = [[416, 368], [380, 367], [335, 369], [290, 384], [260, 412], [257, 442], [278, 470], [325, 484], [375, 491], [420, 508], [432, 513]];
+
 /** 전선과 단자 */
 const buildCables = () => [
   post(515, [[346, 0], [346, 0.1], [341, 0.112], [334, 0.112], [332, 0.1], [329, 0.1], [327, 0.112], [318, 0.112], [318, 0]]),
   post(511, [[385, 0], [385, 0.07], [376, 0.09], [344, 0.09]]),
   spindle([514, 367], [440, 370], [[0, 0], [0, 0.066], [0.5, 0.062], [0.9, 0.04], [1, 0.036], [1, 0]]),
   boot([444, 369], [408, 368], 0.026, 0.045),
-  wire([[416, 368], [380, 367], [335, 369], [290, 384], [260, 412], [257, 442], [278, 470], [325, 484], [375, 491], [420, 508], [432, 513]], 0.031, 80),
+  wire(LOOP, 0.031, 80),
   boot([420, 507], [462, 528], 0.03, 0.05),
   spindle([458, 526], [522, 556], [[0, 0], [0, 0.036], [0.15, 0.055], [0.5, 0.068], [1, 0.07], [1, 0]]),
   // 조준 장치에서 나와 몸체 위를 지나 반대편으로 넘어간다
@@ -287,14 +290,29 @@ const buildDecals = () => [
   ['arrow', 0.03, 0.03, 1218, 372, 0.087],
 ].flatMap((plate) => place(DECALS, ...plate)).map((g) => g.toNonIndexed());
 
-/** @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]} */
-export function buildBlackwallParts() {
+/**
+ * 변형 모델은 바꿀 표면 이름과 덧붙일 부품만 넘긴다
+ * @param {object} [options]
+ * @param {[string, number]} [options.body] 몸체의 [표면, 질감 크기]
+ * @param {string} [options.stock] 뒤쪽 위에 얹힌 통
+ * @param {string} [options.muzzle] 총열과 덮개
+ * @param {[string, number]} [options.rail] 총열 아래 레일의 [표면, 질감 크기]
+ * @param {[string, number]} [options.handle] 앞손잡이의 [표면, 질감 크기]
+ * @param {() => THREE.BufferGeometry[]} [options.muzzleShape] 총열과 덮개의 모양
+ * @param {() => THREE.BufferGeometry[]} [options.marks] 더 붙일 각인
+ * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
+ * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
+ */
+export function buildBlackwallParts({
+  body = ['paint', 0.8], stock = 'copper', muzzle = 'burnt', rail: rails = ['dark', 0.5], handle = ['polymer', 0.3],
+  muzzleShape = buildMuzzle, marks = () => [], extra = [],
+} = {}) {
   const parts = [
-    ['body', 'paint', buildPaint(), 0.8],
-    ['copper', 'copper', buildCopper(), 0.9],
-    ['muzzle', 'burnt', buildMuzzle(), 0.6],
-    ['rail', 'dark', buildRail(), 0.5],
-    ['handle', 'polymer', buildHandle(), 0.3],
+    ['body', body[0], buildPaint(), body[1]],
+    ['copper', stock, buildCopper(), 0.9],
+    ['muzzle', muzzle, muzzleShape(), 0.6],
+    ['rail', rails[0], buildRail(), rails[1]],
+    ['handle', handle[0], buildHandle(), handle[1]],
     ['pack', 'polymer', buildPack(), 0.3],
     ['pack-trim', 'dark', buildPackTrim(), 0.5],
     ['cables', 'cable', buildCables(), 0.3],
@@ -302,6 +320,7 @@ export function buildBlackwallParts() {
     ['scope-core', 'dark', buildScopeDark(), 0.5],
     ['silver', 'silver', buildSilver(), 0.5],
     ['dark', 'dark', buildDark(), 0.5],
+    ...extra,
   ].map(([name, surface, pieces, tile]) => ({
     name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
   }));
@@ -309,9 +328,78 @@ export function buildBlackwallParts() {
 
   const holes = [plug(1185, BORE + 0.001, BARREL_Y), plug(1140, 0.035, Y(157))];
   parts.push({ name: 'void', geometry: mergeGeometries(holes.map((g) => finish(g, 1))), material: { surface: 'void' } });
-  parts.push({ name: 'decals', geometry: mergeGeometries(buildDecals()), material: { surface: 'decal' } });
+  parts.push({ name: 'decals', geometry: mergeGeometries([...buildDecals(), ...marks()]), material: { surface: 'decal' } });
   return parts;
 }
+
+/** 얼룩무늬 칠 한 장이 덮는 길이. 총 전체를 한 번에 덮어 얼룩 자리가 원본 그림과 맞는다 */
+export const CAMO_TILE = 4;
+
+/** 블랙월 건에서는 검지만 변형에서는 몸체와 같은 색인 곳: 총열 뿌리, 몸체 위의 단추와 받침, 손잡이 밑 고리, 배터리 바닥의 줄 */
+const buildPaintedTrim = () => [
+  tube([[1001, 0.1], [1001, 0.115], [1060, 0.115], [1062, 0.112], [1062, 0.1]], BARREL_Y),
+  slab([[846, 205], [856, 187], [872, 179], [928, 179], [928, 205]], 0.103, 0.01),
+  slab([[691, 191], [726, 190], [736, 203], [691, 204]], 0.121, 0.004),
+  ...[[560, 469, 625, 493, 0.132], [557, 478, 622, 502, 0.142]].map(([ax, ay, bx, by, half]) =>
+    slab([[ax - 1, ay], [bx + 1, by], [bx - 2, by + 8], [ax - 4, ay + 8]], half, 0.012)),
+  slab([[491, 599], [688, 669], [686, 675], [489, 605]], PACK_HALF + 0.014, 0.004),
+];
+
+const CAMO = { body: ['camo', CAMO_TILE], rail: ['camo', CAMO_TILE], handle: ['camo', CAMO_TILE], stock: 'gunmetal' };
+
+/** 체서피크: 붉은 바탕에 잿빛 얼룩. 조준 장치 아래도 붉고 총열은 열에 물들었다 */
+export const buildChesapeakeParts = () => buildBlackwallParts({
+  ...CAMO,
+  muzzle: 'blued',
+  extra: [
+    ['trim', 'camo', [
+      ...buildPaintedTrim(),
+      slab([[930, 153], [1128, 153], [1136, 160], [1138, 180], [1132, 190], [930, 190]], SCOPE_HALF + 0.0035, 0.005),
+      slab([[807, 114], [820, 114], [823, 134], [823, 152], [815, 152], [807, 146]], SCOPE_HALF - 0.01, 0.006),
+    ], CAMO_TILE],
+    ['collar', 'violet', [tube([[1066, 0.12], [1066, SHROUD + 0.002], [1080, SHROUD + 0.003], [1100, SHROUD + 0.002], [1100, 0.12]], BARREL_Y)], 0.5],
+    ['loop', 'cord', [wire(LOOP, 0.0325, 80)], 0.3],
+  ],
+});
+
+const CAN = 0.15; // 피즈데츠의 막힌 총열 덮개 반지름
+
+/** 구멍 없이 매끈한 총열 덮개. 앞쪽 끝에는 세로 홈이 난 테가 있다 */
+const buildCan = () => [
+  tube(refine([[1000, 0], [1000, 0.112], [1066, 0.112], [1067, 0.127], [1069, 0.133], [1124, 0.133], [1126, 0.127], [1129, 0.127],
+    [1131, CAN - 0.003], [1133, CAN], [1221, CAN], [1224, CAN - 0.004], [1224, 0.139], [1258, 0.139], [1263, 0.132], [1263, 0.086], [1261, 0.082], [1240, 0.08]], 20), BARREL_Y),
+  pipe(1040, 1254, 0.081, BORE, BARREL_Y),
+  ...Array.from({ length: 14 }, (_, i) =>
+    box(1227, 328, 1261, 332, 0.018, 0.005).translate(0, 0.14, 0).rotateX(((i + 0.5) / 14) * 2 * Math.PI).translate(0, BARREL_Y, 0)),
+];
+
+/** 둥근 덮개의 위쪽 옆면을 따라 휘어 붙인 글자 */
+const buildStamp = () => both((side) => {
+  const g = decalPlane(DECALS, 'stamp', 0.29, 0.087, 10);
+  const p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i += 1) {
+    const angle = 0.56 + p.getY(i) / CAN;
+    const r = CAN + 0.0015;
+    p.setXYZ(i, X(1181) + side * p.getX(i), BARREL_Y + r * Math.sin(angle), side * r * Math.cos(angle));
+  }
+  g.computeVertexNormals();
+  return g.toNonIndexed();
+});
+
+/** 피즈데츠: 두 톤의 주황색 몸체에 소브오일 글자, 노란 끈, 막힌 총열 덮개 */
+export const buildPizdetsParts = () => buildBlackwallParts({
+  ...CAMO,
+  muzzle: 'gunmetal',
+  muzzleShape: buildCan,
+  marks: () => [...place(DECALS, 'logo', 0.5, 0.115, 692, 254, BODY_HALF + 0.002).map((g) => g.toNonIndexed()), ...buildStamp()],
+  extra: [
+    ['trim', 'camo', buildPaintedTrim(), CAMO_TILE],
+    ['strap', 'strap', [
+      box(774, 207, 785, 325, BODY_HALF + 0.015, 0.008),
+      new THREE.TorusGeometry(0.038, 0.014, 10, 28).rotateY(Math.PI / 2).translate(X(779.5), Y(195.5), 0.111),
+    ], 0.3],
+  ],
+});
 
 export async function writeBlackwall(outputPath) {
   const { decal, ...surfaces } = await buildBlackwallTextures();
