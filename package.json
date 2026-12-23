@@ -104,6 +104,8 @@
     "make:pozhar": "node scripts/make-pozhar.mjs",
     "make:alabai": "node scripts/make-alabai.mjs",
     "make:pozhar-xmod2": "node scripts/make-pozhar-xmod2.mjs",
+    "make:zhuo": "node scripts/make-zhuo.mjs",
+    "make:ba-xing-chong": "node scripts/make-ba-xing-chong.mjs",
     "make:achilles": "node scripts/make-achilles.mjs",
     "make:widow-maker": "node scripts/make-widow-maker.mjs",
     "make:achilles-xmod2": "node scripts/make-achilles-xmod2.mjs",

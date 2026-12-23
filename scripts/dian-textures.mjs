@@ -20,9 +20,10 @@ export const DECALS = { size: 1024, maker: [0, 0, 1024, 150], model: [0, 160, 64
 // 폭 90, 높이 100 칸에 그린 각진 글자
 const LETTERS = {
   K: 'M10 0V100M84 0L14 52L84 100', A: 'M10 100V8H82V100M10 60H82', N: 'M10 100V8H82V100', G: 'M84 8H10V92H82V52H50', T: 'M0 8H92M46 8V100',
-  O: 'M10 8H82V92H10Z', 5: 'M82 8H10V48H82V92H8', 8: 'M10 8H82V92H10ZM10 50H82', '-': 'M20 50H72', ' ': '',
+  O: 'M10 8H82V92H10Z', 5: 'M82 8H10V48H82V92H8', 8: 'M10 8H82V92H10ZM10 50H82', L: 'M10 0V92H84', 6: 'M82 8H10V92H82V48H10', 9: 'M82 52H10V8H82V92H10', '-': 'M20 50H72', ' ': '',
 };
-const word = (text, pitch) => [...text].map((letter, i) => `<path transform="translate(${i * pitch} 0)" d="${LETTERS[letter]}"/>`).join('');
+/** 각진 글자를 pitch 간격으로 늘어놓은 svg 조각 */
+export const word = (text, pitch) => [...text].map((letter, i) => `<path transform="translate(${i * pitch} 0)" d="${LETTERS[letter]}"/>`).join('');
 
 /**
  * 제조사와 모델 이름. 모두 직접 그렸고 게임 이미지는 쓰지 않는다
