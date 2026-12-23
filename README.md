@@ -122,6 +122,7 @@ npm run dev
 | `npm run make:nekomata` | 쓰나미 네코마타 모델 다시 만들기 (테크 스나이퍼 라이플 몸체) |
 | `npm run make:breakthrough` | 브레이크스루 모델 다시 만들기 (네코마타와 같은 몸체, 검은 칠과 붉은 표시) |
 | `npm run make:foxhound` | 폭스하운드 모델 다시 만들기 (네코마타와 같은 몸체, 검은 바탕에 뿌린 붉은 칠) |
+| `npm run make:rasetsu` | 쓰나미 라세츠 모델 다시 만들기 (하얀 전자석을 두른 긴 테크 스나이퍼 라이플 몸체) |
 | `npm run make:ashura` | 쓰나미 아슈라 모델 다시 만들기 (스마트 스나이퍼 라이플 몸체) |
 | `npm run make:yasha` | 야샤 모델 다시 만들기 (아슈라와 같은 몸체, 붉은 칠과 얼룩진 앞 총열) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
@@ -285,5 +286,6 @@ npm run dev
 | `nekomata.glb` | 직접 제작 (`scripts/make-nekomata.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `breakthrough.glb` | 직접 제작 (`scripts/make-breakthrough.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `foxhound.glb` | 직접 제작 (`scripts/make-foxhound.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `rasetsu.glb` | 직접 제작 (`scripts/make-rasetsu.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ashura.glb` | 직접 제작 (`scripts/make-ashura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `yasha.glb` | 직접 제작 (`scripts/make-yasha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 얼룩무늬도 직접 그림 |

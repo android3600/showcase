@@ -92,6 +92,7 @@
     "make:nekomata": "node scripts/make-nekomata.mjs",
     "make:breakthrough": "node scripts/make-breakthrough.mjs",
     "make:foxhound": "node scripts/make-foxhound.mjs",
+    "make:rasetsu": "node scripts/make-rasetsu.mjs",
     "make:ashura": "node scripts/make-ashura.mjs",
     "make:yasha": "node scripts/make-yasha.mjs",
     "make:achilles": "node scripts/make-achilles.mjs",
