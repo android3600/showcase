@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { both, createShapes, decalPlane, finish, shade, smoothOutline, writeModel } from './model-tools.mjs';
+import { both, createShapes, decalPlane, finish, onSides, shade, smoothOutline, writeModel } from './model-tools.mjs';
 import { ART, buildScorchTextures, CARD, DECALS } from './scorch-textures.mjs';
 
 // 원본 그림(400x200)의 화소 위치를 그대로 쓰고, 80화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -37,9 +37,6 @@ function slantFront(geometry) {
   for (let i = 0; i < p.count; i += 1) if (p.getX(i) > X(305)) p.setX(i, p.getX(i) + (Y(33) - p.getY(i)) * 0.24);
   return geometry;
 }
-
-/** 총열을 가로지르지 않게 옆면에만 붙이는 얇은 판. reach 는 바깥 면까지의 거리 */
-const onSides = (make, reach) => both((side) => make(0.012).translate(0, 0, side * (reach - 0.012)));
 
 /** 뒷면에 거울처럼 뒤집은 짝을 만든다. 몸체 윤곽을 따라가는 그림은 양쪽이 같은 자리에 와야 한다 */
 function mirrored(geometry) {

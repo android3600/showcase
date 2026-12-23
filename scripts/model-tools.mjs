@@ -162,6 +162,9 @@ export function both(make) {
   return [make(1), make(-1)];
 }
 
+/** 총열을 가로지르지 않게 옆면에만 붙이는 얇은 판. make 는 두께 절반을 받고, reach 는 바깥 면까지의 거리 */
+export const onSides = (make, reach) => both((side) => make(0.012).translate(0, 0, side * (reach - 0.012)));
+
 /** 잘게 나누고, 완만한 곳만 매끄러운 법선을 주고, 면이 향한 축을 따라 질감 좌표를 넣는다 */
 export function finish(geometry, tile) {
   const plain = geometry.index ? geometry.toNonIndexed() : geometry.clone();

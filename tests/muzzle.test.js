@@ -26,6 +26,7 @@ import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
+import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y) {
@@ -69,6 +70,9 @@ describe('총구', () => {
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
     ['블랙월 건', buildBlackwallParts, 96 / 270],
+    ['유키무라', buildYukimuraParts, 27.6 / 80],
+    ['스키피', buildSkippyParts, 27.6 / 80],
+    ['겐지로', buildGenjirohParts, 27.6 / 80],
     ['쓰나미 카파', buildKappaParts, 95 / 900],
     ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
     ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
