@@ -16,6 +16,7 @@ import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
+import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -56,6 +57,7 @@ describe('총구', () => {
     ['오마하', buildOmahaParts, 560 / 540],
     ['리지', buildLizzieParts, 560 / 540],
     ['타이콘', buildTyconParts, 218 / 276],
+    ['연소', buildScorchParts, 52.5 / 80],
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
