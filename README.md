@@ -19,7 +19,8 @@ npm run dev
 | `npm test` | 자동 테스트 |
 | `npm run build` | 배포용 파일을 `dist/` 에 만들기 |
 | `npm run make:dagger` | 단검 모델 다시 만들기 |
-| `npm run make:pistol` | 권총 모델 다시 만들기 |
+| `npm run make:pistol` | 슬로토매틱 모델 다시 만들기 |
+| `npm run make:unity` | 유니티 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -86,3 +87,4 @@ npm run dev
 |---|---|---|
 | `dagger.glb` | 직접 제작 (`scripts/make-dagger.mjs`) | 직접 만든 독자 디자인 |
 | `slaught-o-matic.glb` | 직접 제작 (`scripts/make-pistol.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `unity.glb` | 직접 제작 (`scripts/make-unity.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |

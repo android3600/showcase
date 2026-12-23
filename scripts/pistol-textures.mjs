@@ -1,17 +1,6 @@
 // 일회용 권총의 표면 질감: 붉은 플라스틱, 어두운 금속, 붙임 딱지
 import sharp from 'sharp';
-import { bake, clamp, drawScratches, layered, mix, noise, smooth } from './texture-tools.mjs';
-
-/** 사방으로 반복되는 잔 긁힘 */
-const scuffs = (size, count, seed) => drawScratches(size, size, count, seed, (random) => {
-  const angle = random() * Math.PI;
-  const length = 12 + random() * 90;
-  return {
-    x: random() * size, y: random() * size,
-    dx: Math.cos(angle) * length, dy: Math.sin(angle) * length,
-    thickness: 0.6 + random() * 1.1, opacity: 0.15 + random() * 0.6,
-  };
-});
+import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tools.mjs';
 
 /** 싸구려 붉은 플라스틱: 미세한 우툴두툴함, 손때, 긁힌 자국 */
 async function plastic() {

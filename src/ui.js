@@ -63,10 +63,9 @@ export function infoInset() {
   return window.innerWidth - info.getBoundingClientRect().left;
 }
 
-/** 무기 뒤에 깔리는 큰 이름. 긴 이름은 가장 긴 낱말 하나만 써서 크게 보여 준다 */
+/** 무기 뒤에 깔리는 큰 이름. '제조사 이름' 순서가 많으므로 마지막 낱말만 크게 보여 준다 */
 export function showBackdrop(entry) {
-  const words = entry?.name.split(' ') ?? [''];
-  backdrop.textContent = words.reduce((a, b) => (b.length > a.length ? b : a));
+  backdrop.textContent = entry?.name.split(' ').at(-1) ?? '';
   fitBackdrop();
 }
 

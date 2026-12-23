@@ -61,6 +61,17 @@ export async function drawScratches(width, height, count, seed, makeLine) {
   return (x, y) => raw[y * width + x] / 255;
 }
 
+/** 여러 방향으로 난 잔 긁힘 */
+export const scuffs = (size, count, seed) => drawScratches(size, size, count, seed, (random) => {
+  const angle = random() * Math.PI;
+  const length = 12 + random() * 90;
+  return {
+    x: random() * size, y: random() * size,
+    dx: Math.cos(angle) * length, dy: Math.sin(angle) * length,
+    thickness: 0.6 + random() * 1.1, opacity: 0.15 + random() * 0.6,
+  };
+});
+
 /**
  * 화소마다 표면을 계산해 텍스처 세 장으로 만든다
  * @param {(x: number, y: number) => { color: number[], ao: number, roughness: number, metalness: number, height: number }} surface

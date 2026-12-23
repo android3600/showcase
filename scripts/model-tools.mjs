@@ -1,0 +1,154 @@
+// 총 모델을 만드는 공용 도구: 도형 조립, 질감 좌표, 틈새 그림자, GLB 저장
+import { mkdir } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { Document, Logger, NodeIO } from '@gltf-transform/core';
+import { EXTMeshoptCompression, EXTTextureWebP, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { meshopt, weld } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { bakeOcclusion } from './occlusion.mjs';
+
+/**
+ * 그림의 화소 위치로 도형을 만드는 함수들
+ * @param {(px: number) => number} X 화소 x 를 모델 좌표로 바꾼다
+ * @param {(py: number) => number} Y 화소 y 를 모델 좌표로 바꾼다
+ */
+export function createShapes(X, Y) {
+  /** [화소 x, 반지름] 목록을 총열 축으로 돌려 만든 통 */
+  function tube(points, y, z = 0) {
+    const g = new THREE.LatheGeometry(points.map(([px, r]) => new THREE.Vector2(r, X(px))), 56);
+    // 세로축으로 돌린 것을 +X 방향으로 눕힌다
+    g.rotateZ(-Math.PI / 2);
+    g.translate(0, y, z);
+    return g;
+  }
+
+  /** 모서리가 둥근 상자. 중심 위치와 크기로 만든다 */
+  function block(cx, cy, cz, w, h, d, radius = 0.015) {
+    const g = new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2.1, h / 2.1, d / 2.1));
+    g.translate(cx, cy, cz);
+    return g;
+  }
+
+  /** 옆모습 윤곽(화소)을 좌우 두께로 부풀린 판. holes 는 뚫린 자리 */
+  function slab(outline, halfDepth, bevel, holes = []) {
+    const path = (list) => list.map(([px, py]) => new THREE.Vector2(X(px), Y(py)));
+    const shape = new THREE.Shape(path(outline));
+    shape.holes = holes.map((hole) => new THREE.Path(path(hole)));
+    const depth = 2 * (halfDepth - bevel);
+    const g = new THREE.ExtrudeGeometry(shape, {
+      depth, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 4,
+    });
+    g.translate(0, 0, -depth / 2);
+    return g;
+  }
+
+  /** 나사 머리: 납작한 원판 */
+  function screw(px, py, z, radius = 0.028) {
+    const g = new THREE.CylinderGeometry(radius, radius, 0.02, 20);
+    g.rotateX(Math.PI / 2);
+    g.translate(X(px), Y(py), z);
+    return g;
+  }
+
+  return { tube, block, slab, screw };
+}
+
+/** 붙임 딱지: 딱지 모음(sheet)에서 name 자리를 펴 바른 판 */
+export function decalPlane(sheet, name, width, height, segments = 1) {
+  const g = new THREE.PlaneGeometry(width, height, segments, segments);
+  const [left, top, w, h] = sheet[name];
+  const uv = g.getAttribute('uv');
+  for (let i = 0; i < uv.count; i += 1) {
+    uv.setXY(i, (left + uv.getX(i) * w) / sheet.size, (top + (1 - uv.getY(i)) * h) / sheet.size);
+  }
+  return g;
+}
+
+/** z 를 뒤집은 짝을 함께 돌려준다 */
+export function both(make) {
+  return [make(1), make(-1)];
+}
+
+/** 잘게 나누고, 완만한 곳만 매끄러운 법선을 주고, 면이 향한 축을 따라 질감 좌표를 넣는다 */
+export function finish(geometry, tile) {
+  const plain = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+  for (const name of Object.keys(plain.attributes)) if (name !== 'position') plain.deleteAttribute(name);
+  plain.computeVertexNormals();
+  const g = toCreasedNormals(new TessellateModifier(0.1, 5).modify(plain), 0.6);
+
+  const p = g.getAttribute('position');
+  const uv = new Float32Array(p.count * 2);
+  const triangle = new THREE.Triangle();
+  const face = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 3) {
+    triangle.setFromAttributeAndIndices(p, i, i + 1, i + 2);
+    triangle.getNormal(face);
+    const [nx, ny, nz] = [Math.abs(face.x), Math.abs(face.y), Math.abs(face.z)];
+    [triangle.a, triangle.b, triangle.c].forEach((v, k) => {
+      const [s, t] = nx > ny && nx > nz ? [v.z, v.y] : ny > nz ? [v.x, v.z] : [v.x, v.y];
+      uv.set([s / tile, -t / tile], (i + k) * 2);
+    });
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
+}
+
+/** 틈새 그림자를 정점 색으로 넣는다 */
+export function shade(geometries, options = { cell: 0.018, distance: 0.26, strength: 1.9 }) {
+  const shades = bakeOcclusion(geometries, options);
+  geometries.forEach((g, k) => {
+    g.setAttribute('color', new THREE.Float32BufferAttribute([...shades[k]].flatMap((v) => [v, v, v]), 3));
+  });
+}
+
+/**
+ * 부품과 질감을 묶어 GLB 로 저장한다
+ * @param {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]} parts
+ * @param {Record<string, { color: Buffer, orm: Buffer, normal: Buffer }>} surfaces 표면 이름마다 질감 세 장
+ * @param {Buffer} decalImage 'decal' 표면에 쓰는 투명 딱지 모음
+ */
+export async function writeModel(outputPath, modelName, parts, surfaces, decalImage) {
+  const doc = new Document();
+  const buffer = doc.createBuffer();
+  const root = doc.createNode(modelName);
+  doc.createScene(modelName).addChild(root);
+  doc.createExtension(EXTTextureWebP).setRequired(true);
+
+  const texture = (name, image) => doc.createTexture(name).setImage(image).setMimeType('image/webp');
+  const materials = {};
+  for (const [name, images] of Object.entries(surfaces)) {
+    const orm = texture(`${name}-orm`, images.orm);
+    materials[name] = doc.createMaterial(name)
+      .setBaseColorTexture(texture(`${name}-color`, images.color))
+      .setMetallicRoughnessTexture(orm)
+      .setNormalTexture(texture(`${name}-normal`, images.normal));
+  }
+  materials.decal = doc.createMaterial('decal')
+    .setBaseColorTexture(texture('decal-color', decalImage))
+    .setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.55);
+
+  for (const { name, geometry, material } of parts) {
+    const accessor = (key, type) => doc.createAccessor(`${name}-${key}`).setType(type).setBuffer(buffer)
+      .setArray(new Float32Array(geometry.getAttribute(key).array));
+    const primitive = doc.createPrimitive()
+      .setAttribute('POSITION', accessor('position', 'VEC3'))
+      .setAttribute('NORMAL', accessor('normal', 'VEC3'))
+      .setAttribute('TEXCOORD_0', accessor('uv', 'VEC2'))
+      .setMaterial(materials[material.surface]);
+    if (geometry.hasAttribute('color')) primitive.setAttribute('COLOR_0', accessor('color', 'VEC3'));
+    root.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(primitive)));
+  }
+
+  await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
+  doc.setLogger(new Logger(Logger.Verbosity.ERROR));
+  await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder }));
+  await mkdir(dirname(outputPath), { recursive: true });
+  await new NodeIO()
+    .registerExtensions([EXTTextureWebP, EXTMeshoptCompression, KHRMeshQuantization])
+    .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder })
+    .write(outputPath, doc);
+}

@@ -1,18 +1,13 @@
 // 일회용 권총 모델 만들기: 도형을 조립해 models/slaught-o-matic.glb 로 내보낸다
 // 사용자가 준 옆모습 그림을 보고 비율을 잡았고, 보이지 않는 면은 상상해서 채웠다.
 // 모양만 있는 전시용 모델이며, 수치를 바꾼 뒤 npm run make:pistol 로 다시 뽑는다.
-import { mkdir, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { Document, Logger, NodeIO } from '@gltf-transform/core';
-import { EXTMeshoptCompression, EXTTextureWebP, KHRMeshQuantization } from '@gltf-transform/extensions';
-import { meshopt, weld } from '@gltf-transform/functions';
-import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
-import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { bakeOcclusion } from './occlusion.mjs';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { both, createShapes, decalPlane, finish, shade, writeModel } from './model-tools.mjs';
 import { buildPistolTextures, DECALS } from './pistol-textures.mjs';
 
 // 그림에서 잰 화소 위치를 그대로 쓰고, 100화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -22,45 +17,12 @@ const AXIS_Y = Y(62); // 총열 가운데 높이
 const GRIP_ANGLE = -0.258; // 손잡이가 뒤로 기운 각도
 const GRIP_HALF = 0.19; // 손잡이 두께의 절반
 
+const { tube: tubeAt, block, slab, screw } = createShapes(X, Y);
+const tube = (points) => tubeAt(points, AXIS_Y);
+const decal = (...args) => decalPlane(DECALS, ...args);
+
 /** 앞쪽 덮개의 반지름. 총구로 갈수록 굵어진다 */
 const shroudRadius = (x) => 0.285 + 0.05 * ((x - X(145)) / 1.1);
-
-/** [화소 x, 반지름] 목록을 총열 축으로 돌려 만든 통 */
-function tube(points, y = AXIS_Y, z = 0) {
-  const g = new THREE.LatheGeometry(points.map(([px, r]) => new THREE.Vector2(r, X(px))), 56);
-  // 세로축으로 돌린 것을 +X 방향으로 눕힌다
-  g.rotateZ(-Math.PI / 2);
-  g.translate(0, y, z);
-  return g;
-}
-
-/** 모서리가 둥근 상자. 중심 위치와 크기로 만든다 */
-function block(cx, cy, cz, w, h, d, radius = 0.015) {
-  const g = new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2.1, h / 2.1, d / 2.1));
-  g.translate(cx, cy, cz);
-  return g;
-}
-
-/** 옆모습 윤곽(화소)을 좌우 두께로 부풀린 판. holes 는 뚫린 자리 */
-function slab(outline, halfDepth, bevel, holes = []) {
-  const path = (list) => list.map(([px, py]) => new THREE.Vector2(X(px), Y(py)));
-  const shape = new THREE.Shape(path(outline));
-  shape.holes = holes.map((hole) => new THREE.Path(path(hole)));
-  const depth = 2 * (halfDepth - bevel);
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 4,
-  });
-  g.translate(0, 0, -depth / 2);
-  return g;
-}
-
-/** 나사 머리: 납작한 원판 */
-function screw(px, py, z, radius = 0.028) {
-  const g = new THREE.CylinderGeometry(radius, radius, 0.02, 20);
-  g.rotateX(Math.PI / 2);
-  g.translate(X(px), Y(py), z);
-  return g;
-}
 
 /** 손잡이를 따라 기운 자리에 놓는다. down = 위에서 내려온 길이, front = 앞쪽으로 나온 길이 */
 function onGrip(geometry, down, front, z = 0) {
@@ -68,17 +30,6 @@ function onGrip(geometry, down, front, z = 0) {
   geometry.rotateZ(GRIP_ANGLE);
   geometry.translate(X(126), Y(88), 0);
   return geometry;
-}
-
-/** 붙임 딱지: 딱지 모음에서 name 자리를 펴 바른 판 */
-function decal(name, width, height, segments = 1) {
-  const g = new THREE.PlaneGeometry(width, height, segments, segments);
-  const [left, top, w, h] = DECALS[name];
-  const uv = g.getAttribute('uv');
-  for (let i = 0; i < uv.count; i += 1) {
-    uv.setXY(i, (left + uv.getX(i) * w) / DECALS.size, (top + (1 - uv.getY(i)) * h) / DECALS.size);
-  }
-  return g;
 }
 
 /** 평평한 판을 총열 둘레에 감는다. 판의 y 는 둘레를 따라간 길이가 된다 */
@@ -92,11 +43,6 @@ function wrap(geometry, cx, cy, radiusAt) {
   }
   geometry.computeVertexNormals();
   return geometry;
-}
-
-/** z 를 뒤집은 짝을 함께 돌려준다 */
-function both(make) {
-  return [make(1), make(-1)];
 }
 
 function buildShell() {
@@ -225,30 +171,6 @@ function buildDecals() {
   });
 }
 
-/** 잘게 나누고, 완만한 곳만 매끄러운 법선을 주고, 면이 향한 축을 따라 질감 좌표를 넣는다 */
-function finish(geometry, tile) {
-  const plain = geometry.index ? geometry.toNonIndexed() : geometry.clone();
-  for (const name of Object.keys(plain.attributes)) if (name !== 'position') plain.deleteAttribute(name);
-  plain.computeVertexNormals();
-  const g = toCreasedNormals(new TessellateModifier(0.1, 5).modify(plain), 0.6);
-
-  const p = g.getAttribute('position');
-  const uv = new Float32Array(p.count * 2);
-  const triangle = new THREE.Triangle();
-  const face = new THREE.Vector3();
-  for (let i = 0; i < p.count; i += 3) {
-    triangle.setFromAttributeAndIndices(p, i, i + 1, i + 2);
-    triangle.getNormal(face);
-    const [nx, ny, nz] = [Math.abs(face.x), Math.abs(face.y), Math.abs(face.z)];
-    [triangle.a, triangle.b, triangle.c].forEach((v, k) => {
-      const [s, t] = nx > ny && nx > nz ? [v.z, v.y] : ny > nz ? [v.x, v.z] : [v.x, v.y];
-      uv.set([s / tile, -t / tile], (i + k) * 2);
-    });
-  }
-  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  return g;
-}
-
 /**
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
@@ -257,11 +179,7 @@ export function buildPistolParts() {
   const metal = mergeGeometries(buildMetal().map((g) => finish(g, 0.4)));
   const decals = mergeGeometries(buildDecals()).toNonIndexed();
 
-  const options = { cell: 0.018, distance: 0.26, strength: 1.9 };
-  const shades = bakeOcclusion([shell, metal], options);
-  [shell, metal].forEach((g, k) => {
-    g.setAttribute('color', new THREE.Float32BufferAttribute([...shades[k]].flatMap((v) => [v, v, v]), 3));
-  });
+  shade([shell, metal]);
 
   return [
     { name: 'shell', geometry: shell, material: { surface: 'plastic' } },
@@ -271,46 +189,8 @@ export function buildPistolParts() {
 }
 
 export async function writePistol(outputPath) {
-  const doc = new Document();
-  const buffer = doc.createBuffer();
-  const root = doc.createNode('pistol');
-  doc.createScene('pistol').addChild(root);
-  doc.createExtension(EXTTextureWebP).setRequired(true);
-
-  const images = await buildPistolTextures();
-  const texture = (name, image) => doc.createTexture(name).setImage(image).setMimeType('image/webp');
-  const materials = {};
-  for (const name of ['plastic', 'metal']) {
-    const orm = texture(`${name}-orm`, images[name].orm);
-    materials[name] = doc.createMaterial(name)
-      .setBaseColorTexture(texture(`${name}-color`, images[name].color))
-      .setMetallicRoughnessTexture(orm)
-      .setNormalTexture(texture(`${name}-normal`, images[name].normal));
-  }
-  materials.decal = doc.createMaterial('decal')
-    .setBaseColorTexture(texture('decal-color', images.decal))
-    .setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.55);
-
-  for (const { name, geometry, material } of buildPistolParts()) {
-    const accessor = (key, type) => doc.createAccessor(`${name}-${key}`).setType(type).setBuffer(buffer)
-      .setArray(new Float32Array(geometry.getAttribute(key).array));
-    const primitive = doc.createPrimitive()
-      .setAttribute('POSITION', accessor('position', 'VEC3'))
-      .setAttribute('NORMAL', accessor('normal', 'VEC3'))
-      .setAttribute('TEXCOORD_0', accessor('uv', 'VEC2'))
-      .setMaterial(materials[material.surface]);
-    if (geometry.hasAttribute('color')) primitive.setAttribute('COLOR_0', accessor('color', 'VEC3'));
-    root.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(primitive)));
-  }
-
-  await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
-  doc.setLogger(new Logger(Logger.Verbosity.ERROR));
-  await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder }));
-  await mkdir(dirname(outputPath), { recursive: true });
-  await new NodeIO()
-    .registerExtensions([EXTTextureWebP, EXTMeshoptCompression, KHRMeshQuantization])
-    .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder })
-    .write(outputPath, doc);
+  const { decal: decalImage, ...surfaces } = await buildPistolTextures();
+  await writeModel(outputPath, 'pistol', buildPistolParts(), surfaces, decalImage);
 }
 
 // 직접 실행했을 때만 파일을 쓴다

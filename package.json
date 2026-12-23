@@ -10,6 +10,7 @@
     "test": "vitest run",
     "make:dagger": "node scripts/make-dagger.mjs",
     "make:pistol": "node scripts/make-pistol.mjs",
+    "make:unity": "node scripts/make-unity.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
