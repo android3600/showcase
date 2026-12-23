@@ -94,17 +94,21 @@ function buildFrame() {
   const teeth = [[982, 1011], [1035, 1090], [1114, 1170], [1194, 1250], [1274, 1330]];
   return [
     slab(receiver, FRAME_HALF, 0.022),
-    // 손잡이 위쪽 덮개
-    slab([[234, 276], [384, 273], [402, 306], [470, 309], [483, 322], [414, 396], [350, 400], [336, 430], [276, 418], [266, 350]],
-      GRIP_HALF + 0.012, 0.024),
-    // 방아쇠울: 앞쪽에서 내려와 뒤로 굽은 갈고리
-    slab([[700, 366], [860, 366], [859, 392], [828, 446], [726, 510], [640, 510], [629, 496], [640, 485], [694, 486], [722, 471],
-      [737, 446], [740, 415], [728, 391]], 0.085, 0.016),
     slab([[430, 396], [466, 418], [480, 445], [497, 468], [482, 493], [450, 483], [420, 474]], 0.12, 0.02),
     slab([[972, 295], [1330, 295], [1330, 318], [972, 318]], FRAME_HALF + 0.006, 0.016),
     ...teeth.map(([left, right]) => slab([[left, 328], [right, 328], [right, 352], [left, 352]], 0.165, 0.014)),
   ];
 }
+
+/** 손잡이 위쪽 덮개와 방아쇠울. 변형 모델에서 몸체와 색을 달리하는 부품 */
+const buildShell = () => [
+  // 손잡이 위쪽 덮개
+  slab([[234, 276], [384, 273], [402, 306], [470, 309], [483, 322], [414, 396], [350, 400], [336, 430], [276, 418], [266, 350]],
+    GRIP_HALF + 0.012, 0.024),
+  // 방아쇠울: 앞쪽에서 내려와 뒤로 굽은 갈고리
+  slab([[700, 366], [860, 366], [859, 392], [828, 446], [726, 510], [640, 510], [629, 496], [640, 485], [694, 486], [722, 471],
+    [737, 446], [740, 415], [728, 391]], 0.085, 0.016),
+];
 
 /** 총열 아래의 어두운 안쪽 뼈대 */
 const buildRail = () => [
@@ -195,7 +199,8 @@ const NUE = { decals: [['maker', 0.83, 0.1297, 598, 180, SLIDE_HALF + 0.002]] };
  * @param {string} [options.slide] 슬라이드 옆면
  * @param {string} [options.ribs] 슬라이드 옆면의 세로 홈
  * @param {string} [options.seat] 안전장치가 앉은 자리
- * @param {string} [options.frame] 몸체와 방아쇠울
+ * @param {string} [options.frame] 몸체
+ * @param {string} [options.shell] 손잡이 위쪽 덮개와 방아쇠울, 작은 나사와 단추
  * @param {string} [options.gripBody] 손잡이 뼈대
  * @param {string} [options.grip] 손잡이 판
  * @param {string} [options.accent] 공이치기, 방아쇠, 가늠자
@@ -208,11 +213,12 @@ const NUE = { decals: [['maker', 0.83, 0.1297, 598, 180, SLIDE_HALF + 0.002]] };
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
 export function buildNueParts({
-  decals, top = 'silver', slide = 'slide', frame = 'frame', gripBody = frame, grip = 'grip', accent = 'dark', lever = 'silver',
+  decals, top = 'silver', slide = 'slide', frame = 'frame', shell = frame, gripBody = shell, grip = 'grip', accent = 'dark', lever = 'silver',
   chamber = top, ribs = slide, seat = accent, boreEnd = 1244, sheet = DECALS, extra = [],
 } = NUE) {
   const parts = [
     ['frame', frame, buildFrame(), 1],
+    ['shell', shell, buildShell(), 1],
     ['rail', 'rail', buildRail(), 0.5],
     ['top', top, buildTop(), 1],
     ['slide', slide, buildSlide(), 1],
@@ -222,7 +228,7 @@ export function buildNueParts({
     ['grip', gripBody, buildGrip(), 1],
     ['panel', grip, buildPanel(), 0.6],
     ['dark', accent, buildDark(), 0.4],
-    ['fittings', frame, buildFittings(), 0.5],
+    ['fittings', shell, buildFittings(), 0.5],
     ['lever', lever, buildLever(), 0.5],
     ...extra,
   ].map(([name, surface, pieces, tile]) => ({
@@ -238,6 +244,24 @@ export function buildNueParts({
   });
   return parts;
 }
+
+/** 데스 앤 택스: 보라 줄무늬 슬라이드와 자줏빛 몸체에 회색 손잡이를 쓴다 */
+export const buildTaxesParts = () => buildNueParts({
+  top: 'stripes',
+  slide: 'paint',
+  shell: 'shell',
+  seat: 'paint',
+  chamber: 'silver',
+  decals: NUE.decals,
+  extra: [
+    // 몸체 뒤쪽을 덮는 회색 꼬리
+    ['tail', 'shell', [slab([[74, 284], [83, 257], [100, 251], [186, 251], [206, 272], [246, 274], [262, 330], [172, 380], [170, 334],
+      [144, 316], [84, 305]], FRAME_HALF + 0.004, 0.022)], 1],
+    // 손잡이 앞면을 따라 내려오는 자줏빛 띠
+    ['strap', 'frame', [slab([[424, 400], [452, 400], [450, 474], [424, 508], [340, 768], [312, 768]], 0.13, 0.02)], 1],
+    ['pin', 'frame', both((side) => screw(790, 312, side * (FRAME_HALF + 0.003), 0.044)), 0.5],
+  ],
+});
 
 /** 라 칭고나 도라다의 총구 앞 보정기: 은빛 윗면이 비스듬한 틈 세 개로 갈라져 있다 */
 function buildCompensator() {
