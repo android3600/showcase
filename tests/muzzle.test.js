@@ -20,6 +20,8 @@ import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
+import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
+import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -111,6 +113,8 @@ describe('총구', () => {
     ['동무의 망치', buildHammerParts, BURYA_BARREL_Y],
     ['라이카', buildLaikaParts, BURYA_BARREL_Y],
     ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
+    ['버짓 암즈 기요틴', buildGuillotineParts, GUILLOTINE_Y],
+    ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

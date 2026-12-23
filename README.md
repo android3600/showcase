@@ -73,6 +73,8 @@ npm run dev
 | `npm run make:hammer` | 동무의 망치 모델 다시 만들기 (부르야와 같은 모양, 붉은 쇠와 얼룩진 칠) |
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
 | `npm run make:coronation` | 코로네이션 모델 다시 만들기 (부르야 몸체에 긴 총열, 금빛 덮개와 손잡이) |
+| `npm run make:guillotine` | 버짓 암즈 기요틴 모델 다시 만들기 (서브 머신건 몸체) |
+| `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -194,3 +196,5 @@ npm run dev
 | `comrades-hammer.glb` | 직접 제작 (`scripts/make-comrades-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `laika.glb` | 직접 제작 (`scripts/make-laika.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `coronation.glb` | 직접 제작 (`scripts/make-coronation.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `guillotine.glb` | 직접 제작 (`scripts/make-guillotine.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
+| `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |

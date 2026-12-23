@@ -63,6 +63,8 @@
     "make:hammer": "node scripts/make-comrades-hammer.mjs",
     "make:laika": "node scripts/make-laika.mjs",
     "make:coronation": "node scripts/make-coronation.mjs",
+    "make:guillotine": "node scripts/make-guillotine.mjs",
+    "make:guillotine-xmod2": "node scripts/make-guillotine-xmod2.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
