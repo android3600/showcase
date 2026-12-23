@@ -72,6 +72,9 @@ import { buildHawkParts } from '../scripts/make-hawk.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
+import { BARREL_Y as ACHILLES_Y, buildAchillesParts } from '../scripts/make-achilles.mjs';
+import { buildAchillesXmod2Parts } from '../scripts/make-achilles-xmod2.mjs';
+import { buildWidowMakerParts } from '../scripts/make-widow-maker.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y) {
@@ -162,6 +165,9 @@ describe('총구', () => {
     ['핏불', buildPitBullParts, AJAX_Y],
     ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
     ['헤라클레스 3AX', buildHerculesParts, HERCULES_Y],
+    ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
+    ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
+    ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
     ['쓰나미 큐비', buildKyubiParts, KYUBI_Y],
     ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
     ['호크', buildHawkParts, KYUBI_Y],
