@@ -172,6 +172,10 @@
     "make:jinchu-maru": "node scripts/make-jinchu-maru.mjs",
     "make:byakko": "node scripts/make-byakko.mjs",
     "make:errata": "node scripts/make-errata.mjs",
+    "make:claw": "node scripts/make-claw.mjs",
+    "make:claw-xmod2": "node scripts/make-claw-xmod2.mjs",
+    "make:tomahawk": "node scripts/make-tomahawk.mjs",
+    "make:agaou": "node scripts/make-agaou.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
