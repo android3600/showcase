@@ -4,6 +4,7 @@ import { AXLE, buildHellaParts, WHEELS } from '../scripts/make-hella.mjs';
 import { LOOK as SIXTH_STREET } from '../scripts/make-hella-6th-street.mjs';
 import { LOOK as COMBAT_CAB } from '../scripts/make-hella-combat-cab.mjs';
 import { LOOK as SCAVENGER } from '../scripts/make-hella-scavenger.mjs';
+import { LOOK as VOYAGE } from '../scripts/make-hella-voyage.mjs';
 
 const material = new THREE.MeshBasicMaterial();
 const SEE_THROUGH = ['glass', 'lens', 'livery', 'decals'];
@@ -21,6 +22,7 @@ function inspect(look) {
     surface: (name) => parts.find((part) => part.name === name)?.material.surface,
     boxOf: (name) => new THREE.Box3().setFromBufferAttribute(parts.find((part) => part.name === name).geometry.getAttribute('position')),
     left: (x, y) => seen([x, y, 3], [0, 0, -1]), right: (x, y) => seen([x, y, -3], [0, 0, 1]),
+    top: (x, z) => seen([x, 4, z], [0, -1, 0]),
     front: (y, z) => seen([-4, y, z], [1, 0, 0]), back: (y, z) => seen([4, y, z], [-1, 0, 0]),
   };
 }
@@ -72,6 +74,21 @@ describe('아처 헬라', () => {
     expect([cab.surface('wheels'), cab.surface('roof'), cab.surface('body')]).toEqual(['fin', 'roof', 'body']);
     expect([scavenger.surface('front-doors'), scavenger.surface('hood'), scavenger.surface('body')]).toEqual(['doors', 'hood', 'body']);
     expect([base.surface('front-doors'), base.surface('roof')]).toEqual(['body', 'body']);
+  }, 60000);
+
+  it('보야지는 지붕에 태양광 판 석 장과 전선 상자가 있고 뒷면이 다르다', () => {
+    const voyage = inspect(VOYAGE);
+    for (const [x, z] of [[0.655, 0.375], [0.135, 0.375], [0.215, -0.385]]) expect(voyage.top(x + 0.02, z + 0.02)).toBe('solar-cells');
+    expect(base.top(0.155, 0.395)).toBe('roof');
+    expect(voyage.top(0.7, -0.4)).toBe('roof');
+    const junction = voyage.boxOf('junction-box');
+    expect(junction.min.z).toBeGreaterThan(0.4);
+    expect(junction.min.x).toBeGreaterThan(1.6);
+    expect([voyage.back(0.74, 0), voyage.back(0.74, 0.64), voyage.back(0.74, -0.64)]).toEqual(['tail-panel', 'taillights', 'taillights']);
+    // 배기관이 양쪽에 두 개씩 있다
+    for (const z of [0.62, 0.5, -0.5, -0.62]) expect(voyage.back(0.195, z)).toBe('exhaust-holes');
+    for (const { geometry } of voyage.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
+    expect(voyage.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(260000);
   }, 60000);
 
   it('값이 정상이고 면 수가 지나치게 많지 않다', () => {

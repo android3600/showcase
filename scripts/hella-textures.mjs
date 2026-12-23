@@ -16,6 +16,8 @@ export const SHEET = {
   left: [0, 0, 2048, 500], right: [0, 500, 2048, 500], hood: [0, 1000, 640, 700],
   plate: [660, 1010, 360, 190], meter: [1040, 1010, 360, 180], archer: [660, 1220, 420, 60], hella: [1100, 1220, 260, 60],
   warning: [660, 1300, 200, 60], bracket: [880, 1300, 110, 160], model: [1010, 1300, 200, 80],
+  // 보야지에만 있는 그림
+  'roof-mark': [660, 1480, 240, 290], target: [920, 1480, 100, 100], unit: [1040, 1480, 220, 70], 'plain-plate': [1280, 1480, 360, 190], 'wide-archer': [660, 1790, 1000, 60],
 };
 
 /** 앞바퀴와 뒷바퀴 자리 (모델과 같은 값) */
@@ -66,9 +68,11 @@ function sideMarks(pen) {
   ].join('');
 }
 
+/** 그림 한 장에서 name 자리에 그린다 */
+export const at = (name, body) => `<g transform="translate(${SHEET[name][0]} ${SHEET[name][1]})">${body}</g>`;
+
 /** 어느 헬라에나 있는 번호판, 계기판, 이름표. 글자와 그림은 모두 새로 그렸다 */
 function commonArt() {
-  const at = (name, body) => `<g transform="translate(${SHEET[name][0]} ${SHEET[name][1]})">${body}</g>`;
   const code = Array.from({ length: 20 }, (_, i) => `<rect x="${36 + i * 14}" y="84" width="${[7, 4, 9, 5][(i * 7) % 4]}" height="${70 + ((i * 5) % 3) * 9}"/>`).join('');
   const corner = (x, y, dx, dy) => `<path d="M${x} ${y + dy * 26} V${y} H${x + dx * 26}"/>`;
   return [
@@ -137,17 +141,17 @@ async function distress(svg, amount) {
 
 /**
  * 차체에 덧입힐 그림 한 장
- * @param {{ rust: { amount: number, specks: number, colors: number[][], seed: number }, side?: (pen: ReturnType<typeof sidePen>) => string, hood?: string, fade?: number }} look
- *   side 는 옆면 그림, hood 는 앞 덮개 그림, fade 는 그림이 지워진 정도
+ * @param {{ rust: { amount: number, specks: number, colors: number[][], seed: number }, side?: (pen: ReturnType<typeof sidePen>) => string, hood?: string, fade?: number, badges?: string }} look
+ *   side 는 옆면 그림, hood 는 앞 덮개 그림, fade 는 그림이 지워진 정도, badges 는 그 차에만 있는 이름표
  */
-export async function drawLivery({ rust, side = () => '', hood = '', fade = 0.6 }) {
+export async function drawLivery({ rust, side = () => '', hood = '', fade = 0.6, badges = '' }) {
   const wrap = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" font-family="DejaVu Sans, sans-serif" font-weight="bold">${body}</svg>`;
   const place = ([left, top, width, height], body) => `<svg x="${left}" y="${top}" width="${width}" height="${height}">${body}</svg>`;
   const both = (draw) => [1, -1].map((s) => place(s > 0 ? SHEET.left : SHEET.right, draw(sidePen(s)))).join('');
   const raw = { width: SIZE, height: SIZE, channels: 4 };
   const art = await distress(wrap(both(side) + place(SHEET.hood, hood)), fade);
   return sharp(art, { raw }).composite([
-    { input: rustLayer(rust), raw }, { input: Buffer.from(wrap(both(sideMarks) + commonArt())) },
+    { input: rustLayer(rust), raw }, { input: Buffer.from(wrap(both(sideMarks) + commonArt() + badges)) },
   ]).webp({ quality: 88, alphaQuality: 100 }).toBuffer();
 }
 
