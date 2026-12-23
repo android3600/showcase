@@ -10,12 +10,12 @@ const FONT = 'font-family="Liberation Sans, Arial, sans-serif" font-weight="bold
 const PALE = '#c6ccca';
 
 /** 제조사 표식, 이름, 일련번호, 조준 장치 표지. 직접 그렸고 게임 이미지는 쓰지 않는다 */
-export async function decals() {
+export async function decals(title = 'ASHURA', serial = 'TNM-07 S') {
   // 어두운 몸체에 붙이므로 제조사 표식은 밝은 글자로 뒤집는다
   const maker = await sharp(await tsunamiMark()).negate({ alpha: false }).extract({ left: 0, top: 0, width: 1024, height: 160 }).png().toBuffer();
   const drawn = `<svg xmlns="http://www.w3.org/2000/svg" width="${DECALS.size}" height="${DECALS.size}" fill="${PALE}">
-    <text ${FONT} font-size="124" transform="translate(6 290) scale(1.4 1)" fill-opacity="0.85">ASHURA</text>
-    <text ${FONT} font-size="72" x="6" y="402" fill-opacity="0.7">TNM-07 S</text>
+    <text ${FONT} font-size="124" transform="translate(6 290) scale(1.4 1)" fill-opacity="0.85">${title}</text>
+    <text ${FONT} font-size="72" x="6" y="402" fill-opacity="0.7">${serial}</text>
     <g fill-opacity="0.75"><circle cx="584" cy="375" r="30" fill="none" stroke="${PALE}" stroke-width="8"/><circle cx="584" cy="375" r="9"/>
       <path d="M580 336H588V356H580ZM580 394H588V414H580ZM545 371H565V379H545ZM603 371H623V379H603Z"/>
       <text ${FONT} font-size="52" x="644" y="395">SMART LINK</text></g>

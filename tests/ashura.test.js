@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { DECALS } from '../scripts/ashura-textures.mjs';
 import { buildAshuraParts, X, Y } from '../scripts/make-ashura.mjs';
+import { buildYashaParts } from '../scripts/make-yasha.mjs';
 
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
 const parts = buildAshuraParts();
@@ -21,7 +22,7 @@ describe('쓰나미 아슈라', () => {
     expect(size.x).toBeGreaterThan(size.y * 3.5);
     expect(whole.max.z).toBeCloseTo(-whole.min.z, 3);
     expect(pick('pad').min.x).toBeCloseTo(whole.min.x, 3);
-    expect(pick('barrel').max.x).toBeCloseTo(whole.max.x, 3);
+    expect(pick('muzzle').max.x).toBeCloseTo(whole.max.x, 3);
   });
 
   it.each([
@@ -44,5 +45,15 @@ describe('쓰나미 아슈라', () => {
       triangles += geometry.getAttribute('position').count / 3;
     }
     expect(triangles).toBeLessThan(100000);
+  });
+});
+
+describe('야샤', () => {
+  it('아슈라와 같은 몸체에 붉은 칠만 다르다', () => {
+    const variant = buildYashaParts();
+    expect(variant.map(({ name }) => name)).toEqual(parts.map(({ name }) => name));
+    const surfaceOf = (name) => variant.find((part) => part.name === name).material.surface;
+    for (const name of ['body', 'barrel', 'sensor', 'label']) expect(surfaceOf(name), name).toBe('red');
+    for (const name of ['lower', 'fore', 'stock']) expect(surfaceOf(name), name).toBe(parts.find((part) => part.name === name).material.surface);
   });
 });
