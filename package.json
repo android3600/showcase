@@ -81,6 +81,7 @@
     "make:shingen": "node scripts/make-shingen.mjs",
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
     "make:chesapeake": "node scripts/make-chesapeake.mjs",
+    "make:sor22": "node scripts/make-sor22.mjs",
     "make:pizdets": "node scripts/make-pizdets.mjs",
     "make:ajax": "node scripts/make-ajax.mjs",
     "make:moron-labe": "node scripts/make-moron-labe.mjs",
