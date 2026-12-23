@@ -55,6 +55,9 @@ function ring(px, py, z, radius, thickness) {
   return g;
 }
 
+/** 같은 몸체에 부품을 더하는 변형 모델이 쓰는 도구 */
+export const shapes = { X, Y, tube, block, slab, screw, box, rail, ring, place };
+
 /** 위쪽 모서리가 깎인 슬라이드 단면 */
 const slideSection = [
   [-SLIDE_HALF, 272], [SLIDE_HALF, 272], [SLIDE_HALF, 180], [SLIDE_HALF - 0.075, 137],
@@ -166,33 +169,49 @@ function buildDark() {
   ];
 }
 
-function buildDecals(emblem) {
-  const place = (name, width, height, px, py, z) => both((side) => {
-    const g = decalPlane(DECALS, name, width, height);
+/** 옆면 좌우에 각인을 붙인다. 반대쪽도 글자가 뒤집히지 않는다 */
+function place(sheet, name, width, height, px, py, z) {
+  return both((side) => {
+    const g = decalPlane(sheet, name, width, height);
     if (side < 0) g.rotateY(Math.PI);
     return g.translate(X(px), Y(py), side * z);
   });
+}
+
+function buildDecals(emblem) {
   return [
-    ...(emblem ? place('emblem', 0.27, 0.27, 1637, 368, FRAME_HALF + 0.002) : []),
-    ...place('caliber', 0.27, 0.0686, 1100, 205, SLIDE_HALF - 0.028),
+    ...(emblem ? place(DECALS, 'emblem', 0.27, 0.27, 1637, 368, FRAME_HALF + 0.002) : []),
+    ...place(DECALS, 'caliber', 0.27, 0.0686, 1100, 205, SLIDE_HALF - 0.028),
   ];
 }
 
 /**
- * @param {{ painted?: boolean }} options painted 면 몸체와 슬라이드를 한 무늬로 칠하고, 문양을 빼고, 레일과 핀은 검게 둔다
+ * 같은 몸체를 쓰는 변형을 만들 수 있게 일부를 고를 수 있다
+ * @param {object} options
+ * @param {number} options.frameTile 몸체 질감 한 장이 덮는 길이
+ * @param {boolean} options.emblem 옆면 문양을 넣을지
+ * @param {string | null} options.rail 총열 아래 레일을 칠할 표면 이름. null 이면 뺀다
+ * @param {string} options.pin 분해용 핀을 칠할 표면 이름
+ * @param {Record<string, THREE.BufferGeometry[]>} options.extra 표면 이름마다 덧붙일 부품
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildUnityParts({ painted = false } = {}) {
-  const join = (pieces, tile) => mergeGeometries(pieces.map((g) => finish(g, tile)));
+export function buildUnityParts({ frameTile = 0.7, emblem = true, rail: railSurface = 'frame', pin = 'slide', extra = {} } = {}) {
+  const join = (name, pieces, tile) => mergeGeometries([
+    ...pieces,
+    ...(railSurface === name ? buildRail() : []),
+    ...(pin === name && name !== 'slide' ? buildPin() : []),
+    ...(extra[name] ?? []),
+  ].map((g) => finish(g, tile)));
   const parts = [
-    ['frame', join(painted ? buildFrame() : [...buildFrame(), ...buildRail()], painted ? 1.1 : 0.7)],
-    ['slide', join(buildSlide(painted ? [] : buildPin()), 1.1)],
-    ['grip', join(buildGrip(), 0.5)],
-    ['steel', join(buildSteel(!painted), 0.4)],
-    ['dark', join(painted ? [...buildDark(), ...buildRail(), ...buildPin()] : buildDark(), 0.4)],
-  ].map(([name, geometry]) => ({ name, geometry, material: { surface: name } }));
+    ['frame', buildFrame(), frameTile],
+    ['slide', buildSlide(pin === 'slide' ? buildPin() : []), 1.1],
+    ['grip', buildGrip(), 0.5],
+    ['steel', buildSteel(emblem), 0.4],
+    ['dark', buildDark(), 0.4],
+  ].map(([name, pieces, tile]) => ({ name, geometry: join(name, pieces, tile), material: { surface: name } }));
   shade(parts.map((part) => part.geometry));
-  parts.push({ name: 'decals', geometry: mergeGeometries(buildDecals(!painted)).toNonIndexed(), material: { surface: 'decal' } });
+  const decals = mergeGeometries([...buildDecals(emblem), ...(extra.decal ?? [])]).toNonIndexed();
+  parts.push({ name: 'decals', geometry: decals, material: { surface: 'decal' } });
   return parts;
 }
 

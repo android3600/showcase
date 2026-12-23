@@ -12,6 +12,7 @@
     "make:pistol": "node scripts/make-pistol.mjs",
     "make:unity": "node scripts/make-unity.mjs",
     "make:cheetah": "node scripts/make-cheetah.mjs",
+    "make:majesty": "node scripts/make-majesty.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tools.mjs';
 
 /** 무광 코팅을 입힌 몸체 */
-async function frame() {
+export async function frame() {
   const size = 512;
   const scratch = await scuffs(size, 45, 21);
   return bake(size, size, 1, (x, y) => {
@@ -23,7 +23,7 @@ async function frame() {
 }
 
 /** 앞뒤로 결이 난 금속 슬라이드. 손이 닿는 곳이 닳아 있다 */
-async function slide() {
+export async function slide() {
   const size = 1024;
   const scratch = await scuffs(size, 110, 8);
   return bake(size, size, 1, (x, y) => {

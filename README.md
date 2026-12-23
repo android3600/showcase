@@ -22,6 +22,7 @@ npm run dev
 | `npm run make:pistol` | 슬로토매틱 모델 다시 만들기 |
 | `npm run make:unity` | 유니티 모델 다시 만들기 |
 | `npm run make:cheetah` | 치타 모델 다시 만들기 (유니티와 같은 모양, 다른 무늬) |
+| `npm run make:majesty` | 여왕 폐하 모델 다시 만들기 (유니티 몸체에 소음기와 레이저 장치) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -90,3 +91,4 @@ npm run dev
 | `slaught-o-matic.glb` | 직접 제작 (`scripts/make-pistol.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `unity.glb` | 직접 제작 (`scripts/make-unity.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `cheetah.glb` | 직접 제작 (`scripts/make-cheetah.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `her-majesty.glb` | 직접 제작 (`scripts/make-majesty.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |

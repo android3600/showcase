@@ -7,9 +7,9 @@ import { buildCheetahTextures } from './cheetah-textures.mjs';
 import { buildUnityParts } from './make-unity.mjs';
 import { writeModel } from './model-tools.mjs';
 
-/** 몸체와 슬라이드는 같은 무늬를 함께 쓴다 */
+/** 몸체와 슬라이드는 같은 무늬를 함께 쓰고, 레일과 핀은 검게 둔다 */
 export function buildCheetahParts() {
-  return buildUnityParts({ painted: true }).map((part) =>
+  return buildUnityParts({ frameTile: 1.1, emblem: false, rail: 'dark', pin: 'dark' }).map((part) =>
     (['frame', 'slide'].includes(part.name) ? { ...part, material: { surface: 'paint' } } : part));
 }
 
