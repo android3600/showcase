@@ -76,6 +76,7 @@ npm run dev
 | `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:pulsar` | DS1 펄서 모델 다시 만들기 |
 | `npm run make:buzzsaw` | 버즈소 모델 다시 만들기 (펄서와 같은 모양, 청록과 황토색 얼룩무늬) |
+| `npm run make:erebus` | 에레보스 모델 다시 만들기 |
 | `npm run make:saratoga` | 밀리테크 M221 사라토가 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:fenrir` | 펜리르 모델 다시 만들기 (사라토가와 같은 모양, 붉은 칠과 글씨) |
 | `npm run make:problem-solver` | 프로블럼 솔버 모델 다시 만들기 (사라토가와 같은 모양, 청록 칠과 붓 표식) |
@@ -202,6 +203,7 @@ npm run dev
 | `coronation.glb` | 직접 제작 (`scripts/make-coronation.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `pulsar.glb` | 직접 제작 (`scripts/make-pulsar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `buzzsaw.glb` | 직접 제작 (`scripts/make-buzzsaw.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
+| `erebus.glb` | 직접 제작 (`scripts/make-erebus.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `saratoga.glb` | 직접 제작 (`scripts/make-saratoga.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `fenrir.glb` | 직접 제작 (`scripts/make-fenrir.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글씨도 직접 그림 |
 | `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |

@@ -18,6 +18,7 @@ import { buildCoronationParts } from '../scripts/make-coronation.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
+import { BARREL_Y as EREBUS_Y, buildErebusParts } from '../scripts/make-erebus.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
@@ -119,6 +120,7 @@ describe('총구', () => {
     ['시구레', buildShigureParts, SHIGURE_Y],
     ['DS1 펄서', buildPulsarParts, PULSAR_BARREL_Y],
     ['버즈소', buildBuzzsawParts, PULSAR_BARREL_Y],
+    ['에레보스', buildErebusParts, EREBUS_Y],
     ['사라토가', buildSaratogaParts, SARATOGA_Y],
     ['펜리르', buildFenrirParts, SARATOGA_Y],
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],
