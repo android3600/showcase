@@ -67,6 +67,8 @@
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
     "make:erebus": "node scripts/make-erebus.mjs",
+    "make:chesapeake": "node scripts/make-chesapeake.mjs",
+    "make:pizdets": "node scripts/make-pizdets.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

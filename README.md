@@ -77,6 +77,8 @@ npm run dev
 | `npm run make:pulsar` | DS1 펄서 모델 다시 만들기 |
 | `npm run make:buzzsaw` | 버즈소 모델 다시 만들기 (펄서와 같은 모양, 청록과 황토색 얼룩무늬) |
 | `npm run make:erebus` | 에레보스 모델 다시 만들기 |
+| `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
+| `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (블랙월 건과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -201,3 +203,5 @@ npm run dev
 | `pulsar.glb` | 직접 제작 (`scripts/make-pulsar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `buzzsaw.glb` | 직접 제작 (`scripts/make-buzzsaw.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
 | `erebus.glb` | 직접 제작 (`scripts/make-erebus.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
+| `chesapeake.glb` | 직접 제작 (`scripts/make-chesapeake.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
+| `pizdets.glb` | 직접 제작 (`scripts/make-pizdets.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글자도 직접 그림 |
