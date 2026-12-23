@@ -98,6 +98,9 @@ import { buildPsalmParts } from '../scripts/make-psalm.mjs';
 import { buildDividedParts } from '../scripts/make-divided.mjs';
 import { buildSidewinderParts } from '../scripts/make-sidewinder.mjs';
 import { buildYashaParts } from '../scripts/make-yasha.mjs';
+import { BARREL_Y as CARNAGE_Y, buildCarnageParts } from '../scripts/make-carnage.mjs';
+import { buildGutsParts } from '../scripts/make-guts.mjs';
+import { buildMoxParts } from '../scripts/make-mox.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y) {
@@ -215,6 +218,9 @@ describe('총구', () => {
     ['쓰나미 라세츠', buildRasetsuParts, RASETSU_Y],
     ['쓰나미 아슈라', buildAshuraParts, ASHURA_Y],
     ['야샤', buildYashaParts, ASHURA_Y],
+    ['버짓 암즈 카니지', buildCarnageParts, CARNAGE_Y],
+    ['목스', buildMoxParts, CARNAGE_Y],
+    ['거츠', buildGutsParts, CARNAGE_Y],
     ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
     ['알라바이', buildAlabaiParts, POZHAR_Y],
     ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],
