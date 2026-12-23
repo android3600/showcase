@@ -1,0 +1,85 @@
+import { describe, it, expect } from 'vitest';
+import * as THREE from 'three';
+import { AXLE, buildHellaParts, WHEELS } from '../scripts/make-hella.mjs';
+import { LOOK as SIXTH_STREET } from '../scripts/make-hella-6th-street.mjs';
+import { LOOK as COMBAT_CAB } from '../scripts/make-hella-combat-cab.mjs';
+import { LOOK as SCAVENGER } from '../scripts/make-hella-scavenger.mjs';
+
+const material = new THREE.MeshBasicMaterial();
+const SEE_THROUGH = ['glass', 'lens', 'livery', 'decals'];
+
+/** 한 방향에서 볼 때 처음 닿는 부품을 찾는다. 유리와 덧입힌 그림은 건너뛴다 */
+function inspect(look) {
+  const parts = buildHellaParts(look);
+  const meshes = parts.filter(({ name }) => !SEE_THROUGH.includes(name)).map(({ name, geometry }) => ({ name, mesh: new THREE.Mesh(geometry, material) }));
+  const seen = (from, toward) => {
+    const ray = new THREE.Raycaster(new THREE.Vector3(...from), new THREE.Vector3(...toward));
+    return meshes.flatMap(({ name, mesh }) => ray.intersectObject(mesh).map(({ distance }) => ({ name, distance }))).sort((a, b) => a.distance - b.distance)[0]?.name;
+  };
+  return {
+    parts,
+    surface: (name) => parts.find((part) => part.name === name)?.material.surface,
+    boxOf: (name) => new THREE.Box3().setFromBufferAttribute(parts.find((part) => part.name === name).geometry.getAttribute('position')),
+    left: (x, y) => seen([x, y, 3], [0, 0, -1]), right: (x, y) => seen([x, y, -3], [0, 0, 1]),
+    front: (y, z) => seen([-4, y, z], [1, 0, 0]), back: (y, z) => seen([4, y, z], [-1, 0, 0]),
+  };
+}
+
+const base = inspect();
+
+describe('아처 헬라', () => {
+  it('바퀴 네 개가 바닥에 닿고 차체는 떠 있다', () => {
+    expect(base.boxOf('tires').min.y).toBeCloseTo(0, 2);
+    expect(base.boxOf('skirt').min.y).toBeGreaterThan(0.12);
+    for (const x of WHEELS) for (const look of [base.left, base.right]) expect(look(x, 0.06)).toBe('tires');
+  });
+
+  it('양쪽 옆에서 같은 부품이 보이고, 면이 바깥을 향한다', () => {
+    const spots = [[-0.5, 0.75, 'front-doors'], [0.7, 0.75, 'rear-doors'], [2.1, 0.8, 'body'], [-2.1, 0.8, 'body'], [0, 0.23, 'skirt'], [-2.3, 0.4, 'skirt'], [2.3, 0.35, 'skirt'], [-2.34, 0.78, 'markers']];
+    for (const [x, y, name] of spots) expect([x, y, base.left(x, y), base.right(x, y)]).toEqual([x, y, name, name]);
+  });
+
+  it('창이 뚫려 있어 유리 너머로 실내가 보인다', () => {
+    for (const look of [base.left, base.right]) {
+      expect(look(0, 1.1)).toBe('seats');
+      expect(['front-doors', 'rear-doors', 'body', 'roof']).not.toContain(look(-0.45, 1.2));
+      expect(['front-doors', 'rear-doors', 'body', 'roof']).not.toContain(look(0.5, 1.2));
+    }
+  });
+
+  it('앞뒤에서 범퍼, 가운데 판, 등이 제자리에 보인다', () => {
+    expect(base.front(0.72, -0.05)).toBe('face');
+    expect(base.front(0.35, -0.4)).toBe('skirt');
+    expect(base.front(0.76, 0.6)).toBe('markers');
+    expect(base.back(0.72, 0.52)).toBe('taillights');
+    expect(base.back(0.72, -0.52)).toBe('taillights');
+    expect(base.back(0.5, 0)).toBe('skirt');
+  });
+
+  it('앞바퀴는 청록 덮개, 뒷바퀴는 검은 덮개이다', () => {
+    const spot = (x) => [x, AXLE + 0.105];
+    expect(base.left(...spot(WHEELS[0]))).toBe('hub-front');
+    expect(base.right(...spot(WHEELS[0]))).toBe('hub-front');
+    expect(base.left(...spot(WHEELS[1]))).toBe('hub-rear');
+  });
+
+  it('변형마다 휠과 칠한 자리가 다르다', () => {
+    const [sixth, cab, scavenger] = [SIXTH_STREET, COMBAT_CAB, SCAVENGER].map(inspect);
+    for (const car of [sixth, scavenger]) {
+      expect(car.surface('wheels')).toBe('steel');
+      expect(car.left(WHEELS[0], AXLE + 0.255)).toBe('rims');
+    }
+    expect([cab.surface('wheels'), cab.surface('roof'), cab.surface('body')]).toEqual(['fin', 'roof', 'body']);
+    expect([scavenger.surface('front-doors'), scavenger.surface('hood'), scavenger.surface('body')]).toEqual(['doors', 'hood', 'body']);
+    expect([base.surface('front-doors'), base.surface('roof')]).toEqual(['body', 'body']);
+  }, 60000);
+
+  it('값이 정상이고 면 수가 지나치게 많지 않다', () => {
+    let triangles = 0;
+    for (const { geometry } of base.parts) {
+      for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
+      triangles += geometry.getAttribute('position').count / 3;
+    }
+    expect(triangles).toBeLessThan(240000);
+  });
+});

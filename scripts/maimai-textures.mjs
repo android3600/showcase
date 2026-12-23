@@ -5,8 +5,11 @@ import { bake, clamp, layered, mix, noise, scuffs, smooth } from './texture-tool
 
 const SIZE = 1024;
 
-/** 오래 굴린 차의 칠: 얼룩, 잔 긁힘, 군데군데 벗겨진 자리 */
-export async function paint({ tint, under, rough, metal, chips, seed, grime = 0.3 }) {
+/**
+ * 오래 굴린 차의 칠: 얼룩, 잔 긁힘, 군데군데 벗겨진 자리. tint 는 색, 또는 자리(0~1)마다 색을 돌려주는 함수.
+ * swell 은 겉면의 완만한 굴곡. 매끈하게 번들거리는 칠은 0 으로 두어야 빛 받은 자리에 네모 얼룩이 없다
+ */
+export async function paint({ tint, under, rough, metal, chips, seed, grime = 0.3, swell = 0.2 }) {
   const scratch = await scuffs(SIZE, 46, seed);
   return bake(SIZE, SIZE, 0.8, (x, y) => {
     const [u, v] = [x / SIZE, y / SIZE];
@@ -15,13 +18,14 @@ export async function paint({ tint, under, rough, metal, chips, seed, grime = 0.
     const chip = chips * smooth(cloud(34, 4, 120) + 0.2 * (fine - 0.5), 0.775, 0.8);
     const line = scratch(x, y) * smooth(stain, 0.4, 0.6);
     const dirt = grime * smooth(stain, 0.52, 0.78);
+    const base = typeof tint === 'function' ? tint(u, v) : tint;
     const tone = 0.86 + 0.28 * blotch + 0.05 * (fine - 0.5);
     return {
-      color: tint.map((c, k) => mix(mix(c * tone, under[k], Math.max(chip, 0.45 * line)), [0.13, 0.085, 0.05][k], dirt)),
+      color: base.map((c, k) => mix(mix(c * tone, under[k], Math.max(chip, 0.45 * line)), [0.13, 0.085, 0.05][k], dirt)),
       ao: 1,
       roughness: clamp(rough + 0.14 * (blotch - 0.5) + 0.35 * dirt + 0.2 * chip),
       metalness: metal * (1 - dirt),
-      height: 0.2 * blotch - 1.1 * chip - 0.35 * line + 0.05 * fine,
+      height: swell * blotch - 1.1 * chip - 0.35 * line + (swell ? 0.05 * fine : 0),
     };
   });
 }

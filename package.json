@@ -189,6 +189,10 @@
     "make:agaou": "node scripts/make-agaou.mjs",
     "make:maimai": "node scripts/make-maimai.mjs",
     "make:maimai-p126": "node scripts/make-maimai-p126.mjs",
+    "make:hella": "node scripts/make-hella.mjs",
+    "make:hella-6th-street": "node scripts/make-hella-6th-street.mjs",
+    "make:hella-combat-cab": "node scripts/make-hella-combat-cab.mjs",
+    "make:hella-scavenger": "node scripts/make-hella-scavenger.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
