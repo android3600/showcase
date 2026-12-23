@@ -96,6 +96,9 @@
     "make:kyubi-xmod2": "node scripts/make-kyubi-xmod2.mjs",
     "make:hawk": "node scripts/make-hawk.mjs",
     "make:chinook": "node scripts/make-chinook.mjs",
+    "make:umbra": "node scripts/make-umbra.mjs",
+    "make:umbra-xmod2": "node scripts/make-umbra-xmod2.mjs",
+    "make:carmen": "node scripts/make-carmen.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

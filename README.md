@@ -106,6 +106,9 @@ npm run dev
 | `npm run make:kyubi-xmod2` | 큐비 X-MOD2 모델 다시 만들기 (큐비 변형, 청록 덮개와 구리 전선) |
 | `npm run make:hawk` | 호크 모델 다시 만들기 (큐비 변형, 흰 덮개와 주황 탄창) |
 | `npm run make:chinook` | 치누크 모델 다시 만들기 (큐비 변형, 붉은 칠) |
+| `npm run make:umbra` | DA8 움브라 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:umbra-xmod2` | 움브라 X-MOD2 모델 다시 만들기 (움브라 몸체에 긴 손받침, 끈과 전선) |
+| `npm run make:carmen` | 카르멘 모델 다시 만들기 (움브라 몸체에 긴 손받침, 연두색 칠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -251,3 +254,6 @@ npm run dev
 | `kyubi-xmod2.glb` | 직접 제작 (`scripts/make-kyubi-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `hawk.glb` | 직접 제작 (`scripts/make-hawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `chinook.glb` | 직접 제작 (`scripts/make-chinook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `umbra.glb` | 직접 제작 (`scripts/make-umbra.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `umbra-xmod2.glb` | 직접 제작 (`scripts/make-umbra-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `carmen.glb` | 직접 제작 (`scripts/make-carmen.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
