@@ -12,6 +12,7 @@ import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
+import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 
@@ -48,6 +49,7 @@ describe('총구', () => {
     ['말로리안 암즈 3516', buildMalorianParts, -62 / 542],
     ['애퍼리션', buildApparitionParts, 54.8 / 83],
     ['카오스', buildChaosParts, 492 / 740],
+    ['연소', buildScorchParts, 52.5 / 80],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

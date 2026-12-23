@@ -31,6 +31,7 @@
     "make:malorian": "node scripts/make-malorian.mjs",
     "make:apparition": "node scripts/make-apparition.mjs",
     "make:chaos": "node scripts/make-chaos.mjs",
+    "make:scorch": "node scripts/make-scorch.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
