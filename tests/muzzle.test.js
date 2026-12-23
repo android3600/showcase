@@ -40,6 +40,7 @@ import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masa
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
 import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
+import { BARREL_Y as NEKOMATA_Y, buildNekomataParts } from '../scripts/make-nekomata.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
@@ -164,6 +165,7 @@ describe('총구', () => {
     ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
     ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
     ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
+    ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
