@@ -1,8 +1,9 @@
-// 화면 요소: 버튼 줄, 로딩, 안내 문구
+// 3D 화면의 요소: 설명, 로딩, 안내 문구
 
 const loading = document.getElementById('loading');
 const message = document.getElementById('message');
 const info = document.getElementById('info');
+const backdrop = document.getElementById('backdrop');
 const infoToggle = info.querySelector('button');
 
 /** 좁은 화면에서 설명을 펴고 접는다 */
@@ -12,33 +13,6 @@ function openInfo(open) {
   infoToggle.textContent = open ? '설명 접기' : '설명 보기';
 }
 infoToggle.addEventListener('click', () => openInfo(!info.classList.contains('open')));
-
-/**
- * @param {HTMLElement} container
- * @param {{ id: string, name: string }[]} entries
- * @param {(entry: object) => void} onSelect
- */
-export function createShelf(container, entries, onSelect) {
-  const buttons = new Map();
-  for (const entry of entries) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = entry.name;
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => onSelect(entry));
-    buttons.set(entry.id, button);
-    container.append(button);
-  }
-
-  return {
-    setActive(id) {
-      for (const [key, button] of buttons) {
-        button.setAttribute('aria-pressed', String(key === id));
-      }
-      buttons.get(id)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    },
-  };
-}
 
 /** @param {number | null} ratio 0~1. null 이면 숨긴다 */
 export function showLoading(ratio) {
@@ -54,22 +28,22 @@ export function showMessage(text) {
   message.textContent = text ?? '';
 }
 
-/** 모델 설명을 보여 준다. 설명이 없는 모델이면 숨긴다 */
+/** 모델 설명을 보여 준다. 설명이 없는 모델이거나 null 이면 숨긴다 */
 export function showInfo(entry) {
-  info.hidden = !entry.info;
-  if (!entry.info) return;
-  const { subtitle, description, specs } = entry.info;
+  info.hidden = !entry?.info;
+  if (!entry?.info) return;
+  const { game, description, specs } = entry.info;
   openInfo(false);
   info.scrollTop = 0;
   infoToggle.hidden = !description && specs.length === 0;
-  info.querySelector('h1').textContent = entry.name;
+  info.querySelector('h2').textContent = entry.name;
 
   const fill = (selector, text) => {
     const element = info.querySelector(selector);
     element.textContent = text;
     element.hidden = !text;
   };
-  fill('.subtitle', subtitle);
+  fill('.game', game);
   fill('.description', description);
 
   const list = info.querySelector('dl');
@@ -87,4 +61,21 @@ export function showInfo(entry) {
 export function infoInset() {
   if (info.hidden || window.matchMedia('(max-width: 899px)').matches) return 0;
   return window.innerWidth - info.getBoundingClientRect().left;
+}
+
+/** 무기 뒤에 깔리는 큰 이름. 긴 이름은 가장 긴 낱말 하나만 써서 크게 보여 준다 */
+export function showBackdrop(entry) {
+  const words = entry?.name.split(' ') ?? [''];
+  backdrop.textContent = words.reduce((a, b) => (b.length > a.length ? b : a));
+  fitBackdrop();
+}
+
+/** 남은 공간의 폭에 꽉 차게 글자 크기를 맞춘다 */
+export function fitBackdrop() {
+  const width = window.innerWidth - infoInset();
+  backdrop.style.width = 'max-content';
+  backdrop.style.fontSize = '100px';
+  const size = Math.min((width * 96) / Math.max(1, backdrop.offsetWidth), window.innerHeight * 0.62);
+  backdrop.style.fontSize = `${size}px`;
+  backdrop.style.width = `${width}px`;
 }

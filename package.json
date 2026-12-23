@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "make:dagger": "node scripts/make-dagger.mjs",
+    "make:pistol": "node scripts/make-pistol.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

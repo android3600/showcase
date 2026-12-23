@@ -9,19 +9,33 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <div id="backdrop" aria-hidden="true"></div>
     <canvas id="stage" aria-label="3D 모델 화면. 끌어서 좌우로 돌립니다."></canvas>
     <div id="loading" role="status" hidden></div>
     <p id="message" role="alert" hidden></p>
     <aside id="info" aria-label="모델 설명" hidden>
-      <h1></h1>
-      <p class="subtitle"></p>
+      <p class="game"></p>
+      <h2></h2>
       <button type="button" aria-expanded="false" aria-controls="info-detail">설명 보기</button>
       <div id="info-detail">
         <p class="description"></p>
         <dl></dl>
       </div>
     </aside>
-    <nav id="shelf" aria-label="모델 고르기"></nav>
+    <nav id="viewer-nav" aria-label="모델 이동" hidden>
+      <button type="button" data-step="-1"><i aria-hidden="true">←</i><span></span></button>
+      <a href="#">진열장으로</a>
+      <button type="button" data-step="1"><span></span><i aria-hidden="true">→</i></button>
+    </nav>
+    <main id="gallery">
+      <header>
+        <h1>3D 진열장</h1>
+        <div class="games" role="group" aria-label="게임별 보기"></div>
+        <input type="search" placeholder="찾기" aria-label="이름, 게임, 종류로 찾기" />
+      </header>
+      <p class="empty" role="status" hidden></p>
+      <ul class="shelves"></ul>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

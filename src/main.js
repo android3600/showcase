@@ -1,15 +1,21 @@
-// 조립: 목록 → 화면 → 선택 처리
+// 조립: 목록 화면 ↔ 3D 화면
 import * as THREE from 'three';
 import config from '../models/config.json';
 import { buildCatalog, findEntry } from './catalog.js';
 import { createShowcaseControls } from './controls.js';
+import { createGallery } from './gallery.js';
 import { disposeModel, loadModel } from './loader.js';
 import { placeModel } from './placement.js';
 import { pickQualityTier } from './quality.js';
 import { createStage } from './stage.js';
-import { createShelf, infoInset, showInfo, showLoading, showMessage } from './ui.js';
+import { fitBackdrop, infoInset, showBackdrop, showInfo, showLoading, showMessage } from './ui.js';
 
 const files = import.meta.glob('../models/*.glb', { eager: true, query: '?url', import: 'default' });
+const photos = import.meta.glob('../models/*.webp', { eager: true, query: '?url', import: 'default' });
+const entries = buildCatalog(files, config, photos);
+const gallery = createGallery(document.getElementById('gallery'), entries);
+const viewerNav = document.getElementById('viewer-nav');
+const siteTitle = document.title;
 
 function openStage() {
   const canvas = document.getElementById('stage');
@@ -26,14 +32,13 @@ function openStage() {
 }
 
 function start({ canvas, stage }) {
-  const entries = buildCatalog(files, config);
   const controls = createShowcaseControls(
     stage.camera,
     canvas,
     () => (window.innerWidth - infoInset()) / window.innerHeight,
   );
 
-  let selected = null; // 고른 항목 (불러오는 중일 수 있다)
+  let selected; // 고른 항목 (불러오는 중일 수 있다). null 은 목록 화면
   let shown = null; // 화면에 있는 모델 { entry, object, group }
   let calibration = null;
 
@@ -52,15 +57,23 @@ function start({ canvas, stage }) {
     shown = null;
   }
 
+  /** 모델을 고른다. null 이면 목록 화면으로 돌아간다 */
   async function select(entry) {
     if (selected === entry) return;
     selected = entry;
-    shelf.setActive(entry.id);
     clear();
+    gallery.setOpen(!entry);
+    viewerNav.hidden = !entry;
+    document.title = entry ? `${entry.name} - ${siteTitle}` : siteTitle;
     showInfo(entry);
-    stage.resize(infoInset());
+    showBackdrop(entry);
     showMessage(null);
-    showLoading(0);
+    showLoading(entry ? 0 : null);
+    if (!entry) return;
+    document.documentElement.style.setProperty('--accent', entry.accent);
+    stage.setAccent(entry.accent);
+    stage.resize(infoInset());
+    labelSteps();
 
     let object = null;
     try {
@@ -85,40 +98,55 @@ function start({ canvas, stage }) {
     showLoading(null);
   }
 
-  /** 주소를 바꾸면 hashchange 가 실제 전환을 맡는다 */
-  function choose(entry) {
-    const hash = `#${encodeURIComponent(entry.id)}`;
-    if (location.hash === hash) select(entry);
-    else location.hash = hash;
+  /** 지금 걸러 보고 있는 목록 안에서 앞뒤 모델로 옮긴다 */
+  function neighbor(step) {
+    const list = gallery.visibleEntries();
+    const items = list.includes(selected) ? list : entries;
+    return items[(items.indexOf(selected) + step + items.length) % items.length];
   }
 
-  const shelf = createShelf(document.getElementById('shelf'), entries, choose);
+  /** 앞뒤 버튼에 어떤 모델로 가는지 적는다 */
+  function labelSteps() {
+    for (const button of viewerNav.querySelectorAll('button')) {
+      const { name } = neighbor(Number(button.dataset.step));
+      button.querySelector('span').textContent = name;
+      button.setAttribute('aria-label', `${button.dataset.step < 0 ? '이전' : '다음'}: ${name}`);
+    }
+  }
+
+  function move(step) {
+    const next = neighbor(step);
+    // 여러 개를 넘겨 봐도 뒤로 가기 한 번이면 목록으로 돌아가게 주소만 바꾼다
+    history.replaceState(null, '', `#${encodeURIComponent(next.id)}`);
+    select(next);
+  }
 
   window.addEventListener('resize', () => {
     stage.resize(infoInset());
     controls.refit();
+    fitBackdrop();
   });
   stage.resize();
   controls.reset();
 
-  if (entries.length === 0) {
-    showMessage('아직 진열된 모델이 없습니다. models 폴더에 GLB 파일을 넣어 주세요.');
-  } else {
-    window.addEventListener('hashchange', () => select(findEntry(entries, location.hash)));
-    window.addEventListener('keydown', (event) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-      if (!step || event.target instanceof HTMLInputElement) return;
-      const index = entries.indexOf(selected);
-      choose(entries[(index + step + entries.length) % entries.length]);
-    });
-    select(findEntry(entries, location.hash));
+  window.addEventListener('hashchange', () => select(findEntry(entries, location.hash)));
+  window.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (step && selected && !(event.target instanceof HTMLInputElement)) move(step);
+    if (event.key === 'Escape' && selected) location.hash = '';
+  });
+  for (const button of viewerNav.querySelectorAll('button')) {
+    button.hidden = entries.length < 2;
+    button.addEventListener('click', () => move(Number(button.dataset.step)));
   }
+  select(findEntry(entries, location.hash));
 
   const timer = new THREE.Timer();
   timer.connect(document); // 탭이 가려져 있던 시간은 건너뛴다
   function frame(time) {
     requestAnimationFrame(frame);
     timer.update(time);
+    if (!selected) return; // 목록을 보는 동안에는 그리지 않는다
     const dt = timer.getDelta();
     controls.update(dt);
     stage.render(dt);
@@ -140,4 +168,7 @@ function start({ canvas, stage }) {
 
 const opened = openStage();
 if (opened) start(opened);
-else showMessage('이 브라우저에서는 3D 화면을 표시할 수 없습니다.');
+else {
+  gallery.setOpen(false);
+  showMessage('이 브라우저에서는 3D 화면을 표시할 수 없습니다.');
+}

@@ -111,6 +111,9 @@ export function createAtmosphere(dustCount) {
     update(dt) {
       dust.material.uniforms.time.value += dt;
     },
+    setColor(color) {
+      beam.material.uniforms.color.value.copy(color);
+    },
     dispose() {
       for (const item of [beam, dust]) {
         item.geometry.dispose();

@@ -19,6 +19,7 @@ npm run dev
 | `npm test` | 자동 테스트 |
 | `npm run build` | 배포용 파일을 `dist/` 에 만들기 |
 | `npm run make:dagger` | 단검 모델 다시 만들기 |
+| `npm run make:pistol` | 권총 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -26,6 +27,7 @@ npm run dev
 - 끌기: 좌우 90도까지 회전, 위아래는 약간만
 - 휠 또는 두 손가락: 확대와 축소
 - 좌우 화살표 키: 이전 / 다음 모델
+- Esc: 목록으로 돌아가기
 - 3초 동안 가만히 두면 천천히 좌우로 움직입니다.
 
 ## 모델 추가
@@ -34,7 +36,8 @@ npm run dev
 2. `npm run optimize` 를 실행합니다. 압축된 파일이 `models/` 에 생깁니다. 10MB 이하가 목표입니다.
 3. `npm run dev` 로 띄우고 `C` 키를 눌러 보정 화면을 켭니다. 슬라이더로 정면과 높이를 맞춥니다.
 4. 보정 화면 아래에 나온 조각을 `models/config.json` 에 붙여 넣습니다.
-5. 아래 출처 표에 한 줄을 추가하고 커밋, push 합니다. 1~2분 뒤 사이트에 반영됩니다.
+5. 보정 화면의 **목록 사진 저장** 을 눌러 받은 파일을 `models/` 에 넣습니다. 이름은 바꾸지 않습니다. 사진이 없으면 목록에 이름만 나옵니다.
+6. 아래 출처 표에 한 줄을 추가하고 커밋, push 합니다. 1~2분 뒤 사이트에 반영됩니다.
 
 `models/config.json` 에 적을 수 있는 값입니다. 모두 생략할 수 있습니다.
 
@@ -46,7 +49,8 @@ npm run dev
     "float": 0.25,
     "exposure": 1,
     "material": { "metalness": 1, "roughness": 0.4, "envIntensity": 1 },
-    "subtitle": "한 줄 소개",
+    "game": "게임 이름",
+    "accent": "#d8a24a",
     "description": "긴 설명. 줄을 바꾸려면 \n 을 넣습니다.",
     "specs": { "재질": "강철", "제작": "직접 제작" }
   }
@@ -56,7 +60,8 @@ npm run dev
 - `rotation`: x, y, z 회전(도)
 - `float`: 바닥에서 띄우는 높이. 모델의 가장 긴 변이 2 입니다.
 - `material`: 금속성, 거칠기, 환경 조명 세기를 강제로 지정합니다. AI 로 만든 모델의 반사가 밋밋할 때 씁니다.
-- `subtitle`, `description`, `specs`: 모델 옆에 보이는 설명입니다. `specs` 의 항목 이름은 자유롭게 정합니다. 셋 다 없으면 설명 칸이 나오지 않습니다.
+- `accent`: 이 모델을 비추는 조명과 글자의 강조색
+- `game`, `description`, `specs`: 모델 옆에 보이는 설명입니다. `game` 은 목록에서 게임별로 묶을 때도 씁니다. `specs` 의 항목 이름은 자유롭게 정합니다. 셋 다 없으면 설명 칸이 나오지 않습니다.
 
 ## 최초 배포 설정
 
@@ -80,3 +85,4 @@ npm run dev
 | 파일 | 출처 | 이용 조건 |
 |---|---|---|
 | `dagger.glb` | 직접 제작 (`scripts/make-dagger.mjs`) | 직접 만든 독자 디자인 |
+| `slaught-o-matic.glb` | 직접 제작 (`scripts/make-pistol.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |

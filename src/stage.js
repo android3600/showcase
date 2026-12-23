@@ -206,6 +206,30 @@ export function createStage(canvas, tier) {
       camera.updateProjectionMatrix();
     },
 
+    /** 배경과 조명 효과를 뺀 모델만 투명한 바탕에 그린다 (목록용 사진) */
+    snapshot(width, height) {
+      const extras = [atmosphere.group, pool, floor];
+      for (const item of extras) item.visible = false;
+      renderer.setPixelRatio(1);
+      composer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+      composer.render(0);
+      for (const item of extras) item.visible = true;
+
+      const picture = Object.assign(document.createElement('canvas'), { width, height });
+      picture.getContext('2d').drawImage(canvas, 0, 0, width, height);
+      return picture;
+    },
+
+    /** 빛기둥과 바닥에 고인 빛을 모델의 강조색 쪽으로 물들인다 */
+    setAccent(color) {
+      const accent = new THREE.Color(color);
+      atmosphere.setColor(new THREE.Color(0xc4d4f2).lerp(accent, 0.28));
+      pool.material.color.set(0x6f7889).lerp(accent, 0.1);
+    },
+
     render(dt) {
       atmosphere.update(dt);
       composer.render(dt);
