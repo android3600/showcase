@@ -117,6 +117,8 @@ npm run dev
 | `npm run make:borzaya` | 보르자야 모델 다시 만들기 (그라드 변형, 접이식 가늠자) |
 | `npm run make:copperhead` | 노코타 D5 코퍼헤드 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:psalm` | 시편 11:6 모델 다시 만들기 (코퍼헤드와 같은 모양, 불길 칠과 새김 손잡이) |
+| `npm run make:sidewinder` | 노코타 D5 사이드와인더 모델 다시 만들기 (코퍼헤드 몸체에 짧은 앞부분과 조준 장치) |
+| `npm run make:divided` | 디바이디드 위 스탠드 모델 다시 만들기 (사이드와인더와 같은 모양, 겨자색 칠과 깃발 탄창) |
 | `npm run make:nekomata` | 쓰나미 네코마타 모델 다시 만들기 (테크 스나이퍼 라이플 몸체) |
 | `npm run make:breakthrough` | 브레이크스루 모델 다시 만들기 (네코마타와 같은 몸체, 검은 칠과 붉은 표시) |
 | `npm run make:foxhound` | 폭스하운드 모델 다시 만들기 (네코마타와 같은 몸체, 검은 바탕에 뿌린 붉은 칠) |
@@ -276,6 +278,8 @@ npm run dev
 | `borzaya.glb` | 직접 제작 (`scripts/make-borzaya.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 표식도 직접 그림 |
 | `copperhead.glb` | 직접 제작 (`scripts/make-copperhead.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `psalm-11-6.glb` | 직접 제작 (`scripts/make-psalm.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 불길 무늬와 글씨도 직접 그림 |
+| `sidewinder.glb` | 직접 제작 (`scripts/make-sidewinder.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 이름표도 직접 그림 |
+| `divided-we-stand.glb` | 직접 제작 (`scripts/make-divided.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 깃발 무늬도 직접 그림 |
 | `nekomata.glb` | 직접 제작 (`scripts/make-nekomata.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `breakthrough.glb` | 직접 제작 (`scripts/make-breakthrough.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `foxhound.glb` | 직접 제작 (`scripts/make-foxhound.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |

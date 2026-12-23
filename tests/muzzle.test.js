@@ -90,6 +90,8 @@ import { buildAchillesXmod2Parts } from '../scripts/make-achilles-xmod2.mjs';
 import { buildWidowMakerParts } from '../scripts/make-widow-maker.mjs';
 import { BARREL_Y as COPPERHEAD_Y, buildCopperheadParts } from '../scripts/make-copperhead.mjs';
 import { buildPsalmParts } from '../scripts/make-psalm.mjs';
+import { buildDividedParts } from '../scripts/make-divided.mjs';
+import { buildSidewinderParts } from '../scripts/make-sidewinder.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y) {
@@ -199,6 +201,8 @@ describe('총구', () => {
     ['보르자야', buildBorzayaParts, GRAD_Y],
     ['코퍼헤드', buildCopperheadParts, COPPERHEAD_Y],
     ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
+    ['사이드와인더', buildSidewinderParts, COPPERHEAD_Y],
+    ['디바이디드 위 스탠드', buildDividedParts, COPPERHEAD_Y],
     ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
     ['브레이크스루', buildBreakthroughParts, NEKOMATA_Y],
     ['폭스하운드', buildFoxhoundParts, NEKOMATA_Y],

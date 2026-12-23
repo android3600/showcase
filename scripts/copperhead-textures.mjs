@@ -8,13 +8,13 @@ export const DECALS = { size: 1024, label: [0, 0, 1024, 170], marks: [0, 190, 51
 
 const FONT = 'font-family="Liberation Sans, Arial, sans-serif" font-weight="bold"';
 
-/** 몸체의 붉은 표식과 손잡이 글씨. 그림에서 읽히지 않는 글자라 새로 적었고 게임 이미지는 쓰지 않는다 */
-export function decals(red = '#c23a35', ink = '#9aa39d') {
+/** 몸체의 이름표와 붉은 표식, 손잡이 글씨. 그림에서 읽히지 않는 글자라 새로 적었고 게임 이미지는 쓰지 않는다 */
+export function decals({ name = 'D5 COPPERHEAD', red = '#c23a35', plate = red, text = '#e7b3aa', ink = '#9aa39d' } = {}) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${DECALS.size}" height="${DECALS.size}">
-    <path d="M8 12H1016V158H8Z" fill="${red}" fill-opacity="0.5"/>
-    <g fill="${red}"><path d="M8 12H1016V26H8ZM8 144H1016V158H8Z"/></g>
-    <g fill="#e7b3aa"><circle cx="66" cy="85" r="26"/><circle cx="958" cy="85" r="26"/>
-      <text ${FONT} font-size="88" text-anchor="middle" x="512" y="117">D5 COPPERHEAD</text></g>
+    <path d="M8 12H1016V158H8Z" fill="${plate}" fill-opacity="${plate === red ? 0.5 : 0.9}"/>
+    <g fill="${plate}"><path d="M8 12H1016V26H8ZM8 144H1016V158H8Z"/></g>
+    <g fill="${text}"><circle cx="66" cy="85" r="26"/><circle cx="958" cy="85" r="26"/>
+      <text ${FONT} font-size="88" text-anchor="middle" x="512" y="117">${name}</text></g>
     <g transform="translate(0 190)" fill="${red}"><path d="M10 10H190V160H10ZM40 40V130H160V40Z" fill-rule="evenodd"/><path d="M62 74H138V96H62Z"/>
       <path d="M230 10H262V160H230ZM290 10H330V160H290ZM352 10H368V160H352ZM396 10H440V160H396ZM470 10H486V160H470Z"/></g>
     <text ${FONT} font-size="150" fill="${ink}" x="552" y="330">D-5</text>

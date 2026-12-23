@@ -110,6 +110,8 @@
     "make:borzaya": "node scripts/make-borzaya.mjs",
     "make:copperhead": "node scripts/make-copperhead.mjs",
     "make:psalm": "node scripts/make-psalm.mjs",
+    "make:sidewinder": "node scripts/make-sidewinder.mjs",
+    "make:divided": "node scripts/make-divided.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
