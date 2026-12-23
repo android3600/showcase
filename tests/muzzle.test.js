@@ -13,6 +13,7 @@ import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
+import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -28,6 +29,7 @@ import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
@@ -96,6 +98,8 @@ describe('총구', () => {
     ['메텔', buildMetelParts, METEL_BARREL_Y],
     ['타이간', buildTaiganParts, METEL_BARREL_Y],
     ['대머리 독수리', buildBaldEagleParts, METEL_BARREL_Y],
+    ['DR-12 퀘이사', buildQuasarParts, QUASAR_BARREL_Y],
+    ['그리스-그리스', buildGrisGrisParts, QUASAR_BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

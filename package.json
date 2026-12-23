@@ -57,6 +57,8 @@
     "make:metel": "node scripts/make-metel.mjs",
     "make:taigan": "node scripts/make-taigan.mjs",
     "make:bald-eagle": "node scripts/make-bald-eagle.mjs",
+    "make:quasar": "node scripts/make-quasar.mjs",
+    "make:gris-gris": "node scripts/make-gris-gris.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
