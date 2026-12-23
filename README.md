@@ -165,6 +165,11 @@ npm run dev
 | `npm run make:hammer` | 해머 모델 다시 만들기 (양손 해머) |
 | `npm run make:sasquatchs-hammer` | 사스콰치의 해머 모델 다시 만들기 (양손 해머) |
 | `npm run make:caretakers-spade` | 관리인의 삽 모델 다시 만들기 (양손 해머) |
+| `npm run make:baseball-bat` | 야구 방망이 모델 다시 만들기 (양손 둔기) |
+| `npm run make:kanabo` | 카나보 모델 다시 만들기 (양손 둔기) |
+| `npm run make:baseball-bat-xmod2` | 야구 방망이 XMOD2 모델 다시 만들기 (양손 둔기) |
+| `npm run make:gold-plated-bat` | 금도금 야구 방망이 모델 다시 만들기 (양손 둔기) |
+| `npm run make:baby-boomer` | 베이비 부머 모델 다시 만들기 (양손 둔기) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -371,3 +376,8 @@ npm run dev
 | `hammer.glb` | 직접 제작 (`scripts/make-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `sasquatchs-hammer.glb` | 직접 제작 (`scripts/make-sasquatchs-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `caretakers-spade.glb` | 직접 제작 (`scripts/make-caretakers-spade.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `baseball-bat.glb` | 직접 제작 (`scripts/make-baseball-bat.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `kanabo.glb` | 직접 제작 (`scripts/make-kanabo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `baseball-bat-xmod2.glb` | 직접 제작 (`scripts/make-baseball-bat-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `gold-plated-bat.glb` | 직접 제작 (`scripts/make-gold-plated-bat.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `baby-boomer.glb` | 직접 제작 (`scripts/make-baby-boomer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
