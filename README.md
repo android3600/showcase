@@ -39,6 +39,11 @@ npm run dev
 | `npm run make:riskit` | 리스크잇 모델 다시 만들기 (누에 몸체에 매끈한 초록 슬라이드와 손잡이) |
 | `npm run make:tamayura` | 타마유라 모델 다시 만들기 |
 | `npm run make:malorian` | 말로리안 암즈 3516 모델 다시 만들기 |
+| `npm run make:overture` | 말로리안 오버추어 모델 다시 만들기 (리볼버 몸체) |
+| `npm run make:crash` | 크래시 모델 다시 만들기 (오버추어와 같은 모양, 이빨 무늬와 잿빛 손잡이) |
+| `npm run make:archangel` | 아크엔젤 모델 다시 만들기 (오버추어와 같은 모양, 덩굴무늬와 붉은 손잡이) |
+| `npm run make:amnesty` | 앰네스티 모델 다시 만들기 (아크엔젤과 같은 모양, 나무 손잡이와 금빛 덮개) |
+| `npm run make:rosco` | 로스코 모델 다시 만들기 (오버추어와 같은 모양, 검은 칠과 국방색 손잡이) |
 | `npm run make:apparition` | 애퍼리션 모델 다시 만들기 (켄신 계열 몸체) |
 | `npm run make:chaos` | 카오스 모델 다시 만들기 |
 | `npm run make:omaha` | 오마하 모델 다시 만들기 |
@@ -141,6 +146,11 @@ npm run dev
 | `riskit.glb` | 직접 제작 (`scripts/make-riskit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `tamayura.glb` | 직접 제작 (`scripts/make-tamayura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `malorian-3516.glb` | 직접 제작 (`scripts/make-malorian.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `overture.glb` | 직접 제작 (`scripts/make-overture.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `crash.glb` | 직접 제작 (`scripts/make-crash.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 이빨 무늬도 직접 그림 |
+| `archangel.glb` | 직접 제작 (`scripts/make-archangel.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 덩굴무늬도 직접 그림 |
+| `amnesty.glb` | 직접 제작 (`scripts/make-amnesty.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 덩굴무늬도 직접 그림 |
+| `rosco.glb` | 직접 제작 (`scripts/make-rosco.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `apparition.glb` | 직접 제작 (`scripts/make-apparition.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 아라사카 문양도 직접 그림 |
 | `chaos.glb` | 직접 제작 (`scripts/make-chaos.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 갱단 표식도 직접 그림 |
 | `omaha.glb` | 직접 제작 (`scripts/make-omaha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
