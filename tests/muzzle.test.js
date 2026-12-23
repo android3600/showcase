@@ -33,6 +33,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masamune.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
@@ -152,6 +153,7 @@ describe('총구', () => {
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
+    ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
