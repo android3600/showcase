@@ -8,10 +8,14 @@ import { buildLaikaParts } from '../scripts/make-laika.mjs';
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
 const wholeOf = (parts) => parts.reduce((whole, { geometry }) => whole.union(boxOf(geometry)), new THREE.Box3());
 
+// 모델 만들기가 느린 컴퓨터에서는 테스트 제한 시간을 넘기므로 미리 한 번씩만 만든다
+const burya = buildBuryaParts();
+const coronation = buildCoronationParts();
+const variant = buildBuryaParts({ cover: null, frame: 'gold' });
+
 describe.each([
-  ['RT-46 부르야', buildBuryaParts], ['동무의 망치', buildHammerParts], ['라이카', buildLaikaParts], ['코로네이션', buildCoronationParts],
-])('%s', (_, build) => {
-  const parts = build();
+  ['RT-46 부르야', burya], ['동무의 망치', buildHammerParts()], ['라이카', buildLaikaParts()], ['코로네이션', coronation],
+])('%s', (_, parts) => {
   const part = (name) => parts.find((item) => item.name === name);
 
   it('총열이 앞으로, 손잡이가 아래로 향하고 좌우가 대칭이다', () => {
@@ -48,13 +52,12 @@ describe.each([
 
 describe('부르야 변형', () => {
   it('코로네이션은 부르야보다 총열만 앞으로 길고 뒤쪽은 같다', () => {
-    const [short, long] = [wholeOf(buildBuryaParts()), wholeOf(buildCoronationParts())];
+    const [short, long] = [wholeOf(burya), wholeOf(coronation)];
     expect(long.max.x - short.max.x).toBeCloseTo(1008 / 900, 3);
     expect(long.min.x).toBeCloseTo(short.min.x, 3);
   });
 
   it('윗판을 뺄 수 있고 표면 이름만 바꿔 만들 수 있다', () => {
-    const variant = buildBuryaParts({ cover: null, frame: 'gold' });
     expect(variant.some(({ name }) => name === 'cover')).toBe(false);
     expect(variant.find(({ name }) => name === 'guard').material.surface).toBe('gold');
   });
