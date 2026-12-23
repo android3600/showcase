@@ -6,6 +6,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
+import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
@@ -42,6 +43,7 @@ describe('총구', () => {
     ['데스 앤 택스', buildTaxesParts, 291 / 376],
     ['리스크잇', buildRiskitParts, 291 / 376],
     ['타마유라', buildTamayuraParts, 246 / 290],
+    ['말로리안 암즈 3516', buildMalorianParts, -62 / 542],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

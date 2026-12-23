@@ -28,6 +28,7 @@
     "make:taxes": "node scripts/make-taxes.mjs",
     "make:riskit": "node scripts/make-riskit.mjs",
     "make:tamayura": "node scripts/make-tamayura.mjs",
+    "make:malorian": "node scripts/make-malorian.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
