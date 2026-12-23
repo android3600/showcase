@@ -42,6 +42,9 @@ import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-q
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
+import { buildFenrirParts } from '../scripts/make-fenrir.mjs';
+import { buildProblemSolverParts } from '../scripts/make-problem-solver.mjs';
+import { BARREL_Y as SARATOGA_Y, buildSaratogaParts } from '../scripts/make-saratoga.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
@@ -118,6 +121,9 @@ describe('총구', () => {
     ['DS1 펄서', buildPulsarParts, PULSAR_BARREL_Y],
     ['버즈소', buildBuzzsawParts, PULSAR_BARREL_Y],
     ['에레보스', buildErebusParts, EREBUS_Y],
+    ['사라토가', buildSaratogaParts, SARATOGA_Y],
+    ['펜리르', buildFenrirParts, SARATOGA_Y],
+    ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
