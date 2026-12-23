@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
 import { BARREL_Y as ACHILLES_Y, buildAchillesParts } from '../scripts/make-achilles.mjs';
 import { buildAchillesXmod2Parts } from '../scripts/make-achilles-xmod2.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
@@ -37,10 +38,12 @@ import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
+import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
+import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
@@ -145,6 +148,9 @@ describe('총구', () => {
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
+    ['모론 라베', buildMoronLabeParts, AJAX_Y],
+    ['핏불', buildPitBullParts, AJAX_Y],
     ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
     ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
     ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
