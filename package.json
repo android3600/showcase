@@ -22,6 +22,7 @@
     "make:dying-night": "node scripts/make-dying-night.mjs",
     "make:xmod2": "node scripts/make-lexington-xmod2.mjs",
     "make:rook": "node scripts/make-rook.mjs",
+    "make:raygun": "node scripts/make-raygun.mjs",
     "make:nue": "node scripts/make-nue.mjs",
     "make:dorada": "node scripts/make-dorada.mjs",
     "optimize": "node scripts/optimize.mjs"

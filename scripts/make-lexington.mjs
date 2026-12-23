@@ -15,7 +15,7 @@ const X = (px) => (px - 688) / SCALE;
 const Y = (py) => (460 - py) / SCALE;
 export const SLIDE_HALF = 0.2;
 export const FRAME_HALF = 0.185;
-const GRIP_HALF = 0.205;
+export const GRIP_HALF = 0.205;
 const NOSE_HALF = 0.216;
 const FRONT = 1252; // 앞코 끝
 const TAIL = 268; // 슬라이드에서 뒤쪽 끝을 나누는 자리
@@ -189,28 +189,31 @@ const buildDots = () =>
   [[364, 486], [324, 500], [345, 535], [306, 548], [328, 584], [290, 597], [310, 630], [275, 648]]
       .flatMap(([x, y]) => both((side) => screw(x, y, side * (GRIP_HALF + 0.002), 0.014)));
 
+/** 기본은 모두 'dark' 표면인 작은 부품들. [묶음 이름, 도형] 이며 변형 모델은 묶음마다 표면을 달리할 수 있다 */
 function buildDark(dots) {
   const z = FRAME_HALF + 0.012;
+  const gripPins = [[473, 457], [388, 728]];
   return [
-    box(478, 126, 620, 205, SLIDE_HALF - 0.035, 0.02), // 약실
+    ['port', [box(478, 126, 620, 205, SLIDE_HALF - 0.035, 0.02)]], // 약실
     // 고리 아래에 깔린 검은 바탕
-    ...plates([[132, 181], [224, 181], [237, 190], [240, 204], [234, 221], [218, 229], [124, 229]], 0.17, SLIDE_HALF + 0.002, 0.002),
-    ...plates([[298, 153], [330, 153], [324, 236], [290, 236]], 0.17, SLIDE_HALF + 0.002, 0.002),
-    // 가늠자
-    slab([[242, 124], [243, 106], [248, 92], [264, 78], [282, 78], [330, 97], [336, 110], [374, 114], [376, 124]], 0.11, 0.012),
+    ['tailPlate', plates([[132, 181], [224, 181], [237, 190], [240, 204], [234, 221], [218, 229], [124, 229]], 0.17, SLIDE_HALF + 0.002, 0.002)],
+    ['loops', plates([[298, 153], [330, 153], [324, 236], [290, 236]], 0.17, SLIDE_HALF + 0.002, 0.002)],
+    ['rearSight', [slab([[242, 124], [243, 106], [248, 92], [264, 78], [282, 78], [330, 97], [336, 110], [374, 114], [376, 124]], 0.11, 0.012)]],
     // 탄창 멈치와 조작부의 세로 홈
-    ...plates([[463, 281], [535, 304], [519, 346], [452, 321]], 0.17, GRIP_HALF + 0.012, 0.01,
-      [[[471, 292], [523, 309], [512, 335], [462, 316]]]),
-    ...[0, 1, 2].flatMap((i) => plates([[474 + i * 16, 297 + i * 5], [483 + i * 16, 300 + i * 5], [475 + i * 16, 319 + i * 5], [466 + i * 16, 316 + i * 5]],
-      0.17, GRIP_HALF + 0.01, 0.003)),
-    ...[718, 732, 746, 760, 774, 788].flatMap((x) => plates([[x, 288], [x + 9, 288], [x + 9, 325], [x, 325]], 0.17, z + 0.014, 0.004)),
-    ...(dots ? buildDots() : []),
-    // 손잡이 나사
-    ...[[473, 457], [388, 728]].flatMap(([x, y]) => [
-      ...both((side) => ring(x, y, side * GRIP_HALF, 0.05, 0.01)),
-      ...both((side) => screw(x, y, side * (GRIP_HALF + 0.002), 0.03)),
-    ]),
-    ...[[362, 142], [410, 142]].flatMap(([x, y]) => both((side) => screw(x, y, side * (SLIDE_HALF - 0.004), 0.014))),
+    ['buttonFrame', plates([[463, 281], [535, 304], [519, 346], [452, 321]], 0.17, GRIP_HALF + 0.012, 0.01,
+      [[[471, 292], [523, 309], [512, 335], [462, 316]]])],
+    ['buttons', [
+      ...[0, 1, 2].flatMap((i) => plates([[474 + i * 16, 297 + i * 5], [483 + i * 16, 300 + i * 5], [475 + i * 16, 319 + i * 5], [466 + i * 16, 316 + i * 5]],
+        0.17, GRIP_HALF + 0.01, 0.003)),
+      ...[718, 732, 746, 760, 774, 788].flatMap((x) => plates([[x, 288], [x + 9, 288], [x + 9, 325], [x, 325]], 0.17, z + 0.014, 0.004)),
+    ]],
+    ...(dots ? [['dots', buildDots()]] : []),
+    // 손잡이와 슬라이드의 나사
+    ['pinRings', gripPins.flatMap(([x, y]) => both((side) => ring(x, y, side * GRIP_HALF, 0.05, 0.01)))],
+    ['pins', [
+      ...gripPins.flatMap(([x, y]) => both((side) => screw(x, y, side * (GRIP_HALF + 0.002), 0.03))),
+      ...[[362, 142], [410, 142]].flatMap(([x, y]) => both((side) => screw(x, y, side * (SLIDE_HALF - 0.004), 0.014))),
+    ]],
   ];
 }
 
@@ -218,8 +221,10 @@ const buildTrigger = () =>
   slab([[630, 342], [682, 342], [679, 376], [688, 412], [698, 438], [684, 444], [664, 422], [650, 386]], 0.045, 0.014);
 
 /** 슬라이드 앞쪽과 총열 아래. 부품마다 칠할 표면을 고른다. [이름, 표면, 도형, 질감 크기] */
-export function buildFront({ chin = 'body', nose = 'sheen', band = 'bracket', bracket = 'bracket' } = {}) {
+export function buildFront({ chin = 'body', nose = 'sheen', band = 'bracket', bracket = 'bracket', barrel = 'steel', bolts = 'steel', arrow = 'dark' } = {}) {
   const z = FRAME_HALF + 0.012;
+  const muzzle = pipe(1150, 1275, 0.092, 0.06, BARREL_Y);
+  const boltHeads = [[937, 357], [1112, 357]].flatMap(([x, y]) => both((side) => screw(x, y, side * (z + 0.004), 0.034)));
   return [
     ['chin', chin, buildChin(), 0.9],
     ['nose', nose, buildNose(), 0.7],
@@ -228,12 +233,10 @@ export function buildFront({ chin = 'body', nose = 'sheen', band = 'bracket', br
       rail([[-0.206, 262], [0.206, 262], [0.206, 185], [0.112, 121], [-0.112, 121], [-0.206, 185]], 1029, 1069, 0.008),
     ], 0.5],
     ['bracket', bracket, buildBracket(), 0.5],
-    ['barrel', 'steel', [
-      pipe(1150, 1275, 0.092, 0.06, BARREL_Y),
-      ...[[937, 357], [1112, 357]].flatMap(([x, y]) => both((side) => screw(x, y, side * (z + 0.004), 0.034))),
-    ], 0.4],
+    ['barrel', barrel, [muzzle, ...(bolts === barrel ? boltHeads : [])], 0.4],
+    ...(bolts === barrel ? [] : [['bolts', bolts, boltHeads, 0.4]]),
     // 판 위의 화살표
-    ['arrow', 'dark', plates([[842, 346], [864, 312], [892, 304], [900, 348], [880, 344]], 0.17, z + 0.008, 0.005,
+    ['arrow', arrow, plates([[842, 346], [864, 312], [892, 304], [900, 348], [880, 344]], 0.17, z + 0.008, 0.005,
       [[[860, 336], [872, 320], [886, 317], [890, 336]]]), 0.4],
   ];
 }
@@ -261,41 +264,52 @@ export const MARKS = [
  * @param {string} options.magazine 탄창 받침을 칠할 표면 이름
  * @param {string} options.chamber 약실을 칠할 표면 이름
  * @param {number} options.sight 가늠쇠를 앞뒤로 옮기는 거리(화소)
+ * @param {string} options.grip 손잡이 앞쪽 판
+ * @param {string} options.steel 몸체의 나사와 옆면의 작은 조각
+ * @param {Record<string, string>} options.details buildDark 의 묶음 이름마다 칠할 표면. 적지 않은 묶음은 'dark'
+ * @param {[string, string, THREE.BufferGeometry[], number][]} options.extra 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @param {[string, string, THREE.BufferGeometry[], number][]} options.front 슬라이드 앞쪽과 총열 아래의 부품
  * @param {[string, ...number[]][]} options.marks 옆면 각인 [이름, 폭, 높이, 화소 x, 화소 y, z]
  * @param {Record<string, number | number[]>} options.sheet 각인 모음의 자리표
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
 export function buildLexingtonParts({
-  slide = 'body', tail = slide, shell = slide, shellTile = 0.9, gripBack = 'grip', gripBackTile = 0.42, dots = true,
+  slide = 'body', tail = slide, shell = slide, shellTile = 0.9, grip = 'grip', gripBack = grip, gripBackTile = 0.42, dots = true,
   notches = 'dark', foresight = 'dark', trigger = 'dark', magazine = 'body', chamber = 'brass', sight = 0, front = buildFront(), marks = MARKS, sheet = DECALS,
+  steel = 'steel', details = {}, extra = [],
 } = {}) {
+  const small = buildDark(dots);
+  const recolored = small.filter(([name]) => (details[name] ?? 'dark') !== 'dark');
   const parts = [
     ['frame', 'body', buildFrame(), 0.9],
     ['shell', shell, buildShell(), shellTile],
     ['slide', slide, buildSlide(), shellTile],
     ['tail', tail, buildTail(), tail === slide ? shellTile : 0.9],
-    ['grip', 'grip', buildGrip(), 0.42],
+    ['grip', grip, buildGrip(), 0.42],
     ['grip-back', gripBack, [buildGripBack()], gripBackTile],
-    ['steel', 'steel', buildSteel(), 0.4],
-    ['dark', 'dark', buildDark(dots), 0.4],
+    ['steel', steel, buildSteel(), 0.4],
+    ['dark', 'dark', small.filter((group) => !recolored.includes(group)).flatMap(([, pieces]) => pieces), 0.4],
+    ...recolored.map(([name, pieces]) => [name, details[name], pieces, 0.4]),
     ['notches', notches, buildNotches(), 0.4],
     ['foresight', foresight, [buildForesight(sight)], 0.4],
     ['chamber', chamber, [box(492, 122, 614, 166, SLIDE_HALF - 0.03, 0.02)], 0.4],
     ['trigger', trigger, [buildTrigger()], 0.4],
     ['magazine', magazine, buildMagazine(), 0.9],
     ...front,
-  ].map(([name, surface, pieces, tile]) => ({
+    ...extra,
+  ].filter(([, , pieces]) => pieces.length > 0).map(([name, surface, pieces, tile]) => ({
     name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
   }));
   shade(parts.map((part) => part.geometry));
 
   parts.push({ name: 'void', geometry: finish(plug(1180, 0.0605, BARREL_Y), 1), material: { surface: 'void' } });
-  parts.push({
-    name: 'decals',
-    geometry: mergeGeometries(marks.flatMap((mark) => place(sheet, ...mark))).toNonIndexed(),
-    material: { surface: 'decal' },
-  });
+  if (marks.length > 0) {
+    parts.push({
+      name: 'decals',
+      geometry: mergeGeometries(marks.flatMap((mark) => place(sheet, ...mark))).toNonIndexed(),
+      material: { surface: 'decal' },
+    });
+  }
   return parts;
 }
 
