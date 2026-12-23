@@ -103,6 +103,10 @@ npm run dev
 | `npm run make:widow-maker` | 위도우 메이커 모델 다시 만들기 (아킬레스와 같은 모양, 청록색 칠과 흰 붓글씨) |
 | `npm run make:achilles-xmod2` | 아킬레스 X-MOD2 모델 다시 만들기 (아킬레스와 같은 모양, 금빛 개머리판) |
 | `npm run make:hypercritical` | 하이퍼크리티컬 모델 다시 만들기 (프리시전 라이플 몸체) |
+| `npm run make:kyubi` | 쓰나미 큐비 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:kyubi-xmod2` | 큐비 X-MOD2 모델 다시 만들기 (큐비 변형, 청록 덮개와 구리 전선) |
+| `npm run make:hawk` | 호크 모델 다시 만들기 (큐비 변형, 흰 덮개와 주황 탄창) |
+| `npm run make:chinook` | 치누크 모델 다시 만들기 (큐비 변형, 붉은 칠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -245,3 +249,7 @@ npm run dev
 | `widow-maker.glb` | 직접 제작 (`scripts/make-widow-maker.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글씨도 직접 그림 |
 | `achilles-xmod2.glb` | 직접 제작 (`scripts/make-achilles-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `hypercritical.glb` | 직접 제작 (`scripts/make-hypercritical.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `kyubi.glb` | 직접 제작 (`scripts/make-kyubi.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `kyubi-xmod2.glb` | 직접 제작 (`scripts/make-kyubi-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `hawk.glb` | 직접 제작 (`scripts/make-hawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `chinook.glb` | 직접 제작 (`scripts/make-chinook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
