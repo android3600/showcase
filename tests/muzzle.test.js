@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
-import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
+import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
@@ -36,10 +37,12 @@ import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
+import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
+import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
@@ -144,6 +147,11 @@ describe('총구', () => {
     ['잉롱', buildYinglongParts, DIAN_Y],
     ['신겐', buildShingenParts, SHINGEN_Y],
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['체서피크', buildChesapeakeParts, 96 / 270],
+    ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
+    ['모론 라베', buildMoronLabeParts, AJAX_Y],
+    ['핏불', buildPitBullParts, AJAX_Y],
     ['쓰나미 큐비', buildKyubiParts, KYUBI_Y],
     ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
     ['호크', buildHawkParts, KYUBI_Y],
