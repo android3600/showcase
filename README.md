@@ -32,6 +32,7 @@ npm run dev
 | `npm run make:dying-night` | 다잉 나이트 모델 다시 만들기 (렉싱턴 몸체에 긴 총열과 칼날) |
 | `npm run make:xmod2` | 렉싱턴 X-MOD2 모델 다시 만들기 (렉싱턴과 같은 모양, 금빛 부품과 벗겨진 깃발 도색) |
 | `npm run make:rook` | 룩 모델 다시 만들기 (렉싱턴과 같은 모양, 붉은 도색) |
+| `npm run make:raygun` | AR 레이건 슈프림 9000 모델 다시 만들기 (렉싱턴과 같은 모양, 장난감 색) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -110,3 +111,4 @@ npm run dev
 | `dying-night.glb` | 직접 제작 (`scripts/make-dying-night.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `lexington-xmod2.glb` | 직접 제작 (`scripts/make-lexington-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 깃발 도색도 직접 그림 |
 | `rook.glb` | 직접 제작 (`scripts/make-rook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `raygun.glb` | 직접 제작 (`scripts/make-raygun.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |

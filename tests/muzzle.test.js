@@ -6,6 +6,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 
@@ -33,6 +34,7 @@ describe('총구', () => {
     ['다잉 나이트', buildDyingNightParts, 280 / 405],
     ['렉싱턴 X-MOD2', buildXmod2Parts, 280 / 405],
     ['룩', buildRookParts, 280 / 405],
+    ['AR 레이건 슈프림 9000', buildRaygunParts, 280 / 405],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

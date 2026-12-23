@@ -1,12 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
+import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
+import { buildRaygunTextures } from '../scripts/raygun-textures.mjs';
 import { buildRookTextures } from '../scripts/rook-textures.mjs';
 import { buildXmod2Textures } from '../scripts/xmod2-textures.mjs';
 
 describe.each([
   ['렉싱턴 X-MOD2', buildXmod2Parts, buildXmod2Textures],
   ['룩', buildRookParts, buildRookTextures],
+  ['AR 레이건 슈프림 9000', buildRaygunParts, buildRaygunTextures],
 ])('%s', (_, build, buildTextures) => {
   const parts = build();
 

@@ -155,7 +155,7 @@ export function shade(geometries, options = { cell: 0.018, distance: 0.26, stren
  * 부품과 질감을 묶어 GLB 로 저장한다
  * @param {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]} parts
  * @param {Record<string, { color: Buffer, orm: Buffer, normal: Buffer }>} surfaces 표면 이름마다 질감 세 장
- * @param {Buffer} decalImage 'decal' 표면에 쓰는 투명 딱지 모음
+ * @param {Buffer} [decalImage] 'decal' 표면에 쓰는 투명 딱지 모음. 각인이 없는 모델은 생략한다
  */
 export async function writeModel(outputPath, modelName, parts, surfaces, decalImage) {
   const doc = new Document();
@@ -173,9 +173,11 @@ export async function writeModel(outputPath, modelName, parts, surfaces, decalIm
       .setMetallicRoughnessTexture(orm)
       .setNormalTexture(texture(`${name}-normal`, images.normal));
   }
-  materials.decal = doc.createMaterial('decal')
-    .setBaseColorTexture(texture('decal-color', decalImage))
-    .setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.55);
+  if (decalImage) {
+    materials.decal = doc.createMaterial('decal')
+      .setBaseColorTexture(texture('decal-color', decalImage))
+      .setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.55);
+  }
 
   // 빛이 닿지 않는 구멍 속: 조명을 받지 않는 검정
   materials.void = doc.createMaterial('void')
