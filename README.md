@@ -154,6 +154,11 @@ npm run dev
 | `npm run make:crowbar` | 크로우바 모델 다시 만들기 (한손 둔기) |
 | `npm run make:tire-iron` | 타이어 아이언 모델 다시 만들기 (한손 둔기) |
 | `npm run make:electric-baton` | 일렉트릭 배턴 모델 다시 만들기 (한손 둔기) |
+| `npm run make:baseball-bat` | 야구 방망이 모델 다시 만들기 (양손 둔기) |
+| `npm run make:kanabo` | 카나보 모델 다시 만들기 (양손 둔기) |
+| `npm run make:baseball-bat-xmod2` | 야구 방망이 XMOD2 모델 다시 만들기 (양손 둔기) |
+| `npm run make:gold-plated-bat` | 금도금 야구 방망이 모델 다시 만들기 (양손 둔기) |
+| `npm run make:baby-boomer` | 베이비 부머 모델 다시 만들기 (양손 둔기) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -349,3 +354,8 @@ npm run dev
 | `crowbar.glb` | 직접 제작 (`scripts/make-crowbar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `tire-iron.glb` | 직접 제작 (`scripts/make-tire-iron.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `electric-baton.glb` | 직접 제작 (`scripts/make-electric-baton.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `baseball-bat.glb` | 직접 제작 (`scripts/make-baseball-bat.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `kanabo.glb` | 직접 제작 (`scripts/make-kanabo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `baseball-bat-xmod2.glb` | 직접 제작 (`scripts/make-baseball-bat-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `gold-plated-bat.glb` | 직접 제작 (`scripts/make-gold-plated-bat.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `baby-boomer.glb` | 직접 제작 (`scripts/make-baby-boomer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
