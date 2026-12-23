@@ -9,6 +9,12 @@ import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
+import { BARREL_Y as BURYA_BARREL_Y, buildBuryaParts } from '../scripts/make-burya.mjs';
+import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
+import { buildChaosParts } from '../scripts/make-chaos.mjs';
+import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { buildHammerParts } from '../scripts/make-comrades-hammer.mjs';
+import { buildCoronationParts } from '../scripts/make-coronation.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
@@ -17,6 +23,7 @@ import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
+import { buildLaikaParts } from '../scripts/make-laika.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
@@ -100,6 +107,10 @@ describe('총구', () => {
     ['대머리 독수리', buildBaldEagleParts, METEL_BARREL_Y],
     ['DR-12 퀘이사', buildQuasarParts, QUASAR_BARREL_Y],
     ['그리스-그리스', buildGrisGrisParts, QUASAR_BARREL_Y],
+    ['RT-46 부르야', buildBuryaParts, BURYA_BARREL_Y],
+    ['동무의 망치', buildHammerParts, BURYA_BARREL_Y],
+    ['라이카', buildLaikaParts, BURYA_BARREL_Y],
+    ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
