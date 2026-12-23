@@ -90,11 +90,22 @@ npm run dev
 | `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
+| `npm run make:sor22` | SOR-22 모델 다시 만들기 (파워 프리시전 라이플 몸체) |
 | `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
 | `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (블랙월 건과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:moron-labe` | 모론 라베 모델 다시 만들기 (아약스 변형) |
 | `npm run make:pit-bull` | 핏불 모델 다시 만들기 (아약스 변형) |
+| `npm run make:nowaki` | 노와키 모델 다시 만들기 (운반 손잡이가 달린 어썰트 라이플 몸체) |
+| `npm run make:hercules` | 헤라클레스 3AX 모델 다시 만들기 (스마트 어썰트 라이플 몸체) |
+| `npm run make:achilles` | 밀리테크 M-179E 아킬레스 모델 다시 만들기 (프리시전 라이플 몸체) |
+| `npm run make:widow-maker` | 위도우 메이커 모델 다시 만들기 (아킬레스와 같은 모양, 청록색 칠과 흰 붓글씨) |
+| `npm run make:achilles-xmod2` | 아킬레스 X-MOD2 모델 다시 만들기 (아킬레스와 같은 모양, 금빛 개머리판) |
+| `npm run make:hypercritical` | 하이퍼크리티컬 모델 다시 만들기 (프리시전 라이플 몸체) |
+| `npm run make:kyubi` | 쓰나미 큐비 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:kyubi-xmod2` | 큐비 X-MOD2 모델 다시 만들기 (큐비 변형, 청록 덮개와 구리 전선) |
+| `npm run make:hawk` | 호크 모델 다시 만들기 (큐비 변형, 흰 덮개와 주황 탄창) |
+| `npm run make:chinook` | 치누크 모델 다시 만들기 (큐비 변형, 붉은 칠) |
 | `npm run make:copperhead` | 노코타 D5 코퍼헤드 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:psalm` | 시편 11:6 모델 다시 만들기 (코퍼헤드와 같은 모양, 불길 칠과 새김 손잡이) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
@@ -228,8 +239,19 @@ npm run dev
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `chesapeake.glb` | 직접 제작 (`scripts/make-chesapeake.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
 | `pizdets.glb` | 직접 제작 (`scripts/make-pizdets.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글자도 직접 그림 |
+| `sor-22.glb` | 직접 제작 (`scripts/make-sor22.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글자도 직접 그림 |
 | `ajax.glb` | 직접 제작 (`scripts/make-ajax.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `pit-bull.glb` | 직접 제작 (`scripts/make-pit-bull.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `nowaki.glb` | 직접 제작 (`scripts/make-nowaki.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `hercules-3ax.glb` | 직접 제작 (`scripts/make-hercules.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `achilles.glb` | 직접 제작 (`scripts/make-achilles.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `widow-maker.glb` | 직접 제작 (`scripts/make-widow-maker.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글씨도 직접 그림 |
+| `achilles-xmod2.glb` | 직접 제작 (`scripts/make-achilles-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `hypercritical.glb` | 직접 제작 (`scripts/make-hypercritical.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `kyubi.glb` | 직접 제작 (`scripts/make-kyubi.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `kyubi-xmod2.glb` | 직접 제작 (`scripts/make-kyubi-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `hawk.glb` | 직접 제작 (`scripts/make-hawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `chinook.glb` | 직접 제작 (`scripts/make-chinook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `copperhead.glb` | 직접 제작 (`scripts/make-copperhead.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `psalm-11-6.glb` | 직접 제작 (`scripts/make-psalm.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 불길 무늬와 글씨도 직접 그림 |

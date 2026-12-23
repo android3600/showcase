@@ -60,13 +60,14 @@ export const bend = (points, count = 40) =>
  * 앞에서 본 둥근 네모 단면을 앞뒤로 이어 만든 덩어리. 양 끝은 막혀 있다
  * @param {[number, number, number, number, number, number][]} stations
  *   뒤에서 앞으로 적은 [화소 x, 좌우 절반, 위 화소, 아래 화소, 위 모서리 반지름, 아래 모서리 반지름]
+ * @param {[(px: number) => number, (py: number) => number]} [scale] 화소를 모델 좌표로 바꾸는 함수. 다른 총에서 쓸 때 넘긴다
  */
-export function loft(stations) {
+export function loft(stations, [toX, toY] = [X, Y]) {
   const rings = stations.map(([px, half, top, bottom, upper, lower]) => {
     const corner = (sz, sy, r) => Array.from({ length: 7 }, (_, i) => {
       const angle = (i / 6) * (Math.PI / 2);
       const [z, y] = sy > 0 ? [Math.sin(angle), Math.cos(angle)] : [Math.cos(angle), Math.sin(angle)];
-      return new THREE.Vector3(X(px), (sy > 0 ? Y(top) - r : Y(bottom) + r) + sy * r * y, sz * (half - r + r * z));
+      return new THREE.Vector3(toX(px), (sy > 0 ? toY(top) - r : toY(bottom) + r) + sy * r * y, sz * (half - r + r * z));
     });
     return [...corner(1, 1, upper), ...corner(1, -1, lower), ...corner(-1, -1, lower).reverse(), ...corner(-1, 1, upper).reverse()];
   });

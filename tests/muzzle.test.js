@@ -7,6 +7,7 @@ import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
+import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
@@ -25,6 +26,8 @@ import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
 import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
+import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-hercules.mjs';
+import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts/make-hypercritical.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -33,6 +36,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masamune.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
@@ -57,14 +61,21 @@ import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildRaijuParts } from '../scripts/make-raiju.mjs';
 import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs';
+import { BARREL_Y as SOR22_Y, buildSor22Parts } from '../scripts/make-sor22.mjs';
 import { BARREL_Y as SHINGEN_Y, buildShingenParts } from '../scripts/make-shingen.mjs';
 import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
+import { BARREL_Y as KYUBI_Y, buildKyubiParts } from '../scripts/make-kyubi.mjs';
+import { buildKyubiXmod2Parts } from '../scripts/make-kyubi-xmod2.mjs';
+import { buildHawkParts } from '../scripts/make-hawk.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
+import { BARREL_Y as ACHILLES_Y, buildAchillesParts } from '../scripts/make-achilles.mjs';
+import { buildAchillesXmod2Parts } from '../scripts/make-achilles-xmod2.mjs';
+import { buildWidowMakerParts } from '../scripts/make-widow-maker.mjs';
 import { BARREL_Y as COPPERHEAD_Y, buildCopperheadParts } from '../scripts/make-copperhead.mjs';
 import { buildPsalmParts } from '../scripts/make-psalm.mjs';
 
@@ -149,11 +160,22 @@ describe('총구', () => {
     ['프레쥬디스', buildPrejudiceParts, MASAMUNE_Y],
     ['신겐', buildShingenParts, SHINGEN_Y],
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['미드나이트 암즈 SOR-22', buildSor22Parts, SOR22_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
+    ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
+    ['헤라클레스 3AX', buildHerculesParts, HERCULES_Y],
+    ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
+    ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
+    ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
+    ['하이퍼크리티컬', buildHypercriticalParts, HYPERCRITICAL_Y],
+    ['쓰나미 큐비', buildKyubiParts, KYUBI_Y],
+    ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
+    ['호크', buildHawkParts, KYUBI_Y],
+    ['치누크', buildChinookParts, KYUBI_Y],
     ['코퍼헤드', buildCopperheadParts, COPPERHEAD_Y],
     ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
