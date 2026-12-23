@@ -59,6 +59,8 @@
     "make:bald-eagle": "node scripts/make-bald-eagle.mjs",
     "make:quasar": "node scripts/make-quasar.mjs",
     "make:gris-gris": "node scripts/make-gris-gris.mjs",
+    "make:pulsar": "node scripts/make-pulsar.mjs",
+    "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

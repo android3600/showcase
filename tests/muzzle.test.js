@@ -29,6 +29,7 @@ import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
@@ -100,6 +101,8 @@ describe('총구', () => {
     ['대머리 독수리', buildBaldEagleParts, METEL_BARREL_Y],
     ['DR-12 퀘이사', buildQuasarParts, QUASAR_BARREL_Y],
     ['그리스-그리스', buildGrisGrisParts, QUASAR_BARREL_Y],
+    ['DS1 펄서', buildPulsarParts, PULSAR_BARREL_Y],
+    ['버즈소', buildBuzzsawParts, PULSAR_BARREL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
