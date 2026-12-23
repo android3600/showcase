@@ -31,6 +31,10 @@
     "make:malorian": "node scripts/make-malorian.mjs",
     "make:apparition": "node scripts/make-apparition.mjs",
     "make:chaos": "node scripts/make-chaos.mjs",
+    "make:omaha": "node scripts/make-omaha.mjs",
+    "make:lizzie": "node scripts/make-lizzie.mjs",
+    "make:tycon": "node scripts/make-tycon.mjs",
+    "make:pariah": "node scripts/make-pariah.mjs",
     "make:scorch": "node scripts/make-scorch.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
