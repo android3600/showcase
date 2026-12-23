@@ -169,11 +169,14 @@ function smoothRubber(geometry) {
     return known.get(key);
   };
   const normal = new THREE.Vector3();
-  for (let i = 0; i < p.count; i += 1) {
-    const [half, dx, dy] = slope(p.getX(i), p.getY(i));
-    if (half - Math.abs(p.getZ(i)) > 0.002) continue; // 테두리 면은 그대로 둔다
-    normal.set(dx, dy, Math.sign(p.getZ(i))).normalize();
-    n.setXYZ(i, normal.x, normal.y, normal.z);
+  for (let i = 0; i < p.count; i += 3) {
+    const corners = [i, i + 1, i + 2].map((k) => [k, ...slope(p.getX(k), p.getY(k))]);
+    if (corners.some(([k, half]) => half - Math.abs(p.getZ(k)) > 0.002)) continue; // 앞뒤 테두리 면은 그대로 둔다
+    for (const [k, half, dx, dy] of corners) {
+      if (half < GRIP_HALF * 0.6) continue; // 윤곽 바로 위에서는 기울기를 잴 수 없다
+      normal.set(dx, dy, Math.sign(p.getZ(k))).normalize();
+      n.setXYZ(k, normal.x, normal.y, normal.z);
+    }
   }
 }
 

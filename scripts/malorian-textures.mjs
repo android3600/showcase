@@ -8,7 +8,7 @@ import { plainMetal } from './unity-textures.mjs';
 export const GRIP_SHEET = { left: 130, top: 200, size: 1000 };
 
 /** 거울에 가깝게 닦은 은빛 강철 */
-async function polished() {
+export async function polished() {
   const size = 1024;
   const scratch = await scuffs(size, 60, 35);
   return bake(size, size, 1, (x, y) => {
@@ -74,7 +74,7 @@ const LETTERS = {
 };
 
 /** 글자를 획으로 그린다. 글꼴 파일을 쓰지 않으므로 어느 컴퓨터에서나 같게 나온다 */
-const write = (text, x, y, scale, width) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke-width="${width}">${
+export const write = (text, x, y, scale, width) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke-width="${width}">${
   [...text].map((letter, i) => (LETTERS[letter] ? `<path transform="translate(${i * 88} 0)" d="${LETTERS[letter]}"/>` : '')).join('')}</g>`;
 
 /** 덮개와 탄창의 각인. 모두 직접 그렸고 게임 이미지는 쓰지 않는다 */

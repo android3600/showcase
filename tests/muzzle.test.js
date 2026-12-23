@@ -1,11 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
+import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { buildCrashParts } from '../scripts/make-crash.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
@@ -22,10 +25,12 @@ import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
+import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
+import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
@@ -64,6 +69,11 @@ describe('총구', () => {
     ['리스크잇', buildRiskitParts, 291 / 376],
     ['타마유라', buildTamayuraParts, 246 / 290],
     ['말로리안 암즈 3516', buildMalorianParts, -62 / 542],
+    ['말로리안 오버추어', buildOvertureParts, OVERTURE_Y],
+    ['크래시', buildCrashParts, OVERTURE_Y],
+    ['아크엔젤', buildArchangelParts, OVERTURE_Y],
+    ['앰네스티', buildAmnestyParts, OVERTURE_Y],
+    ['로스코', buildRoscoParts, OVERTURE_Y],
     ['애퍼리션', buildApparitionParts, 54.8 / 83],
     ['카오스', buildChaosParts, 492 / 740],
     ['오마하', buildOmahaParts, 560 / 540],
