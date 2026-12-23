@@ -226,13 +226,11 @@ describe('총구', () => {
     ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
     ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
-  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
-    const hit = lookInto(build(), y, z);
     ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
     ['알라바이', buildAlabaiParts, POZHAR_Y],
     ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],
-  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
-    const hit = lookInto(build(), y);
+  ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
+    const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
     expect(hit.depth).toBeGreaterThan(0.06);
   }, 20000); // 모델 만들기가 느린 배포 서버에서도 제한 시간을 넘기지 않게 한다
