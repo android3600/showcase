@@ -38,19 +38,28 @@ const buildSlide = () => [
   slab([[932, 418], [1160, 418], [1160, 548], [952, 548], [932, 524]], 0.128, 0.014),
 ];
 
-/** 앞쪽 덮개의 옆면과 총구를 감싼 머리 */
+/** 앞쪽 덮개의 옆면 */
 const buildNose = () => [
   rail([[-NOSE_HALF, 396], [NOSE_HALF, 396], [NOSE_HALF, 240], [-NOSE_HALF, 240]], 1966, 2890, 0.008, [[BARREL_PX, 0.088]]),
+];
+
+/** 총구를 감싼 머리와 옆판 앞끝 */
+const buildHead = () => [
   rail(topSection(430, 262, NOSE_HALF + 0.01, 0.03), 2766, 2908, 0.014, [[BARREL_PX, 0.088]]),
+  box(2850, 502, 2902, 638, 0.16, 0.01),
 ];
 
 /** 은빛 윗면 */
 const buildBright = () => [
   slab([[1966, 196], [2872, 196], [2890, 214], [2890, 250], [2790, 250], [2762, 284], [2250, 284], [2208, 248], [1966, 248]], NOSE_HALF + 0.004, 0.034),
   slab([[1172, 210], [1180, 188], [1396, 188], [1422, 204], [1522, 204], [1522, 234], [1424, 234], [1396, 219], [1168, 219]], FRAME_HALF + 0.004, 0.012),
-  // 몸체 윗변, 옆판 윗변, 아래 레일, 탄창 받침의 밝은 띠
+  // 몸체 윗변과 옆판 윗변의 밝은 띠
   slab([[1700, 462], [2212, 462], [2202, 484], [1704, 484], [1560, 452], [1572, 446]], FRAME_HALF + 0.003, 0.009),
   slab([[2246, 500], [2860, 500], [2860, 518], [2238, 518]], RAIL_HALF + 0.004, 0.007),
+];
+
+/** 아래 레일과 탄창 받침의 밝은 띠 */
+const buildTrim = () => [
   box(2246, 660, 2610, 688, 0.118, 0.012),
   slab([[1002, 1432], [1020, 1414], [1438, 1558], [1444, 1590], [1400, 1590], [1000, 1452]], GRIP_HALF + 0.014, 0.018),
 ];
@@ -79,15 +88,19 @@ const buildFrame = () => [
 
 /** 총열 아래 옆판 */
 const buildRail = () => [
-  slab([[2246, 504], [2866, 504], [2900, 520], [2902, 636], [2820, 636], [2790, 622], [2202, 622]], RAIL_HALF, 0.014),
+  slab([[2246, 504], [2866, 504], [2866, 636], [2820, 636], [2790, 622], [2202, 622]], RAIL_HALF, 0.014),
+];
+
+/** 몸체와 옆판 아래로 한 단 들어간 면 */
+const buildFlank = () => [
+  slab([[1560, 566], [2166, 566], [2196, 500], [2252, 500], [2214, 660], [2180, 680], [1700, 680], [1560, 640]], 0.138, 0.01),
+  slab([[2220, 612], [2880, 612], [2868, 662], [2846, 680], [2832, 700], [2730, 700], [2704, 680], [2226, 680]], 0.14, 0.012),
 ];
 
 /** 덮개와 몸체 사이의 검은 속, 옆면의 파인 자리 */
 const buildCore = () => [
   box(1180, 398, 2760, 470, 0.132, 0.004),
-  box(2190, 392, 2900, 510, 0.15, 0.008),
-  slab([[1560, 566], [2166, 566], [2196, 500], [2252, 500], [2214, 660], [2180, 680], [1700, 680], [1560, 640]], 0.138, 0.01),
-  slab([[2220, 612], [2880, 612], [2868, 662], [2846, 680], [2832, 700], [2730, 700], [2704, 680], [2226, 680]], 0.14, 0.012),
+  box(2190, 392, 2900, 510, 0.134, 0.008),
   // 아래 레일의 톱니
   ...[2228, 2332, 2430, 2532].map((px) => box(px, 676, px + 82, 720, 0.112, 0.008)),
   slab([[1026, 1330], [1488, 1460], [1466, 1524], [1006, 1400]], GRIP_HALF - 0.016, 0.008),
@@ -102,7 +115,7 @@ const buildCore = () => [
 /** 은빛 테와 핀, 홈 아래의 밝은 날 */
 const buildSteel = () => [
   ...[[1524, 356, 1652, 366, SLIDE_HALF + 0.005], [2072, 360, 2214, 372, NOSE_HALF + 0.012], [2104, 398, 2200, 406, NOSE_HALF + 0.012],
-    [2800, 412, 2880, 421, NOSE_HALF + 0.014], [946, 474, 1070, 488, 0.133], [2462, 478, 2682, 492, 0.156]].map((b) => box(...b, 0.003)),
+    [2800, 412, 2880, 421, NOSE_HALF + 0.014], [946, 474, 1070, 488, 0.133], [2462, 478, 2682, 492, 0.14]].map((b) => box(...b, 0.003)),
   ...[0, 62, 126].map((d) => slab([[2384 + d, 276], [2408 + d, 276], [2346 + d, 402], [2322 + d, 402]], NOSE_HALF + 0.011, 0.004)),
   ...sides((side) => [
     ring(1320, 325, side * FRAME_HALF, 0.044, 0.008),
@@ -143,14 +156,17 @@ const buildDark = () => [
   slab([[1284, 470], [1388, 470], [1388, 478], [1284, 478]], FRAME_HALF + 0.002, 0.002),
 ];
 
-/** 손잡이와 앞쪽 미끄럼막이 */
-function buildGrip() {
+const buildGrip = () => [
+  slab([
+    [1234, 700], [1420, 764], [1452, 800], [1600, 846], [1664, 884], [1476, 1484], [1360, 1452], [1290, 1456], [1182, 1426], [1036, 1352], [1040, 1300],
+    [1140, 996],
+  ], GRIP_HALF, 0.07),
+];
+
+/** 손잡이 앞면의 미끄럼막이 */
+function buildStrap() {
   const front = (t) => [1672 - 165 * t, 900 + 560 * t]; // 앞면을 따라 내려가는 위치
   return [
-    slab([
-      [1234, 700], [1420, 764], [1452, 800], [1600, 846], [1664, 884], [1476, 1484], [1360, 1452], [1290, 1456], [1182, 1426], [1036, 1352], [1040, 1300],
-      [1140, 996],
-    ], GRIP_HALF, 0.07),
     slab([[1560, 860], [1680, 892], [1650, 990], [1500, 1470], [1440, 1470]], 0.092, 0.012),
     ...Array.from({ length: 11 }, (_, i) => {
       const [px, py] = front(0.06 + i * 0.088);
@@ -178,10 +194,14 @@ const DEFAULT_DECALS = [
  * @param {object} [options]
  * @param {string} [options.frame] 뒤쪽 덮개와 몸체를 칠할 표면 이름
  * @param {string} [options.nose] 앞쪽 덮개의 옆면
+ * @param {string} [options.head] 총구를 감싼 머리
+ * @param {string} [options.flank] 몸체 아래로 들어간 면
+ * @param {string} [options.strap] 손잡이 앞면의 미끄럼막이
+ * @param {string} [options.trim] 아래 레일과 탄창 받침의 띠
  * @param {string} [options.rail] 총열 아래 옆판
  * @param {string} [options.magazine] 탄창 받침
  * @param {string} [options.slide] 가운데 슬라이드
- * @param {string} [options.bright] 윗면과 모서리의 밝은 띠
+ * @param {string} [options.bright] 덮개 윗면과 모서리의 밝은 띠
  * @param {string} [options.grip] 손잡이
  * @param {string} [options.steel] 핀과 고리
  * @param {string} [options.accent] 가늠자, 방아쇠, 파인 자리
@@ -191,19 +211,23 @@ const DEFAULT_DECALS = [
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
 export function buildOmahaParts({
-  frame = 'metal', nose = frame, rail: under = frame, magazine = frame, slide = 'slide', bright = 'bright', grip = 'grip', steel = 'steel',
-  accent = 'dark', decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
+  frame = 'metal', nose = frame, rail: under = frame, strap = frame, magazine = frame, slide = 'slide', head = slide, bright = 'bright',
+  trim = bright, grip = 'grip', steel = 'steel', accent = 'dark', flank = accent, decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
 } = {}) {
   const parts = [
     ['slide', slide, buildSlide(), 0.8],
     ['nose', nose, buildNose(), 1],
+    ['head', head, buildHead(), 0.8],
     ['bright', bright, buildBright(), 1],
+    ['trim', trim, buildTrim(), 1],
     ['frame', frame, buildFrame(), 1],
     ['rail', under, buildRail(), 1],
+    ['flank', flank, buildFlank(), 0.8],
     ['core', accent, buildCore(), 0.6],
     ['steel', steel, buildSteel(), 0.4],
     ['dark', accent, buildDark(), 0.4],
     ['grip', grip, buildGrip(), 0.26],
+    ['strap', strap, buildStrap(), 0.6],
     ['magazine', magazine, buildMagazine(), 0.8],
     ...extra,
   ].map(([name, surface, pieces, tile]) => ({
