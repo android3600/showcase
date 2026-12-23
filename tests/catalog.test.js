@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildCatalog, filterEntries, findEntry, groupBySeries, listGames } from '../src/catalog.js';
+import { buildCatalog, filterEntries, findEntry, listGames } from '../src/catalog.js';
 
 describe('buildCatalog', () => {
   it('파일명에서 id 를 따고 이름순으로 정렬하며 기본값을 채운다', () => {
@@ -7,7 +7,7 @@ describe('buildCatalog', () => {
     expect(list.map((e) => e.id)).toEqual(['a', 'b']);
     expect(list[0]).toEqual({
       id: 'a', name: 'a', url: '/a.glb',
-      rotation: [0, 0, 0], float: 0, exposure: 1, light: 1, material: {}, series: null, info: null, accent: '#8fb0ea', thumbnail: null,
+      rotation: [0, 0, 0], float: 0, exposure: 1, light: 1, material: {}, info: null, accent: '#8fb0ea', thumbnail: null,
     });
   });
 
@@ -126,25 +126,5 @@ describe('목록 거르기', () => {
   it('게임과 검색어를 함께 적용한다', () => {
     expect(names({ game: '게임 하나', query: '활' })).toEqual(['c']);
     expect(names({ game: '게임 둘', query: '활' })).toEqual([]);
-  });
-});
-
-describe('계열로 묶기', () => {
-  const entries = buildCatalog(
-    Object.fromEntries(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => [`../models/${id}.glb`, `/${id}`])),
-    {
-      a: { series: '나' }, b: { series: '나' }, c: { series: '가' }, d: { series: '가' }, e: { series: '가' },
-      f: { series: '혼자' }, g: { series: 3 },
-    },
-  );
-
-  it('많은 계열부터 놓고, 하나뿐이거나 계열이 없는 모델은 마지막에 모은다', () => {
-    expect(groupBySeries(entries).map((g) => [g.series, g.entries.map((e) => e.id).join('')]))
-      .toEqual([['가', 'cde'], ['나', 'ab'], ['그 외', 'fg']]);
-    expect(groupBySeries([])).toEqual([]);
-  });
-
-  it('계열 이름으로도 찾는다', () => {
-    expect(filterEntries(entries, { query: '혼자' }).map((e) => e.id)).toEqual(['f']);
   });
 });
