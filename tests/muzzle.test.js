@@ -105,6 +105,9 @@ import { buildYashaParts } from '../scripts/make-yasha.mjs';
 import { BARREL_Y as CARNAGE_Y, buildCarnageParts } from '../scripts/make-carnage.mjs';
 import { buildGutsParts } from '../scripts/make-guts.mjs';
 import { buildMoxParts } from '../scripts/make-mox.mjs';
+import { buildBloodyMariaParts } from '../scripts/make-bloody-maria.mjs';
+import { buildHeadsmanParts } from '../scripts/make-headsman.mjs';
+import { BARREL_Y as TACTICIAN_Y, buildTacticianParts } from '../scripts/make-tactician.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y, z = 0.003) {
@@ -231,6 +234,9 @@ describe('총구', () => {
     ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
     ['알라바이', buildAlabaiParts, POZHAR_Y],
     ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],
+    ['택티션', buildTacticianParts, TACTICIAN_Y],
+    ['헤즈맨', buildHeadsmanParts, TACTICIAN_Y],
+    ['블러디 마리아', buildBloodyMariaParts, TACTICIAN_Y],
     ['밀리테크 크러셔', buildCrusherParts, CRUSHER_Y],
     ['아메리칸 스태퍼드셔 테리어', buildAmstaffParts, CRUSHER_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
