@@ -347,7 +347,7 @@ export function buildPulsarParts({
     name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
   }));
   // 가는 통에 줄무늬 그늘이 지지 않게 촘촘한 칸으로 굽는다
-  shade(parts.map((part) => part.geometry), { cell: 0.01, distance: 0.26, strength: 1.9 });
+  shade(parts.map((part) => part.geometry), { cell: 0.015, distance: 0.26, strength: 1.9 });
 
   parts.push({ name: 'void', geometry: finish(plug(287, (BORE_PX + 0.1) / SCALE, BARREL_Y), 1), material: { surface: 'void' } });
   parts.push({ name: 'decals', geometry: mergeGeometries(buildDecals()), material: { surface: 'decal' } });

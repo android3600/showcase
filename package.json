@@ -59,6 +59,11 @@
     "make:bald-eagle": "node scripts/make-bald-eagle.mjs",
     "make:quasar": "node scripts/make-quasar.mjs",
     "make:gris-gris": "node scripts/make-gris-gris.mjs",
+    "make:burya": "node scripts/make-burya.mjs",
+    "make:hammer": "node scripts/make-comrades-hammer.mjs",
+    "make:laika": "node scripts/make-laika.mjs",
+    "make:coronation": "node scripts/make-coronation.mjs",
+    "make:shigure": "node scripts/make-shigure.mjs",
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
     "optimize": "node scripts/optimize.mjs"
