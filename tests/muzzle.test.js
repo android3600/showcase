@@ -39,6 +39,7 @@ import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
+import { BARREL_Y as PALICA_Y, BARREL_Z as PALICA_Z, buildPalicaParts } from '../scripts/make-palica.mjs';
 import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
 import { buildLaikaParts } from '../scripts/make-laika.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
@@ -223,6 +224,8 @@ describe('총구', () => {
     ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
     ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
+    ['로스토빅 DB-4 팔리카 왼쪽 총열', buildPalicaParts, PALICA_Y, -PALICA_Z],
+    ['로스토빅 DB-4 팔리카 오른쪽 총열', buildPalicaParts, PALICA_Y, PALICA_Z],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
     const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
