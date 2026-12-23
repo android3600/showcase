@@ -38,7 +38,9 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
+import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masamune.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
 import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
@@ -50,6 +52,7 @@ import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
+import { buildPrejudiceParts } from '../scripts/make-prejudice.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
@@ -60,6 +63,7 @@ import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildRaijuParts } from '../scripts/make-raiju.mjs';
 import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs';
+import { BARREL_Y as SOR22_Y, buildSor22Parts } from '../scripts/make-sor22.mjs';
 import { BARREL_Y as SHINGEN_Y, buildShingenParts } from '../scripts/make-shingen.mjs';
 import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
@@ -146,13 +150,17 @@ describe('총구', () => {
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
     ['G-58 디안', buildDianParts, DIAN_Y],
     ['잉롱', buildYinglongParts, DIAN_Y],
+    ['아라사카 HJSH-18 마사무네', buildMasamuneParts, MASAMUNE_Y],
+    ['프레쥬디스', buildPrejudiceParts, MASAMUNE_Y],
     ['신겐', buildShingenParts, SHINGEN_Y],
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['미드나이트 암즈 SOR-22', buildSor22Parts, SOR22_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
+    ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
     ['테크트로니카 SPT32 그라드', buildGradParts, GRAD_Y],
     ['오버워치', buildOverwatchParts, GRAD_Y],
     ['오’파이브', buildOFiveParts, GRAD_Y],
