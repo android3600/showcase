@@ -45,6 +45,7 @@ npm run dev
 | `npm run make:lizzie` | 리지 모델 다시 만들기 (오마하와 같은 모양, 자줏빛 칠과 스티커) |
 | `npm run make:tycon` | 타이콘 모델 다시 만들기 |
 | `npm run make:pariah` | 퍼라이아 모델 다시 만들기 (타이콘과 같은 모양, 이름 각인만 다름) |
+| `npm run make:scorch` | 연소 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -138,3 +139,4 @@ npm run dev
 | `lizzie.glb` | 직접 제작 (`scripts/make-lizzie.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 스티커도 직접 그림 |
 | `tycon.glb` | 직접 제작 (`scripts/make-tycon.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `pariah.glb` | 직접 제작 (`scripts/make-pariah.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `scorch.glb` | 직접 제작 (`scripts/make-scorch.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 카드 그림과 장식도 직접 그림 |

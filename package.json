@@ -35,6 +35,7 @@
     "make:lizzie": "node scripts/make-lizzie.mjs",
     "make:tycon": "node scripts/make-tycon.mjs",
     "make:pariah": "node scripts/make-pariah.mjs",
+    "make:scorch": "node scripts/make-scorch.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
