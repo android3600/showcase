@@ -143,6 +143,7 @@
     "make:steel-pipe": "node scripts/make-steel-pipe.mjs",
     "make:crowbar": "node scripts/make-crowbar.mjs",
     "make:tire-iron": "node scripts/make-tire-iron.mjs",
+    "make:electric-baton": "node scripts/make-electric-baton.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
