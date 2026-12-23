@@ -45,6 +45,7 @@ import { buildProblemSolverParts } from '../scripts/make-problem-solver.mjs';
 import { BARREL_Y as SARATOGA_Y, buildSaratogaParts } from '../scripts/make-saratoga.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
+import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -114,6 +115,7 @@ describe('총구', () => {
     ['동무의 망치', buildHammerParts, BURYA_BARREL_Y],
     ['라이카', buildLaikaParts, BURYA_BARREL_Y],
     ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
+    ['시구레', buildShigureParts, SHIGURE_Y],
     ['사라토가', buildSaratogaParts, SARATOGA_Y],
     ['펜리르', buildFenrirParts, SARATOGA_Y],
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],

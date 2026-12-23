@@ -73,6 +73,7 @@ npm run dev
 | `npm run make:hammer` | 동무의 망치 모델 다시 만들기 (부르야와 같은 모양, 붉은 쇠와 얼룩진 칠) |
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
 | `npm run make:coronation` | 코로네이션 모델 다시 만들기 (부르야 몸체에 긴 총열, 금빛 덮개와 손잡이) |
+| `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:saratoga` | 밀리테크 M221 사라토가 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:fenrir` | 펜리르 모델 다시 만들기 (사라토가와 같은 모양, 붉은 칠과 글씨) |
 | `npm run make:problem-solver` | 프로블럼 솔버 모델 다시 만들기 (사라토가와 같은 모양, 청록 칠과 붓 표식) |

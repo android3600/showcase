@@ -63,6 +63,7 @@
     "make:hammer": "node scripts/make-comrades-hammer.mjs",
     "make:laika": "node scripts/make-laika.mjs",
     "make:coronation": "node scripts/make-coronation.mjs",
+    "make:shigure": "node scripts/make-shigure.mjs",
     "make:saratoga": "node scripts/make-saratoga.mjs",
     "make:fenrir": "node scripts/make-fenrir.mjs",
     "make:problem-solver": "node scripts/make-problem-solver.mjs",
