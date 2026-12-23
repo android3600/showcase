@@ -7,6 +7,7 @@ import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
+import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
@@ -66,6 +67,9 @@ import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
+import { BARREL_Y as KYUBI_Y, buildKyubiParts } from '../scripts/make-kyubi.mjs';
+import { buildKyubiXmod2Parts } from '../scripts/make-kyubi-xmod2.mjs';
+import { buildHawkParts } from '../scripts/make-hawk.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
@@ -166,6 +170,10 @@ describe('총구', () => {
     ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
     ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
     ['하이퍼크리티컬', buildHypercriticalParts, HYPERCRITICAL_Y],
+    ['쓰나미 큐비', buildKyubiParts, KYUBI_Y],
+    ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
+    ['호크', buildHawkParts, KYUBI_Y],
+    ['치누크', buildChinookParts, KYUBI_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
