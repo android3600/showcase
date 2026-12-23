@@ -28,6 +28,9 @@ import { BARREL_Y as GRAD_Y, buildGradParts } from '../scripts/make-grad.mjs';
 import { buildOFiveParts } from '../scripts/make-o-five.mjs';
 import { buildOverwatchParts } from '../scripts/make-overwatch.mjs';
 import { buildSparkyParts } from '../scripts/make-sparky.mjs';
+import { buildBloodyMariaParts } from '../scripts/make-bloody-maria.mjs';
+import { buildHeadsmanParts } from '../scripts/make-headsman.mjs';
+import { BARREL_Y as TACTICIAN_Y, buildTacticianParts } from '../scripts/make-tactician.mjs';
 import { buildBorzayaParts } from '../scripts/make-borzaya.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
@@ -212,6 +215,9 @@ describe('총구', () => {
     ['쓰나미 라세츠', buildRasetsuParts, RASETSU_Y],
     ['쓰나미 아슈라', buildAshuraParts, ASHURA_Y],
     ['야샤', buildYashaParts, ASHURA_Y],
+    ['택티션', buildTacticianParts, TACTICIAN_Y],
+    ['헤즈맨', buildHeadsmanParts, TACTICIAN_Y],
+    ['블러디 마리아', buildBloodyMariaParts, TACTICIAN_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
