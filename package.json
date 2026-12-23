@@ -100,6 +100,11 @@
     "make:umbra": "node scripts/make-umbra.mjs",
     "make:umbra-xmod2": "node scripts/make-umbra-xmod2.mjs",
     "make:carmen": "node scripts/make-carmen.mjs",
+    "make:grad": "node scripts/make-grad.mjs",
+    "make:overwatch": "node scripts/make-overwatch.mjs",
+    "make:o-five": "node scripts/make-o-five.mjs",
+    "make:sparky": "node scripts/make-sparky.mjs",
+    "make:borzaya": "node scripts/make-borzaya.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
