@@ -125,6 +125,8 @@ npm run dev
 | `npm run make:rasetsu` | 쓰나미 라세츠 모델 다시 만들기 (하얀 전자석을 두른 긴 테크 스나이퍼 라이플 몸체) |
 | `npm run make:ashura` | 쓰나미 아슈라 모델 다시 만들기 (스마트 스나이퍼 라이플 몸체) |
 | `npm run make:yasha` | 야샤 모델 다시 만들기 (아슈라와 같은 몸체, 붉은 칠과 얼룩진 앞 총열) |
+| `npm run make:zhuo` | 캉 타오 L-69 주오 모델 다시 만들기 (총열 여덟 개를 묶은 스마트 샷건 몸체) |
+| `npm run make:ba-xing-chong` | 바 싱 총 모델 다시 만들기 (주오와 같은 몸체, 검붉은 조준 장치와 노란 띠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -289,3 +291,5 @@ npm run dev
 | `rasetsu.glb` | 직접 제작 (`scripts/make-rasetsu.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ashura.glb` | 직접 제작 (`scripts/make-ashura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `yasha.glb` | 직접 제작 (`scripts/make-yasha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 얼룩무늬도 직접 그림 |
+| `zhuo.glb` | 직접 제작 (`scripts/make-zhuo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `ba-xing-chong.glb` | 직접 제작 (`scripts/make-ba-xing-chong.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 경고 표지도 직접 그림 |
