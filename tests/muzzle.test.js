@@ -22,6 +22,11 @@ import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { BARREL_Y as EREBUS_Y, buildErebusParts } from '../scripts/make-erebus.mjs';
+import { BARREL_Y as GRAD_Y, buildGradParts } from '../scripts/make-grad.mjs';
+import { buildOFiveParts } from '../scripts/make-o-five.mjs';
+import { buildOverwatchParts } from '../scripts/make-overwatch.mjs';
+import { buildSparkyParts } from '../scripts/make-sparky.mjs';
+import { buildBorzayaParts } from '../scripts/make-borzaya.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
@@ -184,6 +189,11 @@ describe('총구', () => {
     ['DA8 움브라', buildUmbraParts, UMBRA_Y],
     ['움브라 X-MOD2', buildUmbraXmod2Parts, UMBRA_Y],
     ['카르멘', buildCarmenParts, UMBRA_Y],
+    ['테크트로니카 SPT32 그라드', buildGradParts, GRAD_Y],
+    ['오버워치', buildOverwatchParts, GRAD_Y],
+    ['오’파이브', buildOFiveParts, GRAD_Y],
+    ['스파키', buildSparkyParts, GRAD_Y],
+    ['보르자야', buildBorzayaParts, GRAD_Y],
     ['코퍼헤드', buildCopperheadParts, COPPERHEAD_Y],
     ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
