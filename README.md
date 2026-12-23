@@ -86,6 +86,7 @@ npm run dev
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
+| `npm run make:osprey` | 노코타 NDI 오스프레이 모델 다시 만들기 (스나이퍼 라이플 몸체, 탄창이 손잡이 뒤에 있음) |
 | `npm run make:masamune` | 마사무네 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
@@ -106,6 +107,9 @@ npm run dev
 | `npm run make:kyubi-xmod2` | 큐비 X-MOD2 모델 다시 만들기 (큐비 변형, 청록 덮개와 구리 전선) |
 | `npm run make:hawk` | 호크 모델 다시 만들기 (큐비 변형, 흰 덮개와 주황 탄창) |
 | `npm run make:chinook` | 치누크 모델 다시 만들기 (큐비 변형, 붉은 칠) |
+| `npm run make:umbra` | DA8 움브라 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:umbra-xmod2` | 움브라 X-MOD2 모델 다시 만들기 (움브라 몸체에 긴 손받침, 끈과 전선) |
+| `npm run make:carmen` | 카르멘 모델 다시 만들기 (움브라 몸체에 긴 손받침, 연두색 칠) |
 | `npm run make:grad` | 테크트로니카 SPT32 그라드 모델 다시 만들기 (스나이퍼 라이플 몸체) |
 | `npm run make:overwatch` | 오버워치 모델 다시 만들기 (그라드 변형, 소음기) |
 | `npm run make:o-five` | 오’파이브 모델 다시 만들기 (그라드 변형, 짧은 조준경) |
@@ -242,6 +246,7 @@ npm run dev
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `chesapeake.glb` | 직접 제작 (`scripts/make-chesapeake.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
 | `pizdets.glb` | 직접 제작 (`scripts/make-pizdets.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글자도 직접 그림 |
+| `osprey.glb` | 직접 제작 (`scripts/make-osprey.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `sor-22.glb` | 직접 제작 (`scripts/make-sor22.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글자도 직접 그림 |
 | `ajax.glb` | 직접 제작 (`scripts/make-ajax.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
@@ -256,6 +261,9 @@ npm run dev
 | `kyubi-xmod2.glb` | 직접 제작 (`scripts/make-kyubi-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `hawk.glb` | 직접 제작 (`scripts/make-hawk.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `chinook.glb` | 직접 제작 (`scripts/make-chinook.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
+| `umbra.glb` | 직접 제작 (`scripts/make-umbra.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `umbra-xmod2.glb` | 직접 제작 (`scripts/make-umbra-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `carmen.glb` | 직접 제작 (`scripts/make-carmen.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `grad.glb` | 직접 제작 (`scripts/make-grad.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 표식도 직접 그림 |
 | `overwatch.glb` | 직접 제작 (`scripts/make-overwatch.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 새김과 딱지, 서명도 직접 그림 |
 | `o-five.glb` | 직접 제작 (`scripts/make-o-five.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |

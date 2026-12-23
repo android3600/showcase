@@ -49,6 +49,7 @@ import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-met
 import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
+import { BARREL_Y as OSPREY_Y, buildOspreyParts } from '../scripts/make-osprey.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
@@ -75,6 +76,9 @@ import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { BARREL_Y as KYUBI_Y, buildKyubiParts } from '../scripts/make-kyubi.mjs';
 import { buildKyubiXmod2Parts } from '../scripts/make-kyubi-xmod2.mjs';
 import { buildHawkParts } from '../scripts/make-hawk.mjs';
+import { buildCarmenParts } from '../scripts/make-carmen.mjs';
+import { BARREL_Y as UMBRA_Y, buildUmbraParts } from '../scripts/make-umbra.mjs';
+import { buildUmbraXmod2Parts } from '../scripts/make-umbra-xmod2.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
@@ -166,6 +170,7 @@ describe('총구', () => {
     ['미드나이트 암즈 SOR-22', buildSor22Parts, SOR22_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['노코타 NDI 오스프레이', buildOspreyParts, OSPREY_Y],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
@@ -179,6 +184,9 @@ describe('총구', () => {
     ['큐비 X-MOD2', buildKyubiXmod2Parts, KYUBI_Y],
     ['호크', buildHawkParts, KYUBI_Y],
     ['치누크', buildChinookParts, KYUBI_Y],
+    ['DA8 움브라', buildUmbraParts, UMBRA_Y],
+    ['움브라 X-MOD2', buildUmbraXmod2Parts, UMBRA_Y],
+    ['카르멘', buildCarmenParts, UMBRA_Y],
     ['테크트로니카 SPT32 그라드', buildGradParts, GRAD_Y],
     ['오버워치', buildOverwatchParts, GRAD_Y],
     ['오’파이브', buildOFiveParts, GRAD_Y],
