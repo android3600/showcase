@@ -5,6 +5,7 @@ import { LOOK as SIXTH_STREET } from '../scripts/make-hella-6th-street.mjs';
 import { LOOK as COMBAT_CAB } from '../scripts/make-hella-combat-cab.mjs';
 import { LOOK as SCAVENGER } from '../scripts/make-hella-scavenger.mjs';
 import { LOOK as VOYAGE } from '../scripts/make-hella-voyage.mjs';
+import { LOOK as ENFORCER } from '../scripts/make-hella-enforcer.mjs';
 
 const material = new THREE.MeshBasicMaterial();
 const SEE_THROUGH = ['glass', 'lens', 'livery', 'decals'];
@@ -89,6 +90,26 @@ describe('아처 헬라', () => {
     for (const z of [0.62, 0.5, -0.5, -0.62]) expect(voyage.back(0.195, z)).toBe('exhaust-holes');
     for (const { geometry } of voyage.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
     expect(voyage.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(260000);
+  }, 60000);
+
+  it('인포서는 앞 철제 범퍼, 뒷바퀴 장갑판, 경광등, 철망을 두르고 문이 희다', () => {
+    const enforcer = inspect(ENFORCER);
+    expect([enforcer.surface('front-doors'), enforcer.surface('body')]).toEqual(['doors', 'body']);
+    // 뒷바퀴와 뒤 옆창은 장갑판이 가리고, 앞바퀴는 드러난다
+    for (const look of [enforcer.left, enforcer.right]) {
+      expect([look(WHEELS[1], AXLE), look(0.63, 1.15), look(0, 0.7)]).toEqual(['armor', 'armor', 'front-doors']);
+      expect(['wheels', 'wheel-marks', 'chrome']).toContain(look(WHEELS[0], AXLE));
+    }
+    // 왼쪽은 파랑, 오른쪽은 빨강으로 끝난다
+    expect([enforcer.boxOf('siren-blue').max.z, enforcer.boxOf('siren-red').min.z].map((z) => Math.sign(z))).toEqual([1, -1]);
+    expect(enforcer.boxOf('siren-blue').max.z).toBeGreaterThan(enforcer.boxOf('siren-red').max.z);
+    expect([enforcer.front(0.5, 0.335), enforcer.front(0.33, 0)]).toEqual(['guard-plates', 'guard-pipes']);
+    expect([enforcer.back(0.84, 0), enforcer.back(0.4, 0.36)]).toEqual(['rear-pipes', 'black']);
+    expect(enforcer.boxOf('guard-plates').min.y).toBeGreaterThan(0.02);
+    // 뒤 파이프와 장갑판이 겹쳐 뚫고 나오지 않는다
+    expect(enforcer.left(2.15, 0.64)).toBe('armor');
+    for (const { geometry } of enforcer.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
+    expect(enforcer.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(320000);
   }, 60000);
 
   it('값이 정상이고 면 수가 지나치게 많지 않다', () => {
