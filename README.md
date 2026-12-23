@@ -36,6 +36,7 @@ npm run dev
 | `npm run make:nue` | 누에 모델 다시 만들기 |
 | `npm run make:dorada` | 라 칭고나 도라다 모델 다시 만들기 (누에 몸체에 금빛 덩굴무늬 슬라이드와 총구 보정기) |
 | `npm run make:taxes` | 데스 앤 택스 모델 다시 만들기 (누에와 같은 모양, 보라 줄무늬) |
+| `npm run make:riskit` | 리스크잇 모델 다시 만들기 (누에 몸체에 매끈한 초록 슬라이드와 손잡이) |
 | `npm run make:tamayura` | 타마유라 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
@@ -119,4 +120,5 @@ npm run dev
 | `nue.glb` | 직접 제작 (`scripts/make-nue.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `la-chingona-dorada.glb` | 직접 제작 (`scripts/make-dorada.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 덩굴무늬와 손잡이 장식도 직접 그림 |
 | `death-and-taxes.glb` | 직접 제작 (`scripts/make-taxes.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `riskit.glb` | 직접 제작 (`scripts/make-riskit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `tamayura.glb` | 직접 제작 (`scripts/make-tamayura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
