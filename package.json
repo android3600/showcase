@@ -67,6 +67,11 @@
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
     "make:erebus": "node scripts/make-erebus.mjs",
+    "make:saratoga": "node scripts/make-saratoga.mjs",
+    "make:fenrir": "node scripts/make-fenrir.mjs",
+    "make:problem-solver": "node scripts/make-problem-solver.mjs",
+    "make:senko": "node scripts/make-senko.mjs",
+    "make:raiju": "node scripts/make-raiju.mjs",
     "make:guillotine": "node scripts/make-guillotine.mjs",
     "make:guillotine-xmod2": "node scripts/make-guillotine-xmod2.mjs",
     "optimize": "node scripts/optimize.mjs"
