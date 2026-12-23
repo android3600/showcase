@@ -203,6 +203,8 @@ npm run dev
 | `npm run make:hella-v` | V의 헬라 모델 다시 만들기 (헬라와 같은 차체에 깊은 휠과 펜더 덧판, 연두색 관을 묶은 뒷면) |
 | `npm run make:hella-voyage` | 헬라 보야지 모델 다시 만들기 (헬라와 같은 차체에 지붕 태양광 판과 전선, 다른 뒷면) |
 | `npm run make:hella-enforcer` | NCPD 인포서 헬라 모델 다시 만들기 (헬라와 같은 차체에 철제 범퍼, 장갑판, 경광등, 철망) |
+| `npm run make:hella-barghest` | 바게스트 헬라 모델 다시 만들기 (인포서에서 경광등과 경찰 표시를 뺀 연회색 차) |
+| `npm run make:hella-death-race` | 데스레이스 헬라 모델 다시 만들기 (인포서에서 경광등과 경찰 표시를 뺀 검은 차) |
 | `npm run make:hella-6th-street` | 식스 스트리트 헬라 모델 다시 만들기 (헬라와 같은 차체에 위장 칠과 강철 휠) |
 | `npm run make:hella-combat-cab` | 컴뱃캡 헬라 모델 다시 만들기 (헬라와 같은 차체에 택시 칠) |
 | `npm run make:hella-scavenger` | 스캐빈저 헬라 모델 다시 만들기 (헬라와 같은 차체에 짝이 안 맞는 문과 낙서, 강철 휠) |
@@ -450,6 +452,8 @@ npm run dev
 | `hella-v.glb` | 직접 제작 (`scripts/make-hella-v.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 말 딱지와 표시는 모두 새로 그림. 실내와 바닥은 지어냄 |
 | `hella-voyage.glb` | 직접 제작 (`scripts/make-hella-voyage.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글자, 번호판, 지붕 표시는 직접 그림 |
 | `hella-enforcer.glb` | 직접 제작 (`scripts/make-hella-enforcer.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글자, 방패 표시, 번호판은 직접 그림 |
+| `hella-barghest.glb` | 직접 제작 (`scripts/make-hella-barghest.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 사냥개 표시는 직접 그림. 뒷면과 오른쪽 면은 지어냄 |
+| `hella-death-race.glb` | 직접 제작 (`scripts/make-hella-death-race.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 둥근 표시는 직접 그림. 뒷면과 오른쪽 면은 지어냄 |
 | `hella-6th-street.glb` | 직접 제작 (`scripts/make-hella-6th-street.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 깃발과 새 그림, 글자는 직접 그림. 오른쪽 면은 지어냄 |
 | `hella-combat-cab.glb` | 직접 제작 (`scripts/make-hella-combat-cab.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 택시 표시와 글자는 직접 그림. 오른쪽 면은 지어냄 |
 | `hella-scavenger.glb` | 직접 제작 (`scripts/make-hella-scavenger.mjs`). 사이버펑크 2077 의 자동차를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 낙서는 직접 그림. 오른쪽 면은 지어냄 |
