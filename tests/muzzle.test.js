@@ -30,6 +30,7 @@ import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
+import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
@@ -90,6 +91,7 @@ describe('총구', () => {
     ['쓰나미 카파', buildKappaParts, 95 / 900],
     ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
     ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
+    ['시구레', buildShigureParts, SHIGURE_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

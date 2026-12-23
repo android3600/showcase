@@ -64,6 +64,7 @@ npm run dev
 | `npm run make:kappa` | 쓰나미 카파 모델 다시 만들기 |
 | `npm run make:kappa-xmod2` | 카파 X-MOD2 모델 다시 만들기 (카파 몸체에 큰 총구 덮개, 주황색 등판) |
 | `npm run make:crime-stopper` | 크라임 스토퍼 모델 다시 만들기 (카파와 같은 모양, 붉은 덮개와 검은 등판) |
+| `npm run make:shigure` | 시구레 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
