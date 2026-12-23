@@ -21,7 +21,7 @@ const BARREL_Y = Y(BARREL_PX);
 const BORE = 0.064;
 const SEAM = 44 / 132; // 앞뒤 슬라이드를 가르는 비스듬한 틈의 기울기
 
-const { tube, slab, screw, box, rail, ring, place, pipe, plug } = createShapes(X, Y);
+const { tube, slab, screw, box, rail, ring, place, pipe, plug, trigger } = createShapes(X, Y);
 
 /** 위쪽 모서리를 깎은 단면 [z, 화소 y] */
 const topSection = (bottom, top = 83, half = HALF) =>
@@ -197,7 +197,7 @@ const buildFittings = () => [
   ...DOTS.flatMap(([px, py]) => both((side) => screw(px, py, side * (HALF - 0.004), 0.066))),
   ...SCREWS.flatMap(([px, py, z, r]) => both((side) => ring(px, py, side * z, r * 0.92, r * 0.13))),
   ...SCREWS.flatMap(([px, py, z, r]) => both((side) => screw(px, py, side * (z - 0.001), r * 0.42))),
-  slab([[611, 292], [665, 292], [656, 325], [656, 350], [673, 380], [667, 389], [650, 385], [630, 363], [612, 330]], 0.05, 0.014),
+  trigger([[638, 280, 52], [634, 322, 43], [642, 356, 31], [666, 390, 17]], 0.056, [18, 16]),
 ];
 
 /** 변형 모델이 바꿀 수 있는 기본값 */

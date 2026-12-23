@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildLibertyTextures, DECALS } from './liberty-textures.mjs';
-import { both, createShapes, finish, shade, writeModel } from './model-tools.mjs';
+import { both, createShapes, finish, shade, smoothOutline, writeModel } from './model-tools.mjs';
 import { DECALS as SERAPH_DECALS } from './seraph-textures.mjs';
 
 // 폭 1280화소로 키운 그림에서 잰 위치를 그대로 쓰고, 289화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -22,7 +22,7 @@ const GRIP_HALF = 0.235;
 const BARREL_Y = Y(139);
 const ROD_Y = Y(228); // 총구 아래 막대
 
-const { tube, slab, screw, box, rail, ring, place, pipe, plug } = createShapes(X, Y);
+const { tube, slab, screw, box, rail, ring, place, pipe, plug, trigger } = createShapes(X, Y);
 
 /** 위쪽 모서리가 깎인 슬라이드 단면 */
 const slideSection = [
@@ -75,7 +75,7 @@ function buildFrame() {
     narrow(slab([[NOSE - 4, 168], [FRONT, 168], [FRONT, 264], [NOSE - 4, 264]], FRAME_HALF, 0.016)),
     slab(
       [[372, 218], [604, 218], [628, 254], [642, 286], [634, 310], [602, 343], [565, 365], [420, 365], [394, 354], [345, 362]],
-      0.13, 0.03, [hole],
+      0.084, 0.034, [smoothOutline(hole)],
     ),
     // 총열 아래: 오목한 목과 둥근 받침
     box(615, 256, FRONT - 4, 296, 0.125, 0.012),
@@ -125,8 +125,7 @@ function buildAccents() {
       [[107, 190], [110, 172], [130, 156], [146, 157], [166, 180], [166, 206], [152, 210], [112, 210]], 0.058, 0.014,
       [[[119, 200], [118, 188], [126, 180], [134, 184], [135, 196], [129, 203]]],
     ),
-    slab([[424, 262], [458, 262], [457, 284], [443, 294], [433, 310], [430, 326], [435, 345], [424, 341], [416, 322],
-      [418, 300], [430, 284]], 0.045, 0.013),
+    trigger([[448, 240, 36], [441, 274, 30], [429, 300, 23], [425, 323, 19], [435, 350, 13]], 0.056),
   ];
 }
 

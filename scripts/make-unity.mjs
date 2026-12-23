@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { both, createShapes, finish, shade, writeModel } from './model-tools.mjs';
+import { both, createShapes, finish, smoothOutline, shade, writeModel } from './model-tools.mjs';
 import { buildUnityTextures, DECALS } from './unity-textures.mjs';
 
 // 여섯 배로 키운 그림에서 잰 화소 위치를 그대로 쓰고, 520화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
@@ -21,7 +21,7 @@ const GRIP_HALF = 0.235;
 
 /** 같은 몸체에 부품을 더하는 변형 모델도 이 도구를 쓴다 */
 export const shapes = createShapes(X, Y);
-const { slab, screw, box, rail, ring, place, pipe, plug } = shapes;
+const { slab, screw, box, rail, ring, place, pipe, plug, trigger } = shapes;
 const BARREL_Y = Y(208);
 const ROD_Y = Y(345); // 총구 아래 막대
 const MUZZLE = [208, 0.108]; // 슬라이드 앞에 뚫은 총열 구멍
@@ -80,7 +80,7 @@ function buildFrame() {
   ];
   // 방아쇠울 안쪽의 뚫린 자리
   const hole = [
-    [975, 560], [985, 512], [1030, 474], [1100, 468], [1160, 446], [1290, 442], [1328, 456], [1355, 490],
+    [975, 560], [984, 508], [1012, 468], [1062, 446], [1160, 440], [1290, 440], [1328, 456], [1355, 490],
     [1368, 535], [1362, 590], [1335, 628], [1285, 648], [1060, 648], [1015, 628], [985, 598],
   ];
   return [
@@ -89,7 +89,7 @@ function buildFrame() {
     slab(
       [[880, 372], [1400, 372], [1440, 455], [1475, 500], [1475, 545], [1432, 597], [1395, 625], [1340, 652],
         [1290, 670], [1058, 670], [985, 642], [940, 638], [870, 672]],
-      0.115, 0.03, [hole],
+      0.08, 0.034, [smoothOutline(hole)],
     ),
     // 총열 아래 둥근 띠
     slab([[1428, 455], [FRONT + 2, 455], [FRONT + 2, 548], [1470, 548], [1440, 515]], 0.165, 0.05),
@@ -128,9 +128,7 @@ function buildDark() {
   const dimple = GRIP_HALF - 0.002;
   return [
     box(872, 190, 1006, 220, SLIDE_HALF + 0.004, 0.006), // 약실 뒤의 긴 틈
-    // 방아쇠: 앞으로 굽은 얇은 판
-    slab([[1022, 440], [1104, 440], [1098, 484], [1080, 512], [1052, 536], [1040, 570], [1050, 626], [1032, 612],
-      [1014, 575], [1019, 530], [1040, 500]], 0.045, 0.014),
+    trigger([[1088, 420, 66], [1074, 478, 54], [1050, 528, 42], [1042, 576, 35], [1060, 630, 24]], 0.056),
     // 공이치기: 구멍 뚫린 고리
     slab(
       [[388, 335], [393, 292], [428, 252], [455, 238], [482, 260], [540, 290], [540, 352], [402, 352]], 0.055, 0.014,

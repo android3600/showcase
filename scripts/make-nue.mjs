@@ -22,7 +22,8 @@ const GRIP_HALF = 0.2;
 const BARREL_Y = Y(164);
 const BORE = 0.064;
 
-const { tube, slab, screw, box, rail, ring, place, pipe, plug } = createShapes(X, Y);
+const shapes = createShapes(X, Y);
+const { tube, slab, screw, box, rail, ring, place, pipe, plug } = shapes;
 
 /** 슬라이드 윗면의 단면. 위쪽 모서리가 깎여 있다. grow 만큼 부풀리고, bottom 은 아래 끝 화소 */
 const topSection = (grow = 0, bottom = 122) => {
@@ -140,8 +141,7 @@ const buildPanel = () => [
 ];
 
 const buildTrigger = () => [
-  slab([[520, 346], [583, 346], [575, 392], [562, 430], [557, 484], [543, 459], [530, 447], [514, 446], [514, 421], [528, 404], [524, 384], [516, 364]],
-    0.045, 0.012),
+  shapes.trigger([[552, 330, 66], [548, 376, 54], [539, 416, 42], [537, 452, 33], [553, 487, 20]], 0.056),
 ];
 
 /** 공이치기, 가늠자와 가늠쇠, 핀 */

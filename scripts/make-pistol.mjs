@@ -17,7 +17,7 @@ const AXIS_Y = Y(62); // 총열 가운데 높이
 const GRIP_ANGLE = -0.258; // 손잡이가 뒤로 기운 각도
 const GRIP_HALF = 0.19; // 손잡이 두께의 절반
 
-const { tube: tubeAt, block, slab, screw, plug } = createShapes(X, Y);
+const { tube: tubeAt, block, slab, screw, plug, trigger } = createShapes(X, Y);
 const tube = (points) => tubeAt(points, AXIS_Y);
 const decal = (...args) => decalPlane(DECALS, ...args);
 
@@ -95,7 +95,7 @@ function buildShell() {
     slab([[84, 76], [208, 76], [208, 98], [160, 98], [150, 104], [92, 104], [84, 92]], 0.17, 0.03),
     // 방아쇠울
     slab(
-      [[146, 88], [212, 88], [212, 118], [204, 126], [160, 126], [144, 116]], 0.085, 0.02,
+      [[146, 88], [212, 88], [212, 118], [204, 126], [160, 126], [144, 116]], 0.072, 0.024,
       [[[153, 95], [203, 95], [203, 112], [198, 118], [164, 118], [153, 111]]],
     ),
     // 총열 아래 앞쪽 뭉치
@@ -122,8 +122,7 @@ function buildShell() {
 function buildMetal() {
   const gripSide = GRIP_HALF + 0.012;
   return [
-    // 방아쇠: 앞으로 굽은 얇은 판
-    slab([[155, 90], [171, 90], [168, 98], [168, 106], [172, 115], [166, 116], [160, 108], [157, 99]], 0.04, 0.012),
+    trigger([[165, 86, 17], [164.5, 96, 14], [163, 105, 10], [168, 116, 6]], 0.052),
     // 총구 안쪽 통
     tube([[279, 0], [279, 0.099], [304, 0.099], [304, 0.066], [283, 0.06], [283, 0]]),
     ...both((side) => screw(138, 64, side * 0.194)),

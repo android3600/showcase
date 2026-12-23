@@ -89,6 +89,43 @@ export function createShapes(X, Y) {
     });
   }
 
+  /**
+   * 손가락이 닿는 방아쇠: 휜 뼈대를 따라 둥근 단면을 이어 만든다
+   * @param {[number, number, number][]} spine 위에서 아래로 적은 [화소 x, 화소 y, 앞뒤 두께(화소)]
+   * @param {number} half 좌우 두께의 절반. 아래로 갈수록 조금 좁아진다
+   * @param {[number, number]} [detail] 세로와 둘레를 나누는 수. 면 수가 빠듯한 모델은 줄인다
+   */
+  function trigger(spine, half, [steps, sides] = [36, 24]) {
+    const unit = X(1) - X(0);
+    const curve = new THREE.CatmullRomCurve3(spine.map(([px, py]) => new THREE.Vector3(X(px), Y(py), 0)), false, 'centripetal');
+    const depth = new THREE.CatmullRomCurve3(spine.map(([, , d], i) => new THREE.Vector3(i, d * unit, 0)), false, 'centripetal');
+    // 모서리가 둥근 네모에 가까운 단면
+    const soften = (v) => Math.sign(v) * Math.abs(v) ** 0.62;
+    const rings = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps;
+      const center = curve.getPoint(t);
+      const along = curve.getTangent(t);
+      const end = Math.sqrt(1 - Math.max(0, (t - 0.9) / 0.1) ** 2 * 0.96); // 끝을 둥글게 오므린다
+      const thick = (depth.getPoint(t).y / 2) * end;
+      const wide = half * (1 - 0.18 * t) * (0.45 + 0.55 * end);
+      return Array.from({ length: sides }, (_unused, k) => {
+        const angle = (k / sides) * 2 * Math.PI;
+        const [front, side] = [soften(Math.cos(angle)) * thick, soften(Math.sin(angle)) * wide];
+        return new THREE.Vector3(center.x - along.y * front, center.y + along.x * front, side);
+      });
+    });
+    const triangles = [];
+    for (let i = 0; i < steps; i += 1) {
+      for (let k = 0; k < sides; k += 1) {
+        const [a, b, c, d] = [rings[i][k], rings[i][(k + 1) % sides], rings[i + 1][k], rings[i + 1][(k + 1) % sides]];
+        triangles.push(a, b, c, b, d, c);
+      }
+    }
+    const tip = curve.getPoint(1);
+    rings[steps].forEach((point, k) => triangles.push(point, rings[steps][(k + 1) % sides], tip));
+    return new THREE.BufferGeometry().setFromPoints(triangles);
+  }
+
   /** 총구처럼 앞으로 열린 관. 구멍 안쪽 벽까지 있고, 입구 모서리를 깎았다 */
   function pipe(left, right, outer, inner, y) {
     const lip = Math.min(0.012, (outer - inner) / 3);
@@ -100,7 +137,13 @@ export function createShapes(X, Y) {
   /** 구멍 속 깊은 곳을 막는 원판. 빛이 닿지 않는 'void' 표면으로 쓴다 */
   const plug = (px, radius, y) => tube([[px, radius], [px, 0]], y);
 
-  return { X, Y, tube, block, slab, screw, box, rail, ring, place, pipe, plug };
+  return { X, Y, tube, block, slab, screw, box, rail, ring, place, pipe, plug, trigger };
+}
+
+/** 듬성듬성 찍은 윤곽을 매끄러운 곡선으로 잇는다 */
+export function smoothOutline(outline, count = 72) {
+  const curve = new THREE.CatmullRomCurve3(outline.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'centripetal');
+  return curve.getSpacedPoints(count).slice(0, -1).map(({ x, y }) => [x, y]);
 }
 
 /** 붙임 딱지: 딱지 모음(sheet)에서 name 자리를 펴 바른 판 */
