@@ -72,6 +72,8 @@
     "make:problem-solver": "node scripts/make-problem-solver.mjs",
     "make:senko": "node scripts/make-senko.mjs",
     "make:raiju": "node scripts/make-raiju.mjs",
+    "make:guillotine": "node scripts/make-guillotine.mjs",
+    "make:guillotine-xmod2": "node scripts/make-guillotine-xmod2.mjs",
     "make:chesapeake": "node scripts/make-chesapeake.mjs",
     "make:pizdets": "node scripts/make-pizdets.mjs",
     "optimize": "node scripts/optimize.mjs"
