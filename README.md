@@ -92,6 +92,8 @@ npm run dev
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
 | `npm run make:sor22` | SOR-22 모델 다시 만들기 (파워 프리시전 라이플 몸체) |
+| `npm run make:igla` | 로스토빅 DB-4 이글라 모델 다시 만들기 (더블 배럴 샷건 몸체) |
+| `npm run make:sovereign` | 소베린 모델 다시 만들기 (이글라와 같은 모양, 붉은 나무와 쇠 띠) |
 | `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (워든과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
 | `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (워든과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
@@ -128,6 +130,9 @@ npm run dev
 | `npm run make:carnage` | 버짓 암즈 카니지 모델 다시 만들기 (고리 모양 개머리판이 달린 샷건 몸체) |
 | `npm run make:mox` | 목스 모델 다시 만들기 (카니지와 같은 몸체, 검푸른 칠과 왼쪽 면의 갱단 그림) |
 | `npm run make:guts` | 거츠 모델 다시 만들기 (카니지와 같은 몸체, 초록 칠과 분홍 띠) |
+| `npm run make:pozhar` | 테크트로니카 VST-37 포자르 모델 다시 만들기 (샷건 몸체) |
+| `npm run make:alabai` | 알라바이 모델 다시 만들기 (포자르 변형, 주황 칠과 낮은 조준 장치, 골이 진 앞덮개) |
+| `npm run make:pozhar-xmod2` | 포자르 X-MOD2 모델 다시 만들기 (포자르와 같은 모양, 이름 각인과 놋쇠빛 핀) |
 | `npm run make:zhuo` | 캉 타오 L-69 주오 모델 다시 만들기 (총열 여덟 개를 묶은 스마트 샷건 몸체) |
 | `npm run make:ba-xing-chong` | 바 싱 총 모델 다시 만들기 (주오와 같은 몸체, 검붉은 조준 장치와 노란 띠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
@@ -297,5 +302,8 @@ npm run dev
 | `mox.glb` | 직접 제작 (`scripts/make-mox.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `guts.glb` | 직접 제작 (`scripts/make-guts.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `yasha.glb` | 직접 제작 (`scripts/make-yasha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 얼룩무늬도 직접 그림 |
+| `pozhar.glb` | 직접 제작 (`scripts/make-pozhar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `alabai.glb` | 직접 제작 (`scripts/make-alabai.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `pozhar-xmod2.glb` | 직접 제작 (`scripts/make-pozhar-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `zhuo.glb` | 직접 제작 (`scripts/make-zhuo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ba-xing-chong.glb` | 직접 제작 (`scripts/make-ba-xing-chong.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 경고 표지도 직접 그림 |
