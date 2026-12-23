@@ -80,6 +80,7 @@
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
     "make:chesapeake": "node scripts/make-chesapeake.mjs",
     "make:pizdets": "node scripts/make-pizdets.mjs",
+    "make:hercules": "node scripts/make-hercules.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

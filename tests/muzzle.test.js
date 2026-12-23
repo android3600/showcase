@@ -24,6 +24,7 @@ import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
 import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
+import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-hercules.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -142,6 +143,7 @@ describe('총구', () => {
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['헤라클레스 3AX', buildHerculesParts, HERCULES_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
