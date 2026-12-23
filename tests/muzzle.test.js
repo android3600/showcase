@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
+import { buildAlabaiParts } from '../scripts/make-alabai.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
@@ -37,6 +38,8 @@ import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-herc
 import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts/make-hypercritical.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
+import { BARREL_Y as POZHAR_Y, buildPozharParts } from '../scripts/make-pozhar.mjs';
+import { buildPozharXmod2Parts } from '../scripts/make-pozhar-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
 import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
@@ -223,6 +226,9 @@ describe('총구', () => {
     ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
     ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
+    ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
+    ['알라바이', buildAlabaiParts, POZHAR_Y],
+    ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
     const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
