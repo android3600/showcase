@@ -90,7 +90,7 @@ function countNames(names) {
 /** 게임 이름과 모델 수 */
 export const listGames = (entries) => countNames(entries.map(({ info }) => info?.game));
 
-/** 분류(총기, 근접무기)와 모델 수 */
+/** 분류(총기, 근접무기, 이동수단)와 모델 수 */
 export const listCategories = (entries) => countNames(entries.map(({ category }) => category));
 
 /** 검색에서 띄어쓰기와 대소문자를 구분하지 않게 한다 */

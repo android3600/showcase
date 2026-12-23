@@ -127,7 +127,7 @@ describe('목록 거르기', () => {
   });
 
   it('진열된 모델은 모두 정해진 분류에 들어 있다', () => {
-    const wrong = Object.entries(config).filter(([, c]) => !['총기', '근접무기'].includes(c.category));
+    const wrong = Object.entries(config).filter(([, c]) => !['총기', '근접무기', '이동수단'].includes(c.category));
     expect(wrong.map(([id]) => id)).toEqual([]);
   });
 
