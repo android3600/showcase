@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildGradTextures, DECALS } from './grad-textures.mjs';
-import { both, createShapes, decalPlane, finish, shade, writeModel } from './model-tools.mjs';
+import { both, createShapes, decalPlane, finish, roll, shade, writeModel } from './model-tools.mjs';
 
 // 그림(384x192)에서 잰 화소 위치를 그대로 쓰고, 100화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 const SCALE = 100;
@@ -34,20 +34,6 @@ const band = (left, right, radius, y = BARREL_Y, cut = 0.6) =>
 const post = (px, top, bottom, radius, z = 0) =>
   new THREE.CylinderGeometry(radius, radius, Y(top) - Y(bottom), 28).translate(X(px), (Y(top) + Y(bottom)) / 2, z);
 
-/** 둥근 통에 질감을 돌려 감는다. 옆에서 펴 바르면 위아래 끝에서 무늬가 길게 늘어진다 */
-function roll(g, tile) {
-  const [p, uv] = [g.getAttribute('position'), g.getAttribute('uv')];
-  const angle = (i) => Math.atan2(p.getY(i) - BARREL_Y, p.getZ(i));
-  for (let i = 0; i < p.count; i += 1) {
-    const radius = Math.hypot(p.getY(i) - BARREL_Y, p.getZ(i));
-    if (Math.abs(g.getAttribute('normal').getX(i)) > 0.7 || radius < 0.01) continue; // 앞뒤를 막은 면은 그대로 둔다
-    const first = angle(i - (i % 3));
-    // 한 바퀴를 넘는 자리에서 무늬가 뒤집히지 않게 세모의 첫 점에 맞춘다
-    const turn = angle(i) - 2 * Math.PI * Math.round((angle(i) - first) / (2 * Math.PI));
-    uv.setXY(i, p.getX(i) / tile, (-turn * radius) / tile);
-  }
-  return g;
-}
 /** 질감을 돌려 감을 부품 */
 const ROUND = ['tube', 'neck', 'front-tube', 'barrel', 'muzzle', 'collars'];
 
@@ -423,7 +409,7 @@ export function buildGradParts({
     ['muzzle', muzzle, tip.muzzle, 0.3],
     ...tip.extra,
     ...extra,
-  ].map(([name, surface, pieces, tile]) => ({ name, geometry: mergeGeometries(pieces.map((g) => (ROUND.includes(name) ? roll(finish(g, tile), tile) : finish(g, tile)))), material: { surface } }));
+  ].map(([name, surface, pieces, tile]) => ({ name, geometry: mergeGeometries(pieces.map((g) => (ROUND.includes(name) ? roll(finish(g, tile), tile, BARREL_Y) : finish(g, tile)))), material: { surface } }));
   shade(parts.map((part) => part.geometry), { cell: 0.014, distance: 0.18, strength: 1.6 });
 
   const [holeX, holeRadius] = tip.hole;
