@@ -66,6 +66,7 @@
     "make:shigure": "node scripts/make-shigure.mjs",
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
+    "make:erebus": "node scripts/make-erebus.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
