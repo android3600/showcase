@@ -145,6 +145,8 @@
     "make:tire-iron": "node scripts/make-tire-iron.mjs",
     "make:electric-baton": "node scripts/make-electric-baton.mjs",
     "make:tinker-bell": "node scripts/make-tinker-bell.mjs",
+    "make:razor": "node scripts/make-razor.mjs",
+    "make:volkodav": "node scripts/make-volkodav.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
