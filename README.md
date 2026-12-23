@@ -48,6 +48,8 @@ npm run dev
 | `npm run make:scorch` | 연소 모델 다시 만들기 |
 | `npm run make:grit` | HA-4 그리트 모델 다시 만들기 |
 | `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
+| `npm run make:chao` | 캉 타오 차오 모델 다시 만들기 |
+| `npm run make:ogou` | 오고우 모델 다시 만들기 (차오 몸체에 밧줄과 천, 손잡이 자수) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -144,3 +146,5 @@ npm run dev
 | `scorch.glb` | 직접 제작 (`scripts/make-scorch.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 카드 그림과 장식도 직접 그림 |
 | `grit.glb` | 직접 제작 (`scripts/make-grit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
 | `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
+| `chao.glb` | 직접 제작 (`scripts/make-chao.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `ogou.glb` | 직접 제작 (`scripts/make-ogou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 자수도 직접 그림 |

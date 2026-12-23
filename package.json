@@ -38,6 +38,8 @@
     "make:scorch": "node scripts/make-scorch.mjs",
     "make:grit": "node scripts/make-grit.mjs",
     "make:catahoula": "node scripts/make-catahoula.mjs",
+    "make:chao": "node scripts/make-chao.mjs",
+    "make:ogou": "node scripts/make-ogou.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
