@@ -163,6 +163,15 @@
     "make:machete": "node scripts/make-machete.mjs",
     "make:kukri": "node scripts/make-kukri.mjs",
     "make:butchers-cleaver": "node scripts/make-butchers-cleaver.mjs",
+    "make:katana": "node scripts/make-katana.mjs",
+    "make:cocktail-stick": "node scripts/make-cocktail-stick.mjs",
+    "make:scalpel": "node scripts/make-scalpel.mjs",
+    "make:tsumetogi": "node scripts/make-tsumetogi.mjs",
+    "make:black-unicorn": "node scripts/make-black-unicorn.mjs",
+    "make:satori": "node scripts/make-satori.mjs",
+    "make:jinchu-maru": "node scripts/make-jinchu-maru.mjs",
+    "make:byakko": "node scripts/make-byakko.mjs",
+    "make:errata": "node scripts/make-errata.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
