@@ -9,13 +9,21 @@ import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
+import { BARREL_Y as BURYA_BARREL_Y, buildBuryaParts } from '../scripts/make-burya.mjs';
+import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
+import { buildChaosParts } from '../scripts/make-chaos.mjs';
+import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { buildHammerParts } from '../scripts/make-comrades-hammer.mjs';
+import { buildCoronationParts } from '../scripts/make-coronation.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
+import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
+import { buildLaikaParts } from '../scripts/make-laika.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
@@ -28,6 +36,7 @@ import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
+import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
@@ -99,6 +108,12 @@ describe('총구', () => {
     ['메텔', buildMetelParts, METEL_BARREL_Y],
     ['타이간', buildTaiganParts, METEL_BARREL_Y],
     ['대머리 독수리', buildBaldEagleParts, METEL_BARREL_Y],
+    ['DR-12 퀘이사', buildQuasarParts, QUASAR_BARREL_Y],
+    ['그리스-그리스', buildGrisGrisParts, QUASAR_BARREL_Y],
+    ['RT-46 부르야', buildBuryaParts, BURYA_BARREL_Y],
+    ['동무의 망치', buildHammerParts, BURYA_BARREL_Y],
+    ['라이카', buildLaikaParts, BURYA_BARREL_Y],
+    ['코로네이션', buildCoronationParts, BURYA_BARREL_Y],
     ['사라토가', buildSaratogaParts, SARATOGA_Y],
     ['펜리르', buildFenrirParts, SARATOGA_Y],
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],

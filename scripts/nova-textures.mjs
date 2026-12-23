@@ -33,13 +33,19 @@ const LETTERS = {
   D: 'M8 8H70L92 30V70L70 92H8M8 40V92', A: 'M4 100L44 8H92V100M34 66H92', R: 'M8 100V8H92V58H8M50 58L92 100',
 };
 
-/** 제조사 표식과 글자. 직접 그렸고 게임 이미지는 쓰지 않는다 */
-export function decals(size = DECALS.size, more = '') {
+/** 제조사 표식과 글자 (폭 1024, 높이 240 칸). 직접 그렸고 게임 이미지는 쓰지 않는다 */
+export function makerArt() {
   const word = [...'DARRA'].map((letter, i) => `<path transform="translate(${i * 132} 0)" d="${LETTERS[letter]}"/>`).join('');
   const mark = `<g transform="translate(58 22) skewX(-14)">
       <path stroke-width="25" d="M124 14H44L14 44V148L44 178H90V66M90 124H180L210 96V42L182 14H150V84"/>
       <g transform="translate(290 6)" stroke-width="17">${word}</g></g>`;
   const line = '<text transform="translate(322 206) scale(1.62 1)" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-size="50" letter-spacing="3">POLYTECHNIC</text>';
+  return { mark, line };
+}
+
+/** 각인 모음을 그린다. more 는 변형 모델이 덧붙일 그림 */
+export function decals(size = DECALS.size, more = '') {
+  const { mark, line } = makerArt();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
     <g transform="translate(3 5)" fill="none" stroke="#0a0c0c" opacity="0.7">${mark}</g>
     <g fill="none" stroke="#98a09f">${mark}</g><g fill="#6d7574">${line}</g>${more}</svg>`;
