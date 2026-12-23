@@ -144,6 +144,8 @@
     "make:crowbar": "node scripts/make-crowbar.mjs",
     "make:tire-iron": "node scripts/make-tire-iron.mjs",
     "make:electric-baton": "node scripts/make-electric-baton.mjs",
+    "make:cut-o-matic": "node scripts/make-cut-o-matic.mjs",
+    "make:cut-o-matic-xmod2": "node scripts/make-cut-o-matic-xmod2.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
