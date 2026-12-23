@@ -8,8 +8,12 @@ import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
+import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
+import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
+import { buildKappaParts } from '../scripts/make-kappa.mjs';
+import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
@@ -17,6 +21,7 @@ import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
+import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
@@ -80,6 +85,11 @@ describe('총구', () => {
     ['유키무라', buildYukimuraParts, 27.6 / 80],
     ['스키피', buildSkippyParts, 27.6 / 80],
     ['겐지로', buildGenjirohParts, 27.6 / 80],
+    ['DR5 노바', buildNovaParts, 200 / 620],
+    ['둠 둠', buildDoomDoomParts, 200 / 620],
+    ['쓰나미 카파', buildKappaParts, 95 / 900],
+    ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
+    ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
