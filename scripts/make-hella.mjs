@@ -29,7 +29,7 @@ const crown = (x) => 0.022 + 0.04 * smooth(-x, 2.2, 2.45) + 0.045 * smooth(x, 2.
 
 export const body = createHull([[-2.52, 0.62], [-2.5, 0.775, 0.03], [-2.375, 0.865, 0.03], [-2.22, 0.885, 0.05], [-1.24, 1.01, 0.05], [-0.5, 1.425, 0.1],
   [0.97, 1.42, 0.16], [1.6, 1.12, 0.12], [2.36, 0.95, 0.06], [2.46, 0.79, 0.03], [2.49, 0.62]], bodyWidth, 0.045, crown);
-const skirt = createHull([[-2.2, 0.2], [-2.57, 0.215, 0.02], [-2.64, 0.31, 0.02], [-2.67, 0.43, 0.01], [-2.67, 0.545, 0.015], [-2.53, 0.645, 0.02], [-2.35, 0.66],
+export const skirt = createHull([[-2.2, 0.2], [-2.57, 0.215, 0.02], [-2.64, 0.31, 0.02], [-2.67, 0.43, 0.01], [-2.67, 0.545, 0.015], [-2.53, 0.645, 0.02], [-2.35, 0.66],
   [2.33, 0.67], [2.55, 0.655, 0.02], [2.62, 0.57, 0.02], [2.61, 0.41, 0.03], [2.47, 0.25, 0.04], [2.2, 0.22]], skirtWidth, 0.008, crown);
 
 export const box = (w, h, d, radius = 0.01) => finish(new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2.1, h / 2.1, d / 2.1)), 0.6);
@@ -39,7 +39,7 @@ export const boxAt = (x, y, z, w, h, d, radius) => box(w, h, d, radius).translat
 const slab = (x, y, z, w, h, d) => new THREE.BoxGeometry(w, h, d).toNonIndexed().translate(x, y, z);
 
 /** 윗면에서 좌우로 뻗은 네모 판. 옆은 모서리까지 꽉 채운다. inset 은 양옆에서 뺀 길이 */
-function across(hull, from, to, inset = 0, rows = 14) {
+export function across(hull, from, to, inset = 0, rows = 14) {
   const line = Array.from({ length: rows + 1 }, (_, i) => THREE.MathUtils.lerp(from, to, i / rows));
   return [...line.map((s) => [hull.half(s) - inset, s]), ...line.toReversed().map((s) => [inset - hull.half(s), s])];
 }
@@ -61,7 +61,7 @@ function find(hull, from, to, value, axis) {
 export const noseAt = (y) => find(body, 0, 2, y, 'y');
 export const tailAt = (y) => find(body, 8, 10, y, 'y');
 export const topAt = (x) => find(body, 2, 8, x, 'x');
-const bumperAt = (y) => find(skirt, 2, 5, y, 'y');
+export const bumperAt = (y) => find(skirt, 2, 5, y, 'y');
 const rearBumperAt = (y) => find(skirt, 8, 11, y, 'y');
 
 /** 바퀴 자리의 둥근 윤곽. 앞쪽 높이에서 뒤쪽 높이까지 */
@@ -112,19 +112,22 @@ const sidePanel = (outline, options) => wrap(body.side, outline, { detail: DETAI
 /** 접힌 선: 옆면을 가로지르는 얇은 줄 */
 const crease = (from, to, surface = body.side, y = 0.675, h = 0.012, lift = 0.006) => wrap(surface, rect(from, to, y - h / 2, y + h / 2), { depth: 0.012, lift, bevel: 0.003, detail: 0.12 });
 
-function buildFenders() {
+/** vent 는 왼쪽 뒤 옆면에만 뚫는 구멍. stripped 면 주유구 테를 뺀다 */
+function buildFenders({ vent, stripped }) {
   // 바퀴 자리 가장자리의 얇은 턱
   const lip = (x, a, b) => wrap(body.side, [...archLine(x, a, b), ...archLine(x, a, b, ARCH + 0.022).toReversed()], { depth: 0.05, lift: 0.007, bevel: 0.004, detail: DETAIL });
   const fuel = [[-0.16, -0.03], [-0.12, -0.055], [0.12, -0.055], [0.16, -0.03], [0.16, 0.02], [0.12, 0.05], [-0.12, 0.05], [-0.16, 0.02]];
   const ring = (k) => fuel.map(([a, b]) => [1.575 + a * k, 0.985 + b * k]);
+  const sides = withTwin([
+    sidePanel(FENDER), sidePanel(QUARTER_PANEL, { holes: [QUARTER] }),
+    lip(FRONT, 0.5, 0.465), lip(REAR, 0.465, 0.49),
+    crease(-2.24, -2.03), crease(-1.32, -1.145), crease(1.232, 1.33), crease(2.0, 2.3),
+    strip(body, topAt(0.98), tailAt(0.8), { tile: 1.6 }), strip(body, topAt(-2.29), topAt(-1.25), { tile: 1.6 }),
+    ...(stripped ? [] : [wrap(body.side, ring(1), { holes: [ring(0.93)], depth: 0.012, lift: 0.004, bevel: 0.002 })]),
+  ]);
+  if (vent) sides[2] = sidePanel(QUARTER_PANEL, { holes: [QUARTER, vent] });
   return [
-    ...withTwin([
-      sidePanel(FENDER), sidePanel(QUARTER_PANEL, { holes: [QUARTER] }),
-      lip(FRONT, 0.5, 0.465), lip(REAR, 0.465, 0.49),
-      crease(-2.24, -2.03), crease(-1.32, -1.145), crease(1.232, 1.33), crease(2.0, 2.3),
-      strip(body, topAt(0.98), tailAt(0.8), { tile: 1.6 }), strip(body, topAt(-2.29), topAt(-1.25), { tile: 1.6 }),
-      wrap(body.side, ring(1), { holes: [ring(0.93)], depth: 0.012, lift: 0.004, bevel: 0.002 }),
-    ]),
+    ...sides,
     // 뒤 유리와 트렁크 사이, 트렁크 덮개, 뒷면 윗부분
     wrap(body.top, across(body, topAt(1.63), topAt(1.7)), { detail: DETAIL, tile: 1.6 }),
     ...buildTrunk(),
@@ -163,37 +166,37 @@ function buildRoof() {
 const buildDoors = (outline, hole, creases) => withTwin([sidePanel(outline, { holes: [hole] }), crease(...creases)]);
 
 /** 문 아래의 긴 몰딩, 범퍼, 문턱 */
-function buildSkirt() {
+function buildSkirt({ stripped }) {
   const panel = (outline, bevel) => wrap(skirt.side, outline, { depth: 0.045, bevel, detail: DETAIL, back: true });
   const [front, rear] = [skirt.at(6), skirt.at(7)];
   return [
     ...withTwin([
-      panel(BUMPER_SIDE, 0), panel(TAIL_SIDE, 0), panel(SILL),
+      panel(BUMPER_SIDE, 0), ...(stripped ? [] : [panel(TAIL_SIDE, 0)]), panel(SILL),
       wrap(skirt.side, [[-1.115, 0.335], [-1.055, 0.3], [0.16, 0.3], [0.16, 0.455], [-1.122, 0.455]], { depth: 0.03, lift: -0.004, detail: DETAIL }),
       wrap(skirt.side, [[0.17, 0.3], [1.022, 0.3], [1.13, 0.455], [0.17, 0.455]], { depth: 0.03, lift: -0.004, detail: DETAIL }),
-      strip(skirt, 0, front), strip(skirt, rear, skirt.at(12)),
+      strip(skirt, 0, front), ...(stripped ? [] : [strip(skirt, rear, skirt.at(12))]),
       // 앞 범퍼 모서리의 세로 골
       ...[0, 1, 2, 3].map((i) => wrap(skirt.top, rect(0.43 + i * 0.028, 0.445 + i * 0.028, bumperAt(0.47), bumperAt(0.6)), { depth: 0.02, lift: 0.008, bevel: 0.004, detail: 0.12 })),
     ]),
-    wrap(skirt.top, across(skirt, 0, front + 0.1), { bevel: 0, detail: DETAIL }), wrap(skirt.top, across(skirt, rear - 0.1, skirt.at(12)), { bevel: 0, detail: DETAIL }),
-    // 뒤 범퍼 가운데의 도톰한 판
-    wrap(skirt.top, [[-0.4, rearBumperAt(0.62)], [0.4, rearBumperAt(0.62)], [0.5, rearBumperAt(0.46)], [-0.5, rearBumperAt(0.46)]], { lift: 0.014, depth: 0.03, bevel: 0.01, detail: DETAIL }),
+    wrap(skirt.top, across(skirt, 0, front + 0.1), { bevel: 0, detail: DETAIL }),
+    // 뒤 범퍼와 그 가운데의 도톰한 판
+    ...(stripped ? [] : [wrap(skirt.top, across(skirt, rear - 0.1, skirt.at(12)), { bevel: 0, detail: DETAIL }), wrap(skirt.top, [[-0.4, rearBumperAt(0.62)], [0.4, rearBumperAt(0.62)], [0.5, rearBumperAt(0.46)], [-0.5, rearBumperAt(0.46)]], { lift: 0.014, depth: 0.03, bevel: 0.01, detail: DETAIL })]),
   ];
 }
 
 /** 범퍼를 한 바퀴 도는 밝은 줄과 몰딩의 줄 */
-function buildLines() {
+function buildLines({ stripped }) {
   const [a, b] = [bumperAt(0.418), bumperAt(0.442)];
   const [c, d] = [rearBumperAt(0.448), rearBumperAt(0.42)];
   const thin = { depth: 0.012, lift: 0.008, bevel: 0.003, detail: DETAIL };
   return [
     ...withTwin([
-      strip(skirt, a, b, { lift: 0.008 }), strip(skirt, c, d, { lift: 0.008 }),
-      wrap(skirt.side, [...skirt.rim(a, b, 2), [-2.12, 0.442], [-2.1, 0.418]], thin), wrap(skirt.side, [...skirt.rim(c, d, 2), [2.09, 0.42], [2.09, 0.448]], thin),
+      strip(skirt, a, b, { lift: 0.008 }), ...(stripped ? [] : [strip(skirt, c, d, { lift: 0.008 })]),
+      wrap(skirt.side, [...skirt.rim(a, b, 2), [-2.12, 0.442], [-2.1, 0.418]], thin), ...(stripped ? [] : [wrap(skirt.side, [...skirt.rim(c, d, 2), [2.09, 0.42], [2.09, 0.448]], thin)]),
       crease(-1.09, 0.15, skirt.side, 0.378, 0.022, 0.004), crease(0.18, 1.06, skirt.side, 0.378, 0.022, 0.004),
     ]),
-    wrap(skirt.top, across(skirt, a, b, 0, 2), thin), wrap(skirt.top, across(skirt, c, d, 0, 2), thin),
-    attach(body.top, 0.43, noseAt(0.712), emblem(0.065).translate(0, 0, 0.016)),
+    wrap(skirt.top, across(skirt, a, b, 0, 2), thin),
+    ...(stripped ? [] : [wrap(skirt.top, across(skirt, c, d, 0, 2), thin), attach(body.top, 0.43, noseAt(0.712), emblem(0.065).translate(0, 0, 0.016))]),
   ];
 }
 
@@ -237,20 +240,21 @@ const buildAmber = () => {
   ];
 };
 const TAIL = [tailAt(0.785), tailAt(0.66)];
-const buildRed = () => {
+/** 뒤 모서리를 감싸는 등 */
+export function buildTailCorners() {
   const [high, low] = TAIL;
   const front = [[body.half(high), high], [body.half(low), low], [0.44, low], [0.46, high]];
-  // 왼쪽은 모서리에만, 오른쪽은 안쪽까지 넓게 켜진다
-  const corner = wrapLamp(front, [...body.rim(high, low, 8), [2.37, 0.69], [2.345, 0.77]], high, low);
-  return [
-    ...corner,
-    ...[0, 1, 2].map((i) => slash(0.42 - i * 0.055)),
-    wrap(body.top, rect(-0.43, -0.16, tailAt(0.79), tailAt(0.757)), { lift: 0.022, depth: 0.02, bevel: 0.003 }),
-    ...withTwin([attach(body.side, 2.17, 0.58, box(0.075, 0.04, 0.02, 0.01))]),
-  ];
-};
+  return wrapLamp(front, [...body.rim(high, low, 8), [2.37, 0.69], [2.345, 0.77]], high, low);
+}
+// 왼쪽은 모서리에만, 오른쪽은 안쪽까지 넓게 켜진다
+const buildRed = () => [
+  ...buildTailCorners(),
+  ...[0, 1, 2].map((i) => slash(0.42 - i * 0.055)),
+  wrap(body.top, rect(-0.43, -0.16, tailAt(0.79), tailAt(0.757)), { lift: 0.022, depth: 0.02, bevel: 0.003 }),
+  ...withTwin([attach(body.side, 2.17, 0.58, box(0.075, 0.04, 0.02, 0.01))]),
+];
 /** 뒷면의 비스듬한 등 한 칸 */
-const slash = (z) => wrap(body.top, [[z, tailAt(0.775)], [z - 0.03, tailAt(0.775)], [z - 0.012, tailAt(0.68)], [z + 0.018, tailAt(0.68)]], { lift: 0.016, depth: 0.02, bevel: 0.003, detail: 0.08 });
+export const slash = (z) => wrap(body.top, [[z, tailAt(0.775)], [z - 0.03, tailAt(0.775)], [z - 0.012, tailAt(0.68)], [z + 0.018, tailAt(0.68)]], { lift: 0.016, depth: 0.02, bevel: 0.003, detail: 0.08 });
 const buildWhite = () => [3, 4].map((i) => slash(0.42 - i * 0.055));
 
 /** 가로 골이 난 판: 앞 등 밑과 뒷면 가운데 */
@@ -262,7 +266,7 @@ function buildRibs() {
 const buildTailRibs = () => Array.from({ length: 6 }, (_, i) => { const y = 0.785 - i * 0.021; return wrap(body.top, rect(-0.43, i < 5 ? 0.17 : 0.43, tailAt(y), tailAt(y - 0.014)), { lift: 0.012, depth: 0.02, bevel: 0.003, detail: 0.1 }); });
 
 /** 앞 유리 밑의 판, 창틀의 어두운 테, 바닥, 바퀴 집, 앞뒤 안쪽 */
-function buildBlack({ hose: cable, mounts, roofGear }) {
+function buildBlack({ hose: cable, mounts, roofGear, stripped }) {
   const seal = (outline) => wrap(body.side, outline, { depth: 0.02, lift: -0.012, bevel: 0.002, detail: 0.1 });
   const wells = WHEELS.map((x) => {
     const shape = new THREE.Shape(archLine(x, 0.2, 0.2, ARCH + 0.05).map(([a, b]) => new THREE.Vector2(a, b)));
@@ -285,7 +289,7 @@ function buildBlack({ hose: cable, mounts, roofGear }) {
       wrap(body.side, [...body.rim(topAt(2.3), tailAt(0.63), 12), [2.33, 0.65], [2.32, 0.78]], { lift: -0.006, depth: 0.02, detail: DETAIL })]),
     // 앞 범퍼의 가로 홈 넷, 아래 덮개, 상자에서 나온 전선
     ...[0, 1, 2, 3].map((i) => wrap(skirt.top, rect(-0.52 + i * 0.13, -0.42 + i * 0.13, bumperAt(0.485), bumperAt(0.52)), { lift: 0.003, depth: 0.012, bevel: 0.003 })),
-    boxAt(-2.3, 0.2, 0, 0.36, 0.08, 1.1, 0.03), boxAt(2.33, 0.23, 0, 0.3, 0.08, 1.2, 0.03),
+    boxAt(-2.3, 0.2, 0, 0.36, 0.08, 1.1, 0.03), ...(stripped ? [] : [boxAt(2.33, 0.23, 0, 0.3, 0.08, 1.2, 0.03)]),
     hose(cable, 0.011, { sides: 10 }),
     // 앞 유리 밑의 와이퍼와 트렁크 위의 가는 골
     ...[[-0.62, -0.06], [0.06, 0.62]].map(([a, b]) => hose([[a, 0.02], [a + 0.05, 0.075], [b, 0.12]].map(([z, d]) => body.top(z, COWL - 0.06 + d).add(new THREE.Vector3(-0.012, 0.02, 0))), 0.008, { bend: 0.03, sides: 8 })),
@@ -339,7 +343,7 @@ const buildMirrors = () => withTwin([(() => {
   return finish(g.translate(-0.86, 1.07, 0.915), 0.6);
 })(), boxAt(-0.86, 1.03, 0.9, 0.12, 0.04, 0.1)]);
 
-const wheelParts = (make, only = WHEELS) => only.flatMap((x) => withTwin(make().map((part) => part.translate(x, AXLE, TRACK))));
+export const wheelParts = (make, only = WHEELS, track = TRACK) => only.flatMap((x) => withTwin(make().map((part) => part.translate(x, AXLE, track))));
 const WALL = [[0.262, -0.02], [0.272, 0], [0.29, 0.006], [0.316, 0.004], [0.32, -0.001], [0.33, -0.004], [0.345, -0.02]];
 const buildTires = () => wheelParts(() => {
   const [r, w] = [AXLE, 0.235];
@@ -424,32 +428,39 @@ const buildChrome = ({ exhausts, plate }) => [
 ];
 const buildVoid = ({ exhausts }) => exhausts.map(([z, end, radius, hole]) => finish(new THREE.CircleGeometry(hole, 20).rotateY(Math.PI / 2).translate(end + radius + 0.0015, 0.195, z), 1));
 
-/** 차체에 그림을 덧입히는 얇은 막. 자리(x, y, z)로 그림의 위치를 정한다 */
-function buildLivery() {
-  const film = (surface, outline, options) => wrap(surface, outline, { depth: 0.001, bevel: 0, lift: 0.003, detail: DETAIL, ...options });
-  const coat = (g, uvAt) => {
-    const [p, uv] = [g.getAttribute('position'), g.getAttribute('uv')];
-    for (let i = 0; i < p.count; i += 1) uv.setXY(i, ...uvAt(p.getX(i), p.getY(i), p.getZ(i)));
-    return g;
-  };
+/** 그림을 덧입히는 얇은 막 */
+export const film = (surface, outline, options) => wrap(surface, outline, { depth: 0.001, bevel: 0, lift: 0.003, detail: DETAIL, ...options });
+/** 막의 자리(x, y, z)로 그림의 위치를 정한다 */
+export function coat(g, uvAt) {
+  const [p, uv] = [g.getAttribute('position'), g.getAttribute('uv')];
+  for (let i = 0; i < p.count; i += 1) uv.setXY(i, ...uvAt(p.getX(i), p.getY(i), p.getZ(i)));
+  return g;
+}
+
+/** 차체 양옆과 앞 덮개에 덧입힌 그림 */
+function buildLivery({ vent }) {
   const sides = [
     film(body.side, FENDER), film(body.side, QUARTER_PANEL, { holes: [QUARTER] }), film(body.side, FRONT_DOOR, { holes: [DOOR_WINDOW] }), film(body.side, BACK_DOOR, { holes: [REAR_WINDOW] }),
     film(skirt.side, SILL), film(skirt.side, [[-2.33, 0.62], [-2.13, 0.485], ...lowerArc(FRONT, -1, 0.485, 0.45), [-2.33, 0.45]]),
   ];
   return [
-    ...sides.flatMap((g) => { const other = mirror(g); return [coat(g, LIVERY_UV.left), coat(other, LIVERY_UV.right)]; }),
+    ...sides.flatMap((g, i) => {
+      const other = mirror(g);
+      const own = i === 1 && vent ? film(body.side, QUARTER_PANEL, { holes: [QUARTER, vent] }) : g;
+      return [coat(own, LIVERY_UV.left), coat(other, LIVERY_UV.right)];
+    }),
     coat(film(body.top, across(body, HOOD[0] + 0.004, HOOD[1] - 0.004), { lift: 0.0155 }), LIVERY_UV.hood),
   ];
 }
 
 export const sticker = (surface, name, u, v, w, h, lift, turn = 0) => attach(surface, u, v, decalPlane(SHEET, name, w, h).translate(0, 0, lift), turn).toNonIndexed();
-function buildDecals({ gadget: z, plate, plateArt, badges }) {
+function buildDecals({ gadget: z, plate, plateArt, badges, stripped }) {
   const [x, y] = GADGET;
   const onBox = (name, w, h, dy, dz) => decalPlane(SHEET, name, w, h).rotateY(-Math.PI / 2).translate(x - 0.067, y + dy, z + dz).toNonIndexed();
   return [
     ...badges(),
     onBox('bracket', 0.075, 0.11, 0.03, -0.09), onBox('warning', 0.09, 0.027, -0.085, -0.075),
-    decalPlane(SHEET, plateArt, 0.305, 0.156).rotateY(Math.PI / 2).translate(2.634, 0.262, plate).toNonIndexed(),
+    ...(stripped ? [] : [decalPlane(SHEET, plateArt, 0.305, 0.156).rotateY(Math.PI / 2).translate(2.634, 0.262, plate).toNonIndexed()]),
     decalPlane(SHEET, 'meter', 0.24, 0.12).rotateY(Math.PI / 2).rotateZ(0.3).translate(-0.8, 1.0, 0.37).toNonIndexed(),
   ];
 }
@@ -473,31 +484,33 @@ const TRIM = {
 const PAINTED = ['hood', 'roof', 'doors', 'mirrors'];
 /**
  * 헬라 한 대의 부품
- * @param {{ wheels?: typeof finnedWheels, paint?: Record<string, string>, dust?: { strength: number, tint: number[] }, trim?: Partial<typeof TRIM>, swap?: Record<string, (list: THREE.BufferGeometry[]) => THREE.BufferGeometry[]>, extra?: () => [string, string, THREE.BufferGeometry[]][] }} [look]
+ * @param {{ wheels?: typeof finnedWheels, paint?: Record<string, string>, dust?: { strength: number, tint: number[] }, trim?: Partial<typeof TRIM>, swap?: Record<string, (list: THREE.BufferGeometry[]) => THREE.BufferGeometry[]>, extra?: () => [string, string, THREE.BufferGeometry[]][], stripped?: boolean, vent?: [number, number][], overlay?: () => THREE.BufferGeometry[] }} [look]
  *   wheels 는 휠, paint 는 hood, roof, doors, mirrors 를 body 와 다르게 칠할 때 쓰는 표면 이름, dust 는 아래쪽에 앉은 흙먼지,
- *   trim 은 작은 부품의 자리, swap 은 부품 이름마다 모양을 바꾸는 함수, extra 는 더할 부품 [이름, 표면, 도형들]
+ *   trim 은 작은 부품의 자리, swap 은 부품 이름마다 모양을 바꾸는 함수, extra 는 더할 부품 [이름, 표면, 도형들],
+ *   stripped 면 순정 뒤 범퍼, 번호판, 주유구 테를 뺀다. vent 는 왼쪽 뒤 옆면의 구멍, overlay 는 더할 그림 막과 딱지
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildHellaParts({ wheels = finnedWheels, paint = {}, dust = { strength: 0.4, tint: [0.7, 0.6, 0.5] }, trim, swap = {}, extra = () => [] } = {}) {
-  const place = { ...TRIM, ...trim };
+export function buildHellaParts({ wheels = finnedWheels, paint = {}, dust = { strength: 0.4, tint: [0.7, 0.6, 0.5] }, trim, swap = {}, extra = () => [], stripped = false, vent, overlay = () => [] } = {}) {
+  const place = { ...TRIM, ...trim, stripped, vent };
   const cabin = buildCabin();
   const color = Object.fromEntries(PAINTED.map((name) => [name, paint[name] ?? 'body']));
   const parts = [
-    ['body', 'body', buildFenders()], ['hood', color.hood, buildHood()], ['roof', color.roof, buildRoof()],
+    ['body', 'body', buildFenders(place)], ['hood', color.hood, buildHood()], ['roof', color.roof, buildRoof()],
     ['front-doors', color.doors, buildDoors(FRONT_DOOR, DOOR_WINDOW, [-1.0, 0.155])], ['rear-doors', color.doors, buildDoors(BACK_DOOR, REAR_WINDOW, [0.175, 1.205])],
-    ['mirrors', color.mirrors, buildMirrors()], ['skirt', 'skirt', [...buildSkirt(), ...buildGrey(place)]], ['lines', 'line', buildLines()],
+    ['mirrors', color.mirrors, buildMirrors()], ['skirt', 'skirt', [...buildSkirt(place), ...buildGrey(place)]], ['lines', 'line', buildLines(place)],
     ['face', 'face', buildFace()], ['ribs', 'grille', buildRibs()], ['tail-ribs', 'line', buildTailRibs()], ['black', 'black', buildBlack(place)], ['frames', 'frame', buildFrames()],
     ['handles', 'handle', buildHandles()], ['chrome', 'chrome', buildChrome(place)], ['tires', 'tire', buildTires()], ...wheels(),
     ['seats', 'seat', cabin.seat], ['cabin', 'cloth', cabin.cloth],
     ['headlight', 'beam', buildBeams()], ['markers', 'amber', buildAmber()], ['taillights', 'red', buildRed()], ['reverse', 'white', buildWhite()], ...extra(),
-  ].map(([name, surface, list]) => ({ name, geometry: mergeGeometries((swap[name] ?? ((same) => same))(list).map((g) => (g.index ? g.toNonIndexed() : g))), material: { surface } }));
+  ].map(([name, surface, list]) => [name, surface, (swap[name] ?? ((same) => same))(list)]).filter(([, , list]) => list.length)
+    .map(([name, surface, list]) => ({ name, geometry: mergeGeometries(list.map((g) => (g.index ? g.toNonIndexed() : g))), material: { surface } }));
   shade(parts.map((part) => part.geometry), { cell: 0.03, distance: 0.32, strength: 1.25 });
   for (const { name, geometry } of parts) {
     if (['body', 'front-doors', 'rear-doors'].includes(name)) soil(geometry, { from: 0.8, to: 0.4, ...dust });
     if (name === 'skirt') soil(geometry, { from: 0.55, to: 0.2, ...dust });
   }
   // 유리와 덧입힌 그림은 비치므로 틈새 그림자를 만들지 않는다
-  for (const [name, surface, list] of [['exhaust-holes', 'void', buildVoid(place)], ['glass', 'glass', buildGlass()], ['lens', 'lens', buildLens()], ['livery', 'decal', buildLivery()], ['decals', 'decal', buildDecals(place)]]) {
+  for (const [name, surface, list] of [...(place.exhausts.length ? [['exhaust-holes', 'void', buildVoid(place)]] : []), ['glass', 'glass', buildGlass()], ['lens', 'lens', buildLens()], ['livery', 'decal', buildLivery(place)], ['decals', 'decal', [...buildDecals(place), ...overlay()]]]) {
     parts.push({ name, geometry: mergeGeometries(list), material: { surface } });
   }
   return parts;

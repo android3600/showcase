@@ -16,6 +16,8 @@ export const SHEET = {
   left: [0, 0, 2048, 500], right: [0, 500, 2048, 500], hood: [0, 1000, 640, 700],
   plate: [660, 1010, 360, 190], meter: [1040, 1010, 360, 180], archer: [660, 1220, 420, 60], hella: [1100, 1220, 260, 60],
   warning: [660, 1300, 200, 60], bracket: [880, 1300, 110, 160], model: [1010, 1300, 200, 80],
+  // V의 헬라에만 있는 그림
+  roof: [1410, 1000, 620, 470], sign: [1680, 1480, 220, 70], badge: [1680, 1570, 200, 60],
   // 보야지에만 있는 그림
   'roof-mark': [660, 1480, 240, 290], target: [920, 1480, 100, 100], unit: [1040, 1480, 220, 70], 'plain-plate': [1280, 1480, 360, 190], 'wide-archer': [660, 1790, 1000, 60],
 };
@@ -30,6 +32,8 @@ export const LIVERY_UV = {
   left: (x, y) => [((x + 2.75) * SCALE) / SIZE, ((TOP - y) * SCALE) / SIZE],
   right: (x, y) => [((2.75 - x) * SCALE) / SIZE, (500 + (TOP - y) * SCALE) / SIZE],
   hood: (x, _y, z) => [((z + 0.86) * SCALE) / SIZE, (1700 - (x - NOSE) * SCALE) / SIZE],
+  // 위에서 내려다본 지붕. 그림의 오른쪽이 뒤, 아래쪽이 왼쪽(운전석)이다
+  roof: (x, _y, z) => [(SHEET.roof[0] + (x + 0.6) * SCALE) / SIZE, (SHEET.roof[1] + (z + 0.63) * SCALE) / SIZE],
 };
 
 /** 옆면에 그림을 놓는 도구. 길이는 미터이고, 오른쪽 면에서도 글자가 뒤집히지 않는다 */
@@ -54,17 +58,17 @@ export const onHood = (x, z, body) => `<g transform="translate(${(z + 0.86) * SC
 
 const TRIANGLE = 'M0 -10 L11 9 L4 9 L-1 -1 L-5 6 L1 6 L1 9 L-11 9Z';
 
-/** 모든 헬라에 붙어 있는 작은 표시 */
-function sideMarks(pen) {
+/** 모든 헬라에 붙어 있는 작은 표시. maker 가 아니면 아처의 이름과 세모 표시를 뺀다 */
+function sideMarks(pen, maker) {
   const corner = (sx, sy) => `<path d="M${sx * 20} ${sy * 9} L${sx * 20} ${sy * 20} L${sx * 9} ${sy * 20}" fill="none" stroke="#c9c6bf" stroke-width="3"/>`;
   return [
     pen.at(-2.2, 0.6, `${[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => corner(a, b)).join('')}<path d="M-9 -9 H9 V9 H-9Z M-9 -9 L9 9 M9 -9 L-9 9" fill="none" stroke="#c9c6bf" stroke-width="2"/>`),
     pen.at(-2.235, 0.505, '<path d="M-22 -4 H8 A9 9 0 1 1 8 4 H-22 L-26 0Z" fill="#e0ab1c"/><circle cx="14" cy="0" r="4" fill="#3a3024"/>'),
     pen.at(-2.225, 0.825, `<path d="M${pen.side * -9} 13 V-9 H${pen.side * 11}" fill="none" stroke="#e8e4da" stroke-width="5"/>`),
-    pen.text(-1.2, 0.652, 0.12, 0.016, '#b9b2a6', 'ARCHER'),
+    maker ? pen.text(-1.2, 0.652, 0.12, 0.016, '#b9b2a6', 'ARCHER') : '',
     pen.at(-1.18, 0.405, '<path d="M-8 -8 H8 V8 H-8Z" fill="#c23a30"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#efe6dc" stroke-width="2"/><rect x="12" y="-2" width="10" height="3" fill="#cfc9bd"/>'),
     ...[-0.72, 0.72].map((x) => pen.at(x, 0.235, '<path d="M-13 5 H10" stroke="#e0ab1c" stroke-width="4"/><path d="M-3 0 L2 4 L12 -8" fill="none" stroke="#cfc9bd" stroke-width="2"/>')),
-    pen.at(1.115, 1.03, `<path d="${TRIANGLE}" fill="#e6e2d8" transform="scale(0.8)"/>`),
+    maker ? pen.at(1.115, 1.03, `<path d="${TRIANGLE}" fill="#e6e2d8" transform="scale(0.8)"/>`) : '',
   ].join('');
 }
 
@@ -141,17 +145,17 @@ async function distress(svg, amount) {
 
 /**
  * 차체에 덧입힐 그림 한 장
- * @param {{ rust: { amount: number, specks: number, colors: number[][], seed: number }, side?: (pen: ReturnType<typeof sidePen>) => string, hood?: string, fade?: number, badges?: string }} look
- *   side 는 옆면 그림, hood 는 앞 덮개 그림, fade 는 그림이 지워진 정도, badges 는 그 차에만 있는 이름표
+ * @param {{ rust: { amount: number, specks: number, colors: number[][], seed: number }, side?: (pen: ReturnType<typeof sidePen>) => string, hood?: string, roof?: string, fade?: number, badges?: string, maker?: boolean }} look
+ *   side 는 옆면 그림, hood 는 앞 덮개 그림, roof 는 지붕 그림, fade 는 그림이 지워진 정도, badges 는 그 차에만 있는 이름표, maker 는 옆면에 아처 표시를 넣을지
  */
-export async function drawLivery({ rust, side = () => '', hood = '', fade = 0.6, badges = '' }) {
+export async function drawLivery({ rust, side = () => '', hood = '', roof = '', fade = 0.6, badges = '', maker = true }) {
   const wrap = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" font-family="DejaVu Sans, sans-serif" font-weight="bold">${body}</svg>`;
   const place = ([left, top, width, height], body) => `<svg x="${left}" y="${top}" width="${width}" height="${height}">${body}</svg>`;
   const both = (draw) => [1, -1].map((s) => place(s > 0 ? SHEET.left : SHEET.right, draw(sidePen(s)))).join('');
   const raw = { width: SIZE, height: SIZE, channels: 4 };
-  const art = await distress(wrap(both(side) + place(SHEET.hood, hood)), fade);
+  const art = await distress(wrap(both(side) + place(SHEET.hood, hood) + place(SHEET.roof, roof)), fade);
   return sharp(art, { raw }).composite([
-    { input: rustLayer(rust), raw }, { input: Buffer.from(wrap(both(sideMarks) + commonArt() + badges)) },
+    { input: rustLayer(rust), raw }, { input: Buffer.from(wrap(both((pen) => sideMarks(pen, maker)) + commonArt() + badges)) },
   ]).webp({ quality: 88, alphaQuality: 100 }).toBuffer();
 }
 

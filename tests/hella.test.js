@@ -4,6 +4,7 @@ import { AXLE, buildHellaParts, WHEELS } from '../scripts/make-hella.mjs';
 import { LOOK as SIXTH_STREET } from '../scripts/make-hella-6th-street.mjs';
 import { LOOK as COMBAT_CAB } from '../scripts/make-hella-combat-cab.mjs';
 import { LOOK as SCAVENGER } from '../scripts/make-hella-scavenger.mjs';
+import { LOOK as V } from '../scripts/make-hella-v.mjs';
 import { LOOK as VOYAGE } from '../scripts/make-hella-voyage.mjs';
 
 const material = new THREE.MeshBasicMaterial();
@@ -89,6 +90,23 @@ describe('아처 헬라', () => {
     for (const z of [0.62, 0.5, -0.5, -0.62]) expect(voyage.back(0.195, z)).toBe('exhaust-holes');
     for (const { geometry } of voyage.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
     expect(voyage.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(260000);
+  }, 60000);
+
+  it('V의 헬라는 뒤 범퍼 대신 관과 전선이 묶여 있고, 왼쪽에만 소음기가 나와 있다', () => {
+    const car = inspect(V);
+    expect(car.boxOf('tires').min.y).toBeCloseTo(0, 2);
+    // 넓은 바퀴가 차체보다 밖으로 나오고, 덧판이 그 위를 덮는다
+    expect(car.boxOf('tires').max.z).toBeGreaterThan(car.boxOf('body').max.z);
+    expect(car.boxOf('flares').max.z).toBeGreaterThan(0.98);
+    for (const look of [car.left, car.right]) {
+      for (const x of WHEELS) expect([look(x, AXLE), look(x, AXLE + 0.225), look(x, AXLE + 0.43)]).toEqual(['caps', 'wheels', 'flares']);
+    }
+    expect([car.left(2.3, 0.91), car.right(2.3, 0.88)]).toEqual(['muffler', 'body']);
+    expect([car.back(0.72, -0.2), car.back(0.72, 0.68), car.back(0.592, -0.2), car.back(0.59, 0.55), car.back(0.325, 0.2)]).toEqual(['tail-panel', 'taillights', 'orange-tube', 'pipe', 'lime-bars']);
+    const names = car.parts.map(({ name }) => name);
+    for (const gone of ['chrome', 'tail-ribs', 'exhaust-holes']) expect(names).not.toContain(gone);
+    for (const { geometry } of car.parts) for (const key of ['position', 'normal', 'uv']) expect(geometry.getAttribute(key).array.every(Number.isFinite)).toBe(true);
+    expect(car.parts.reduce((sum, { geometry }) => sum + geometry.getAttribute('position').count / 3, 0)).toBeLessThan(285000);
   }, 60000);
 
   it('값이 정상이고 면 수가 지나치게 많지 않다', () => {
