@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
+import { buildAlabaiParts } from '../scripts/make-alabai.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
@@ -12,6 +13,8 @@ import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { BARREL_Y as CRUSHER_Y, buildCrusherParts } from '../scripts/make-crusher.mjs';
+import { buildAmstaffParts } from '../scripts/make-amstaff.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
 import { BARREL_Y as BURYA_BARREL_Y, buildBuryaParts } from '../scripts/make-burya.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -37,6 +40,8 @@ import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-herc
 import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts/make-hypercritical.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
+import { BARREL_Y as POZHAR_Y, buildPozharParts } from '../scripts/make-pozhar.mjs';
+import { buildPozharXmod2Parts } from '../scripts/make-pozhar-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
 import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
 import { BARREL_Y as PALICA_Y, BARREL_Z as PALICA_Z, buildPalicaParts } from '../scripts/make-palica.mjs';
@@ -101,6 +106,9 @@ import { buildYashaParts } from '../scripts/make-yasha.mjs';
 import { BARREL_Y as CARNAGE_Y, buildCarnageParts } from '../scripts/make-carnage.mjs';
 import { buildGutsParts } from '../scripts/make-guts.mjs';
 import { buildMoxParts } from '../scripts/make-mox.mjs';
+import { buildBloodyMariaParts } from '../scripts/make-bloody-maria.mjs';
+import { buildHeadsmanParts } from '../scripts/make-headsman.mjs';
+import { BARREL_Y as TACTICIAN_Y, buildTacticianParts } from '../scripts/make-tactician.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y, z = 0.003) {
@@ -226,6 +234,14 @@ describe('총구', () => {
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
     ['로스토빅 DB-4 팔리카 왼쪽 총열', buildPalicaParts, PALICA_Y, -PALICA_Z],
     ['로스토빅 DB-4 팔리카 오른쪽 총열', buildPalicaParts, PALICA_Y, PALICA_Z],
+    ['테크트로니카 VST-37 포자르', buildPozharParts, POZHAR_Y],
+    ['알라바이', buildAlabaiParts, POZHAR_Y],
+    ['포자르 X-MOD2', buildPozharXmod2Parts, POZHAR_Y],
+    ['택티션', buildTacticianParts, TACTICIAN_Y],
+    ['헤즈맨', buildHeadsmanParts, TACTICIAN_Y],
+    ['블러디 마리아', buildBloodyMariaParts, TACTICIAN_Y],
+    ['밀리테크 크러셔', buildCrusherParts, CRUSHER_Y],
+    ['아메리칸 스태퍼드셔 테리어', buildAmstaffParts, CRUSHER_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
     const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
