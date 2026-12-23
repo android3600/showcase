@@ -79,11 +79,12 @@ export function createShapes(X, Y) {
     return g;
   }
 
-  /** 옆면 좌우에 각인을 붙인다. 반대쪽도 글자가 뒤집히지 않는다 */
-  function place(sheet, name, width, height, px, py, z) {
+  /** 옆면 좌우에 각인을 붙인다. 반대쪽도 글자가 뒤집히지 않는다. lean 은 위쪽을 총구 쪽으로 기울이는 각도 */
+  function place(sheet, name, width, height, px, py, z, lean = 0) {
     return both((side) => {
       const g = decalPlane(sheet, name, width, height);
       if (side < 0) g.rotateY(Math.PI);
+      g.rotateZ(-lean);
       return g.translate(X(px), Y(py), side * z);
     });
   }
