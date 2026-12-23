@@ -144,6 +144,9 @@
     "make:crowbar": "node scripts/make-crowbar.mjs",
     "make:tire-iron": "node scripts/make-tire-iron.mjs",
     "make:electric-baton": "node scripts/make-electric-baton.mjs",
+    "make:hammer": "node scripts/make-hammer.mjs",
+    "make:sasquatchs-hammer": "node scripts/make-sasquatchs-hammer.mjs",
+    "make:caretakers-spade": "node scripts/make-caretakers-spade.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
