@@ -97,6 +97,7 @@ npm run dev
 | `npm run make:moron-labe` | 모론 라베 모델 다시 만들기 (아약스 변형) |
 | `npm run make:pit-bull` | 핏불 모델 다시 만들기 (아약스 변형) |
 | `npm run make:nowaki` | 노와키 모델 다시 만들기 (운반 손잡이가 달린 어썰트 라이플 몸체) |
+| `npm run make:hercules` | 헤라클레스 3AX 모델 다시 만들기 (스마트 어썰트 라이플 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -233,3 +234,4 @@ npm run dev
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `pit-bull.glb` | 직접 제작 (`scripts/make-pit-bull.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `nowaki.glb` | 직접 제작 (`scripts/make-nowaki.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `hercules-3ax.glb` | 직접 제작 (`scripts/make-hercules.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |

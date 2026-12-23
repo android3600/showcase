@@ -87,6 +87,7 @@
     "make:moron-labe": "node scripts/make-moron-labe.mjs",
     "make:pit-bull": "node scripts/make-pit-bull.mjs",
     "make:nowaki": "node scripts/make-nowaki.mjs",
+    "make:hercules": "node scripts/make-hercules.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
