@@ -7,7 +7,7 @@ import { DURATION, entranceAt, LAMP_ON, SETTLED } from './entrance.js';
 import { createGallery } from './gallery.js';
 import { disposeModel, loadModel } from './loader.js';
 import { placeModel } from './placement.js';
-import { pickQualityTier } from './quality.js';
+import { createResolutionGuard, pickQualityTier } from './quality.js';
 import { createStage } from './stage.js';
 import { fitBackdrop, infoInset, showBackdrop, showInfo, showLoading, showMessage } from './ui.js';
 
@@ -50,6 +50,7 @@ function start({ canvas, stage }) {
     const group = placeModel(object, entry);
     stage.setModel(group);
     stage.setExposure(entry.exposure);
+    stage.setLight(entry.light);
     shown = { entry, object, group };
   }
 
@@ -187,6 +188,7 @@ function start({ canvas, stage }) {
   }
   select(findEntry(entries, location.hash));
 
+  const guardResolution = createResolutionGuard((scale) => stage.setResolution(scale));
   const timer = new THREE.Timer();
   timer.connect(document); // 탭이 가려져 있던 시간은 건너뛴다
   function frame(time) {
@@ -197,6 +199,7 @@ function start({ canvas, stage }) {
     if (entrance) playEntrance(dt);
     controls.update(dt);
     stage.render(dt);
+    if (shown) guardResolution(dt);
   }
   requestAnimationFrame(frame);
 

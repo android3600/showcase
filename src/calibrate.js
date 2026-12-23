@@ -10,6 +10,7 @@ const FIELDS = [
   { key: 'z', label: '회전 Z', min: -180, max: 180, step: 1 },
   { key: 'float', label: '띄움', min: 0, max: 1, step: 0.01 },
   { key: 'exposure', label: '노출', min: 0.2, max: 3, step: 0.05 },
+  { key: 'light', label: '조명', min: 0.5, max: 4, step: 0.1 },
 ];
 
 const CSS = `
@@ -108,8 +109,10 @@ export function startCalibration({ stage, controls, getCurrent, replace }) {
   /** config.json 에 붙여 넣을 조각. 재질 보정 값과 설명이 있으면 그대로 남긴다 */
   function showSnippet(entry) {
     for (const { key } of FIELDS) outputs[key].textContent = inputs[key].value;
-    const { id, name, rotation, float, exposure, material, info, accent } = entry;
+    const { id, name, rotation, float, exposure, light, material, series, info, accent } = entry;
     const value = { name, rotation, float, exposure, accent };
+    if (light !== 1) value.light = light;
+    if (series) value.series = series;
     if (Object.keys(material).length > 0) value.material = material;
     if (info) {
       if (info.game) value.game = info.game;
@@ -127,6 +130,7 @@ export function startCalibration({ stage, controls, getCurrent, replace }) {
     [inputs.x.value, inputs.y.value, inputs.z.value] = entry.rotation;
     inputs.float.value = entry.float;
     inputs.exposure.value = entry.exposure;
+    inputs.light.value = entry.light;
     showSnippet(entry);
   }
 
@@ -139,6 +143,7 @@ export function startCalibration({ stage, controls, getCurrent, replace }) {
       rotation: [inputs.x, inputs.y, inputs.z].map((input) => Number(input.value)),
       float: Number(inputs.float.value),
       exposure: Number(inputs.exposure.value),
+      light: Number(inputs.light.value),
     };
     replace(entry);
     showSnippet(entry);

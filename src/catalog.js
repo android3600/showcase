@@ -52,7 +52,9 @@ export function buildCatalog(globResult, config, thumbnails = {}) {
         rotation: rotationOk ? [...c.rotation] : [0, 0, 0],
         float: isNumber(c.float) ? c.float : 0,
         exposure: isNumber(c.exposure) && c.exposure > 0 ? c.exposure : 1,
+        light: isNumber(c.light) && c.light > 0 ? c.light : 1,
         material: isPlainObject(c.material) ? { ...c.material } : {},
+        series: isText(c.series) ? c.series : null,
         info: readInfo(c),
         accent: /^#[0-9a-f]{6}$/i.test(c.accent) ? c.accent : DEFAULT_ACCENT,
         thumbnail: photos.get(id) ?? null,
@@ -85,18 +87,40 @@ export function listGames(entries) {
     .sort((a, b) => b.count - a.count || compare(a.game, b.game));
 }
 
+/** 혼자뿐인 모델을 모아 두는 묶음의 이름 */
+export const REST = '그 외';
+
+/**
+ * 같은 몸체를 쓰는 계열끼리 묶는다. 많은 순서로, 같으면 이름순.
+ * 계열이 없거나 계열에 하나뿐인 모델은 마지막 묶음에 모은다.
+ * @returns {{ series: string, entries: object[] }[]}
+ */
+export function groupBySeries(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    groups.set(entry.series, [...(groups.get(entry.series) ?? []), entry]);
+  }
+  const isSeries = ([series, members]) => series !== null && members.length > 1;
+  const named = [...groups].filter(isSeries)
+    .map(([series, members]) => ({ series, entries: members }))
+    .sort((a, b) => b.entries.length - a.entries.length || compare(a.series, b.series));
+  const grouped = new Set(named.flatMap((group) => group.entries));
+  const rest = entries.filter((entry) => !grouped.has(entry));
+  return rest.length > 0 ? [...named, { series: REST, entries: rest }] : named;
+}
+
 /** 검색에서 띄어쓰기와 대소문자를 구분하지 않게 한다 */
 const normalize = (text) => text.toLowerCase().replace(/\s+/g, '');
 
 /**
- * 이름, 게임, 항목 값에서 검색어를 찾는다
+ * 이름, 게임, 계열, 항목 값에서 검색어를 찾는다
  * @param {{ query?: string, game?: string | null }} filter
  */
 export function filterEntries(entries, { query = '', game = null }) {
   const word = normalize(query);
-  return entries.filter(({ name, info }) => {
+  return entries.filter(({ name, series, info }) => {
     if (game && info?.game !== game) return false;
-    const texts = [name, info?.game ?? '', ...(info?.specs ?? []).map(([, value]) => value)];
+    const texts = [name, info?.game ?? '', series ?? '', ...(info?.specs ?? []).map(([, value]) => value)];
     return texts.some((text) => normalize(text).includes(word));
   });
 }
