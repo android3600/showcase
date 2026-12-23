@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildIglaStock } from '../scripts/igla-stock.mjs';
 import { DECALS } from '../scripts/igla-textures.mjs';
-import { buildIglaParts, X, Y } from '../scripts/make-igla.mjs';
+import { BARREL_Y, BARREL_Z, buildIglaParts, X, Y } from '../scripts/make-igla.mjs';
 import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
 
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
@@ -27,6 +27,19 @@ describe('로스토빅 DB-4 이글라', () => {
 
   it('방아쇠울이 옆으로 뚫려 있다', () => {
     expect(firstHit(parts.map(({ geometry }) => geometry), [X(162), Y(88), 2], [0, 0, -1])).toBeUndefined();
+  });
+
+  it('두 총구 안으로 다른 부품이 삐져나오지 않는다', () => {
+    const inside = parts.filter(({ name }) => name !== 'void').map(({ geometry }) => geometry);
+    for (const side of [1, -1]) {
+      for (let i = 0; i < 24; i += 1) {
+        const angle = (i / 24) * 2 * Math.PI;
+        const from = [X(360), BARREL_Y + 0.039 * Math.sin(angle), side * BARREL_Z + 0.039 * Math.cos(angle)];
+        const hit = firstHit(inside, from, [-1, 0, 0]);
+        // 총열 속을 막은 판(326)보다 앞에서는 아무것도 닿지 않아야 한다
+        expect(hit?.point.x ?? -Infinity, `${side} ${i}`).toBeLessThan(X(326));
+      }
+    }
   });
 
   it('각인이 그림 안의 자리를 쓴다', () => {
