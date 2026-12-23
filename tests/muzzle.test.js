@@ -15,6 +15,7 @@ import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildHammerParts } from '../scripts/make-comrades-hammer.mjs';
 import { buildCoronationParts } from '../scripts/make-coronation.mjs';
+import { BARREL_Y as DIAN_Y, buildDianParts } from '../scripts/make-dian.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
@@ -55,6 +56,7 @@ import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigur
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
+import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
@@ -132,6 +134,8 @@ describe('총구', () => {
     ['라이쥬', buildRaijuParts, SENKO_Y],
     ['버짓 암즈 기요틴', buildGuillotineParts, GUILLOTINE_Y],
     ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
+    ['G-58 디안', buildDianParts, DIAN_Y],
+    ['잉롱', buildYinglongParts, DIAN_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {

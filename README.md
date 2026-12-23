@@ -84,6 +84,8 @@ npm run dev
 | `npm run make:raiju` | 라이쥬 모델 다시 만들기 (센코 LX 와 같은 몸체, 붉은 칠과 회색 손잡이) |
 | `npm run make:guillotine` | 버짓 암즈 기요틴 모델 다시 만들기 (서브 머신건 몸체) |
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
+| `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
+| `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
 | `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
 | `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (블랙월 건과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
