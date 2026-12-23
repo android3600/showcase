@@ -1,6 +1,6 @@
 // 휘면서 두께와 단면이 바뀌는 막대를 만드는 공용 도구. 크로우바, 타이어 아이언처럼 쇠막대를 두드려 만든 무기에 쓴다
 import * as THREE from 'three';
-import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { mix } from './texture-tools.mjs';
 
 /**
@@ -110,4 +110,51 @@ export function createSweep(X, Y) {
     g.computeVertexNormals();
     return toCreasedNormals(g, 0.6);
   };
+}
+
+/**
+ * 고리를 차례로 이어 껍질을 만든다. 고리마다 점의 수가 같아야 한다
+ * @param {{ p: [number, number, number], uv: [number, number] }[][]} rings 처음 점과 끝 점이 같은 자리인 고리
+ */
+export function skin(rings) {
+  const position = [];
+  const uv = [];
+  const [a, b, c, normal] = Array.from({ length: 4 }, () => new THREE.Vector3());
+  const face = (...corners) => {
+    [a, b, c].forEach((v, i) => v.set(...corners[i].p));
+    if (normal.crossVectors(b.sub(a), c.sub(a)).length() < 1e-9) return; // 넓이가 없는 면은 뺀다
+    corners.forEach((corner) => {
+      position.push(...corner.p);
+      uv.push(...corner.uv);
+    });
+  };
+  for (let i = 0; i < rings.length - 1; i += 1) {
+    for (let k = 0; k < rings[i].length - 1; k += 1) {
+      const [p, q, r, s] = [rings[i][k], rings[i + 1][k], rings[i][k + 1], rings[i + 1][k + 1]];
+      face(p, q, r);
+      face(q, s, r);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return toCreasedNormals(g, 0.6);
+}
+
+/**
+ * 못을 뽑도록 끝이 두 갈래로 갈라진 막대
+ * @param {ReturnType<typeof createSweep>} sweep
+ * @param {ReturnType<typeof stationsAlong>} stations
+ * @param {number} split 갈라지기 시작하는 점의 번호
+ * @param {number} gap 끝에서 갈라진 틈의 너비 절반 (화소)
+ */
+export function forked(sweep, stations, split, gap) {
+  const [neck, claw] = [stations.filter(({ mark }) => mark <= split), stations.filter(({ mark }) => mark >= split)];
+  const [start, end] = [claw[0].along, lengthOf(stations)];
+  const tine = (side) => sweep(claw.map((station) => {
+    const open = gap * ((station.along - start) / (end - start)) ** 0.8;
+    return { ...station, w: (station.w - open) / 2, center: (side * (station.w + open)) / 2, cut: 0.7 };
+  }), end);
+  return mergeGeometries([sweep(neck, end), tine(1), tine(-1)]);
 }

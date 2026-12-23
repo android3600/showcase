@@ -5,8 +5,7 @@ import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { createSweep, lengthOf, sectionOf, stationsAlong } from './bar-tools.mjs';
+import { createSweep, forked, lengthOf, sectionOf, stationsAlong } from './bar-tools.mjs';
 import { shade, writeModel } from './model-tools.mjs';
 import { buildCrowbarTextures } from './crowbar-textures.mjs';
 
@@ -39,15 +38,7 @@ const hook = stationsAlong(HOOK);
 const buildTail = () => sweep(tail, lengthOf(tail));
 
 /** 휘어진 갈고리. 끝은 못을 뽑도록 두 갈래로 갈라져 있다 */
-function buildHook() {
-  const [neck, claw] = [hook.filter(({ mark }) => mark <= SPLIT), hook.filter(({ mark }) => mark >= SPLIT)];
-  const [start, end] = [claw[0].along, lengthOf(hook)];
-  const tine = (side) => sweep(claw.map((station) => {
-    const gap = GAP * ((station.along - start) / (end - start)) ** 0.8;
-    return { ...station, w: (station.w - gap) / 2, center: (side * (station.w + gap)) / 2, cut: 0.7 };
-  }), end);
-  return mergeGeometries([sweep(neck, end), tine(1), tine(-1)]);
-}
+const buildHook = () => forked(sweep, hook, SPLIT, GAP);
 
 /** 자루에 끼운 네모난 고무 손잡이 */
 function buildGrip() {
