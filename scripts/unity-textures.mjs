@@ -42,8 +42,8 @@ async function slide() {
   });
 }
 
-/** 미끄럼 방지 마름모 격자를 새긴 손잡이 판 */
-async function grip() {
+/** 미끄럼 방지 마름모 격자를 새긴 손잡이 판. depth 는 격자의 깊이 (0~1) */
+export async function grip(depth = 1) {
   const size = 512;
   const cells = 16;
   const ridge = (t) => Math.abs((((t % 1) + 1) % 1) * 2 - 1);
@@ -51,19 +51,19 @@ async function grip() {
     const [u, v] = [x / size, y / size];
     const point = Math.min(1 - ridge((u + v * 0.5) * cells), 1 - ridge((u - v * 0.5) * cells));
     const cloud = layered(u * 6, v * 6, 4, 6, 6);
-    const base = 0.026 + 0.034 * point + 0.01 * (cloud - 0.5);
+    const base = 0.026 + 0.034 * mix(0.6, point, depth) + 0.01 * (cloud - 0.5);
     return {
       color: [base, base * 1.06, base * 1.06],
-      ao: 0.65 + 0.35 * point,
+      ao: mix(1, 0.65 + 0.35 * point, depth),
       roughness: clamp(0.6 + 0.2 * (cloud - 0.5) - 0.14 * point),
       metalness: 0,
-      height: 3.2 * Math.min(point, 0.75),
+      height: 3.2 * depth * Math.min(point, 0.75),
     };
   });
 }
 
 /** 단색에 가까운 금속. tint 는 색, roughness 는 거칠기 */
-async function plainMetal(tint, roughness, seed) {
+export async function plainMetal(tint, roughness, seed) {
   const size = 256;
   const scratch = await scuffs(size, 36, seed);
   return bake(size, size, 1, (x, y) => {
@@ -82,8 +82,8 @@ async function plainMetal(tint, roughness, seed) {
 /** 각인 모음 한 장에서 각 각인의 자리 [왼쪽, 위, 폭, 높이] (화소) */
 export const DECALS = { size: 512, emblem: [0, 0, 340, 340], caliber: [0, 360, 512, 130] };
 
-/** 문양과 글자를 직접 그린 각인. 게임 이미지는 쓰지 않는다 */
-function decals() {
+/** 문양과 글자를 직접 그린 각인. ink 는 글자색. 게임 이미지는 쓰지 않는다 */
+export function decals(ink = '#262420') {
   const { size, emblem, caliber } = DECALS;
   const font = 'font-family="Liberation Sans, Arial, sans-serif" font-weight="700"';
   const star = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
@@ -98,7 +98,7 @@ function decals() {
       <polygon points="${star(170, 160, 66)}" fill="#a9adb3" stroke="none"/>
       <path d="M112 226 h116" stroke-width="8"/>
     </g>
-    <text x="256" y="${caliber[1] + 98}" text-anchor="middle" font-size="96" textLength="440" lengthAdjust="spacingAndGlyphs" ${font} fill="#262420">CAL .45</text>
+    <text x="256" y="${caliber[1] + 98}" text-anchor="middle" font-size="96" textLength="440" lengthAdjust="spacingAndGlyphs" ${font} fill="${ink}">CAL .45</text>
   </svg>`;
   return sharp(Buffer.from(svg)).ensureAlpha().webp({ quality: 90 }).toBuffer();
 }

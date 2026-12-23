@@ -11,6 +11,7 @@
     "make:dagger": "node scripts/make-dagger.mjs",
     "make:pistol": "node scripts/make-pistol.mjs",
     "make:unity": "node scripts/make-unity.mjs",
+    "make:cheetah": "node scripts/make-cheetah.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

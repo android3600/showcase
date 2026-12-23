@@ -61,7 +61,10 @@ const slideSection = [
   [-SLIDE_HALF + 0.075, 137], [-SLIDE_HALF, 180],
 ];
 
-function buildSlide() {
+/** 분해용 핀 머리 */
+const buildPin = () => both((side) => screw(1428, 322, side * (FRAME_HALF + 0.004), 0.09));
+
+function buildSlide(pin) {
   // 뒤쪽 끝은 위로 갈수록 앞으로 기운다
   const rear = rail(slideSection, 513, 1002);
   const p = rear.getAttribute('position');
@@ -78,7 +81,7 @@ function buildSlide() {
     rail([[-SLIDE_HALF, 272], [SLIDE_HALF, 272], [SLIDE_HALF, 234], [-SLIDE_HALF, 234]], 996, 1248),
     rail(slideSection, 1243, NOSE + 3),
     narrow(rail(slideSection, NOSE - 1, FRONT), 0.22, Y(205)),
-    ...both((side) => screw(1428, 322, side * (FRAME_HALF + 0.004), 0.09)), // 분해용 핀 머리
+    ...pin,
     // 가늠자와 가늠쇠
     box(588, 119, 730, 146, 0.13, 0.012),
     ...both((side) => box(594, 94, 676, 126, 0.045, 0.01).translate(0, 0, side * 0.078)),
@@ -105,8 +108,14 @@ function buildFrame() {
         [1290, 670], [1058, 670], [985, 642], [940, 638], [870, 672]],
       0.115, 0.03, [hole],
     ),
-    // 총열 아래 둥근 띠와 홈이 난 레일
+    // 총열 아래 둥근 띠
     slab([[1428, 455], [FRONT + 2, 455], [FRONT + 2, 548], [1470, 548], [1440, 515]], 0.165, 0.05),
+  ];
+}
+
+/** 총열 아래의 홈이 난 레일 */
+function buildRail() {
+  return [
     box(1470, 535, 1908, 572, 0.1, 0.01),
     slab([[1470, 542], [1738, 542], [1730, 598], [1428, 598]], 0.14, 0.018),
     box(1752, 542, 1814, 598, 0.14, 0.014),
@@ -121,13 +130,13 @@ function buildGrip() {
   ];
 }
 
-function buildSteel() {
+function buildSteel(emblem) {
   return [
     box(998, 143, 1246, 246, SLIDE_HALF - 0.03, 0.03), // 약실
     tube([[1905, 0.06], [1905, 0.098], [1922, 0.098], [1926, 0.09], [1926, 0.066], [1905, 0.06]], Y(208)), // 총구 테
     slab([[434, 1005], [768, 1017], [768, 1031], [434, 1019]], 0.215, 0.012), // 탄창 받침의 밝은 띠
     ...both((side) => ring(1428, 322, side * FRAME_HALF, 0.094, 0.009)),
-    ...both((side) => ring(1637, 368, side * FRAME_HALF, 0.147, 0.0035)),
+    ...(emblem ? both((side) => ring(1637, 368, side * FRAME_HALF, 0.147, 0.0035)) : []),
   ];
 }
 
@@ -157,32 +166,33 @@ function buildDark() {
   ];
 }
 
-function buildDecals() {
+function buildDecals(emblem) {
   const place = (name, width, height, px, py, z) => both((side) => {
     const g = decalPlane(DECALS, name, width, height);
     if (side < 0) g.rotateY(Math.PI);
     return g.translate(X(px), Y(py), side * z);
   });
   return [
-    ...place('emblem', 0.27, 0.27, 1637, 368, FRAME_HALF + 0.002),
+    ...(emblem ? place('emblem', 0.27, 0.27, 1637, 368, FRAME_HALF + 0.002) : []),
     ...place('caliber', 0.27, 0.0686, 1100, 205, SLIDE_HALF - 0.028),
   ];
 }
 
 /**
+ * @param {{ painted?: boolean }} options painted 면 몸체와 슬라이드를 한 무늬로 칠하고, 문양을 빼고, 레일과 핀은 검게 둔다
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
-export function buildUnityParts() {
+export function buildUnityParts({ painted = false } = {}) {
   const join = (pieces, tile) => mergeGeometries(pieces.map((g) => finish(g, tile)));
   const parts = [
-    ['frame', join(buildFrame(), 0.7)],
-    ['slide', join(buildSlide(), 1.1)],
+    ['frame', join(painted ? buildFrame() : [...buildFrame(), ...buildRail()], painted ? 1.1 : 0.7)],
+    ['slide', join(buildSlide(painted ? [] : buildPin()), 1.1)],
     ['grip', join(buildGrip(), 0.5)],
-    ['steel', join(buildSteel(), 0.4)],
-    ['dark', join(buildDark(), 0.4)],
+    ['steel', join(buildSteel(!painted), 0.4)],
+    ['dark', join(painted ? [...buildDark(), ...buildRail(), ...buildPin()] : buildDark(), 0.4)],
   ].map(([name, geometry]) => ({ name, geometry, material: { surface: name } }));
   shade(parts.map((part) => part.geometry));
-  parts.push({ name: 'decals', geometry: mergeGeometries(buildDecals()).toNonIndexed(), material: { surface: 'decal' } });
+  parts.push({ name: 'decals', geometry: mergeGeometries(buildDecals(!painted)).toNonIndexed(), material: { surface: 'decal' } });
   return parts;
 }
 
