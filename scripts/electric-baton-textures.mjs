@@ -8,8 +8,9 @@ const SIZE = 768;
  * 손잡이와 가드에 쓰는 이음매 없는 표면
  * @param {{ tint: number[], rough: number, metal: number, grain: number, wear: number, seed: number }} look
  *   grain 은 오톨도톨한 정도, wear 는 긁혀서 밝아진 정도
+ * @param {(u: number, v: number) => number} [pattern] 새긴 무늬. 질감 한 장(0~1)에서 파인 곳이 0, 솟은 곳이 1. 가장자리가 이어져야 한다
  */
-export async function coated({ tint, rough, metal, grain, wear, seed }) {
+export async function coated({ tint, rough, metal, grain, wear, seed }, pattern) {
   const scratch = await scuffs(SIZE, 70, seed);
   return bake(SIZE, SIZE, 1.2, (x, y) => {
     const [u, v] = [x / SIZE, y / SIZE];
@@ -18,12 +19,13 @@ export async function coated({ tint, rough, metal, grain, wear, seed }) {
     const bead = smooth(noise(u * 290, v * 290, 290, 290), 0.3, 0.8);
     const dust = smooth(cloud(9, 4, 50), 0.52, 0.75);
     const worn = wear * Math.max(scratch(x, y), 0.6 * smooth(cloud(21, 3, 90), 0.66, 0.78));
+    const raised = pattern ? pattern(u, v) : 1;
     return {
-      color: tint.map((c) => mix(c * (0.8 + 0.35 * blotch + 0.12 * (bead - 0.5) + 0.2 * dust), 0.3, 0.4 * worn)),
+      color: tint.map((c) => mix(c * (0.8 + 0.35 * blotch + 0.12 * (bead - 0.5) + 0.2 * dust), 0.3, 0.4 * worn) * mix(0.45, 1, raised)),
       ao: 1,
       roughness: clamp(rough + 0.16 * (blotch - 0.5) + 0.1 * dust - 0.15 * worn),
       metalness: metal,
-      height: grain * bead + 0.3 * blotch - 0.35 * scratch(x, y),
+      height: grain * bead + 0.3 * blotch - 0.35 * scratch(x, y) + (pattern ? 3 * raised : 0),
     };
   });
 }

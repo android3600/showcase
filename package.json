@@ -163,6 +163,17 @@
     "make:machete": "node scripts/make-machete.mjs",
     "make:kukri": "node scripts/make-kukri.mjs",
     "make:butchers-cleaver": "node scripts/make-butchers-cleaver.mjs",
+    "make:gwynbleidd": "node scripts/make-gwynbleidd.mjs",
+    "make:knife": "node scripts/make-knife.mjs",
+    "make:stinger": "node scripts/make-stinger.mjs",
+    "make:punk-knife": "node scripts/make-punk-knife.mjs",
+    "make:headhunter": "node scripts/make-headhunter.mjs",
+    "make:neurotoxin-knife": "node scripts/make-neurotoxin-knife.mjs",
+    "make:blue-fang": "node scripts/make-blue-fang.mjs",
+    "make:kaiken": "node scripts/make-kaiken.mjs",
+    "make:nehan": "node scripts/make-nehan.mjs",
+    "make:chefs-knife": "node scripts/make-chefs-knife.mjs",
+    "make:fang": "node scripts/make-fang.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
