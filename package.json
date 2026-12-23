@@ -99,6 +99,8 @@
     "make:sovereign": "node scripts/make-sovereign.mjs",
     "make:satara": "node scripts/make-satara.mjs",
     "make:order": "node scripts/make-order.mjs",
+    "make:testera": "node scripts/make-testera.mjs",
+    "make:dezerter": "node scripts/make-dezerter.mjs",
     "make:palica": "node scripts/make-palica.mjs",
     "make:carnage": "node scripts/make-carnage.mjs",
     "make:mox": "node scripts/make-mox.mjs",
