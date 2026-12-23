@@ -16,12 +16,15 @@ import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildHammerParts } from '../scripts/make-comrades-hammer.mjs';
 import { buildCoronationParts } from '../scripts/make-coronation.mjs';
+import { BARREL_Y as DIAN_Y, buildDianParts } from '../scripts/make-dian.mjs';
 import { buildDoomDoomParts } from '../scripts/make-doom-doom.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { BARREL_Y as EREBUS_Y, buildErebusParts } from '../scripts/make-erebus.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
 import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
+import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
+import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -56,6 +59,7 @@ import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigur
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
 import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
+import { buildYinglongParts } from '../scripts/make-yinglong.mjs';
 import { buildGenjirohParts, buildSkippyParts, buildYukimuraParts } from '../scripts/make-yukimura.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
@@ -131,6 +135,10 @@ describe('총구', () => {
     ['프로블럼 솔버', buildProblemSolverParts, SARATOGA_Y],
     ['아라사카 센코 LX', buildSenkoParts, SENKO_Y],
     ['라이쥬', buildRaijuParts, SENKO_Y],
+    ['버짓 암즈 기요틴', buildGuillotineParts, GUILLOTINE_Y],
+    ['버짓 암즈 기요틴 X-MOD2', buildGuillotineXmod2Parts, GUILLOTINE_Y],
+    ['G-58 디안', buildDianParts, DIAN_Y],
+    ['잉롱', buildYinglongParts, DIAN_Y],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],

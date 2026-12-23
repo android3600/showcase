@@ -82,6 +82,10 @@ npm run dev
 | `npm run make:problem-solver` | 프로블럼 솔버 모델 다시 만들기 (사라토가와 같은 모양, 청록 칠과 붓 표식) |
 | `npm run make:senko` | 센코 LX 모델 다시 만들기 (무늬 가죽을 두른 서브 머신건 몸체) |
 | `npm run make:raiju` | 라이쥬 모델 다시 만들기 (센코 LX 와 같은 몸체, 붉은 칠과 회색 손잡이) |
+| `npm run make:guillotine` | 버짓 암즈 기요틴 모델 다시 만들기 (서브 머신건 몸체) |
+| `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
+| `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
+| `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:moron-labe` | 모론 라베 모델 다시 만들기 (아약스 변형) |
 | `npm run make:pit-bull` | 핏불 모델 다시 만들기 (아약스 변형) |
@@ -212,6 +216,8 @@ npm run dev
 | `saratoga.glb` | 직접 제작 (`scripts/make-saratoga.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `fenrir.glb` | 직접 제작 (`scripts/make-fenrir.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글씨도 직접 그림 |
 | `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
+| `guillotine.glb` | 직접 제작 (`scripts/make-guillotine.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
+| `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `ajax.glb` | 직접 제작 (`scripts/make-ajax.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `moron-labe.glb` | 직접 제작 (`scripts/make-moron-labe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
 | `pit-bull.glb` | 직접 제작 (`scripts/make-pit-bull.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 그림도 직접 그림 |
