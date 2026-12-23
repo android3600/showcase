@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import config from '../models/config.json';
 import { buildCatalog, findEntry } from './catalog.js';
 import { createShowcaseControls } from './controls.js';
+import { DURATION, entranceAt, LAMP_ON, SETTLED } from './entrance.js';
 import { createGallery } from './gallery.js';
 import { disposeModel, loadModel } from './loader.js';
 import { placeModel } from './placement.js';
@@ -41,6 +42,8 @@ function start({ canvas, stage }) {
   let selected; // 고른 항목 (불러오는 중일 수 있다). null 은 목록 화면
   let shown = null; // 화면에 있는 모델 { entry, object, group }
   let calibration = null;
+  let entrance = null; // 등장 연출 { time, pace }
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /** 배치와 노출을 적용해 화면에 올린다 */
   function present(object, entry) {
@@ -57,8 +60,43 @@ function start({ canvas, stage }) {
     shown = null;
   }
 
-  /** 모델을 고른다. null 이면 목록 화면으로 돌아간다 */
-  async function select(entry) {
+  /** 모델이 올 때까지 무대를 어둡게 하고 글을 숨긴다 */
+  function dim() {
+    entrance = null;
+    if (calm.matches) return;
+    stage.setLights(entranceAt(0));
+    document.body.classList.add('waiting');
+  }
+
+  /** 등장 연출을 시작한다 */
+  function enter(pace) {
+    document.documentElement.style.setProperty('--pace', String(1 / pace));
+    if (!calm.matches) entrance = { time: 0, pace };
+  }
+
+  /** 연출 없이 평소 상태로 둔다 */
+  function settle() {
+    entrance = null;
+    stage.setLights(SETTLED);
+    document.body.classList.remove('waiting');
+  }
+
+  function playEntrance(dt) {
+    // 첫 화면을 준비하느라 멈칫해도 연출을 건너뛰지 않게 한 번에 흐르는 시간을 묶는다
+    entrance.time += Math.min(dt, 0.1) * entrance.pace;
+    const now = entranceAt(entrance.time);
+    stage.setLights(now);
+    controls.guide(now.turn, now.zoom);
+    // 숨겨 둔 글은 조명이 켜질 때부터 CSS 가 차례로 띄운다
+    if (entrance.time >= LAMP_ON) document.body.classList.remove('waiting');
+    if (entrance.time >= DURATION) entrance = null;
+  }
+
+  /**
+   * 모델을 고른다. null 이면 목록 화면으로 돌아간다
+   * @param {number} [pace] 등장 연출의 빠르기
+   */
+  async function select(entry, pace = 1) {
     if (selected === entry) return;
     selected = entry;
     clear();
@@ -69,7 +107,11 @@ function start({ canvas, stage }) {
     showBackdrop(entry);
     showMessage(null);
     showLoading(entry ? 0 : null);
-    if (!entry) return;
+    if (!entry) {
+      settle();
+      return;
+    }
+    dim();
     document.documentElement.style.setProperty('--accent', entry.accent);
     stage.setAccent(entry.accent);
     stage.resize(infoInset());
@@ -89,10 +131,12 @@ function start({ canvas, stage }) {
       present(object, entry);
       controls.reset(new THREE.Box3().setFromObject(shown.group));
       calibration?.refresh();
+      enter(pace);
     } catch (error) {
       if (object) disposeModel(object);
       if (selected !== entry) return;
       console.warn(error);
+      settle();
       showMessage(`모델을 불러오지 못했습니다: ${entry.name}`);
     }
     showLoading(null);
@@ -118,7 +162,7 @@ function start({ canvas, stage }) {
     const next = neighbor(step);
     // 여러 개를 넘겨 봐도 뒤로 가기 한 번이면 목록으로 돌아가게 주소만 바꾼다
     history.replaceState(null, '', `#${encodeURIComponent(next.id)}`);
-    select(next);
+    select(next, 1.6); // 넘겨 볼 때는 기다리지 않게 짧게 보여 준다
   }
 
   window.addEventListener('resize', () => {
@@ -150,6 +194,7 @@ function start({ canvas, stage }) {
     timer.update(time);
     if (!selected) return; // 목록을 보는 동안에는 그리지 않는다
     const dt = timer.getDelta();
+    if (entrance) playEntrance(dt);
     controls.update(dt);
     stage.render(dt);
   }

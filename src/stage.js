@@ -1,6 +1,7 @@
 // 무대: 렌더러, 조명, 환경맵, 바닥 그림자, 후처리
 import * as THREE from 'three';
 import { createAtmosphere } from './atmosphere.js';
+import { SETTLED } from './entrance.js';
 import {
   BloomEffect, EffectComposer, EffectPass, RenderPass,
   SMAAEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect,
@@ -146,6 +147,26 @@ export function createStage(canvas, tier) {
 
   let current = null;
 
+  // 조명마다 평소 밝기에 연출 단계의 비율을 곱한다
+  const full = {
+    environment: scene.environmentIntensity,
+    key: key.intensity,
+    rim: rim.intensity,
+    warmRim: warmRim.intensity,
+    pool: pool.material.opacity,
+    shadow: floor.material.opacity,
+  };
+  let lights = SETTLED;
+  function applyLights({ edge, main, beam }) {
+    rim.intensity = full.rim * edge;
+    warmRim.intensity = full.warmRim * edge;
+    key.intensity = full.key * main;
+    scene.environmentIntensity = full.environment * (0.03 * edge + 0.97 * main);
+    pool.material.opacity = full.pool * beam;
+    floor.material.opacity = full.shadow * main;
+    atmosphere.setLevel(beam);
+  }
+
   return {
     scene,
     camera,
@@ -206,10 +227,17 @@ export function createStage(canvas, tier) {
       camera.updateProjectionMatrix();
     },
 
+    /** 등장 연출의 한 순간에 맞춰 조명을 조절한다 */
+    setLights(levels) {
+      lights = levels;
+      applyLights(lights);
+    },
+
     /** 배경과 조명 효과를 뺀 모델만 투명한 바탕에 그린다 (목록용 사진) */
     snapshot(width, height) {
       const extras = [atmosphere.group, pool, floor];
       for (const item of extras) item.visible = false;
+      applyLights(SETTLED); // 등장 중에 찍어도 어둡지 않게 한다
       renderer.setPixelRatio(1);
       composer.setSize(width, height, false);
       camera.aspect = width / height;
@@ -217,6 +245,7 @@ export function createStage(canvas, tier) {
       camera.updateProjectionMatrix();
       composer.render(0);
       for (const item of extras) item.visible = true;
+      applyLights(lights);
 
       const picture = Object.assign(document.createElement('canvas'), { width, height });
       picture.getContext('2d').drawImage(canvas, 0, 0, width, height);

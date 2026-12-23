@@ -9,6 +9,7 @@ const IDLE_SECONDS = 3; // 입력이 없을 때 왕복을 시작하기까지
 const BLEND_SECONDS = 4; // 현재 각도에서 왕복으로 이어 들어가는 시간
 const MIN_POLAR = 70 * DEG;
 const MAX_POLAR = 110 * DEG;
+const POLAR = 86 * DEG; // 기본 구도의 높이
 const FLOOR_MARGIN = 0.08; // 카메라가 바닥보다 이만큼은 위에 있게 한다
 
 /**
@@ -50,10 +51,12 @@ export function createShowcaseControls(camera, domElement, getAspect = () => cam
   let free = false;
   let touching = false;
   let idle = 0;
+  let guided = false; // 등장 연출이 카메라를 움직이는 중인지. 사용자가 만지면 바로 넘겨준다
   let sway = null; // { from: 시작 각도, time: 지난 시간 }
 
   orbit.addEventListener('start', () => {
     touching = true;
+    guided = false;
     idle = 0;
     sway = null;
   });
@@ -105,10 +108,22 @@ export function createShowcaseControls(camera, domElement, getAspect = () => cam
       }
       idle = 0;
       sway = null;
+      guided = !touching;
       distance = fitDistance(camera.fov, getAspect(), width);
-      place(0, 86 * DEG, distance);
+      place(0, POLAR, distance);
       applyLimits();
       orbit.update();
+    },
+
+    /**
+     * 등장 연출 중의 구도를 잡는다
+     * @param {number} azimuth 정면에서 벗어난 각도
+     * @param {number} zoom 기본 거리에 곱할 배율
+     */
+    guide(azimuth, zoom) {
+      if (!guided || free) return;
+      idle = 0;
+      place(azimuth, POLAR, distance * zoom);
     },
 
     /** 화면 비율이 바뀌면 보던 각도와 확대 비율을 유지한 채 거리만 다시 맞춘다 */

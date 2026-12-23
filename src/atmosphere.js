@@ -4,6 +4,7 @@ import * as THREE from 'three';
 const TOP = 5.2; // 빛이 시작되는 높이 (화면 밖)
 const TOP_RADIUS = 0.2;
 const FLOOR_RADIUS = 1.3;
+const BEAM_STRENGTH = 0.1;
 
 /** 가운데가 진하고 가장자리로 사라지는 빛기둥 */
 function createBeam() {
@@ -14,7 +15,7 @@ function createBeam() {
     depthWrite: false,
     side: THREE.BackSide, // 뒷면만 그려 물체가 빛기둥 안에 있는 것처럼 보이게 한다
     blending: THREE.AdditiveBlending,
-    uniforms: { color: { value: new THREE.Color(0xc4d4f2) }, strength: { value: 0.1 } },
+    uniforms: { color: { value: new THREE.Color(0xc4d4f2) }, strength: { value: BEAM_STRENGTH } },
     vertexShader: /* glsl */ `
       varying vec3 vNormalView;
       varying vec3 vToCamera;
@@ -63,7 +64,7 @@ function createDust(count) {
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    uniforms: { time: { value: 0 }, viewHeight: { value: 800 } },
+    uniforms: { time: { value: 0 }, viewHeight: { value: 800 }, level: { value: 1 } },
     vertexShader: /* glsl */ `
       attribute float seed;
       uniform float time;
@@ -82,10 +83,11 @@ function createDust(count) {
       }
     `,
     fragmentShader: /* glsl */ `
+      uniform float level;
       varying float vAlpha;
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
-        gl_FragColor = vec4(1.0, 0.95, 0.86, vAlpha * 0.32 * smoothstep(1.0, 0.0, d));
+        gl_FragColor = vec4(1.0, 0.95, 0.86, vAlpha * level * 0.32 * smoothstep(1.0, 0.0, d));
       }
     `,
   });
@@ -113,6 +115,11 @@ export function createAtmosphere(dustCount) {
     },
     setColor(color) {
       beam.material.uniforms.color.value.copy(color);
+    },
+    /** @param {number} level 빛기둥과 먼지의 밝기 (0~1) */
+    setLevel(level) {
+      beam.material.uniforms.strength.value = BEAM_STRENGTH * level;
+      dust.material.uniforms.level.value = level;
     },
     dispose() {
       for (const item of [beam, dust]) {
