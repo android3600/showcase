@@ -59,6 +59,7 @@ import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { BARREL_Y as PULSAR_BARREL_Y, buildBuzzsawParts, buildPulsarParts } from '../scripts/make-pulsar.mjs';
 import { BARREL_Y as QUASAR_BARREL_Y, buildQuasarParts } from '../scripts/make-quasar.mjs';
 import { buildPrejudiceParts } from '../scripts/make-prejudice.mjs';
+import { BARREL_Y as RASETSU_Y, buildRasetsuParts } from '../scripts/make-rasetsu.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
@@ -206,6 +207,7 @@ describe('총구', () => {
     ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
     ['브레이크스루', buildBreakthroughParts, NEKOMATA_Y],
     ['폭스하운드', buildFoxhoundParts, NEKOMATA_Y],
+    ['쓰나미 라세츠', buildRasetsuParts, RASETSU_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
