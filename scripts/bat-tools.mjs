@@ -1,7 +1,7 @@
 // 방망이를 만드는 공용 도구: 축을 따라 굵기가 변하는 몸통과, 몸통에 박힌 볼트
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { skin } from './make-electric-baton.mjs';
+import { skin } from './bar-tools.mjs';
 import { finish } from './model-tools.mjs';
 import { clamp, mix } from './texture-tools.mjs';
 

@@ -154,6 +154,12 @@ npm run dev
 | `npm run make:crowbar` | 크로우바 모델 다시 만들기 (한손 둔기) |
 | `npm run make:tire-iron` | 타이어 아이언 모델 다시 만들기 (한손 둔기) |
 | `npm run make:electric-baton` | 일렉트릭 배턴 모델 다시 만들기 (한손 둔기) |
+| `npm run make:tinker-bell` | 팅커벨 모델 다시 만들기 (한손 둔기) |
+| `npm run make:murphys-law` | 머피의 법칙 모델 다시 만들기 (한손 둔기, 고리를 끼운 봉과 피 묻은 연두색 칠) |
+| `npm run make:cottonmouth` | 코튼마우스 모델 다시 만들기 (한손 둔기, 배터리와 전선을 묶은 나무 지팡이) |
+| `npm run make:iconic-crowbar` | 신화 크로우바 모델 다시 만들기 (한손 둔기, 은빛 갈고리) |
+| `npm run make:cut-o-matic` | 컷-오-매틱 모델 다시 만들기 (블레이드) |
+| `npm run make:cut-o-matic-xmod2` | 컷오매틱 X-MOD2 모델 다시 만들기 (컷-오-매틱과 같은 몸체) |
 | `npm run make:baseball-bat` | 야구 방망이 모델 다시 만들기 (양손 둔기) |
 | `npm run make:kanabo` | 카나보 모델 다시 만들기 (양손 둔기) |
 | `npm run make:baseball-bat-xmod2` | 야구 방망이 XMOD2 모델 다시 만들기 (양손 둔기) |
@@ -354,6 +360,12 @@ npm run dev
 | `crowbar.glb` | 직접 제작 (`scripts/make-crowbar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `tire-iron.glb` | 직접 제작 (`scripts/make-tire-iron.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `electric-baton.glb` | 직접 제작 (`scripts/make-electric-baton.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `tinker-bell.glb` | 직접 제작 (`scripts/make-tinker-bell.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `murphys-law.glb` | 직접 제작 (`scripts/make-murphys-law.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `cottonmouth.glb` | 직접 제작 (`scripts/make-cottonmouth.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `iconic-crowbar.glb` | 직접 제작 (`scripts/make-iconic-crowbar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `cut-o-matic.glb` | 직접 제작 (`scripts/make-cut-o-matic.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `cut-o-matic-xmod2.glb` | 직접 제작 (`scripts/make-cut-o-matic-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `baseball-bat.glb` | 직접 제작 (`scripts/make-baseball-bat.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `kanabo.glb` | 직접 제작 (`scripts/make-kanabo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `baseball-bat-xmod2.glb` | 직접 제작 (`scripts/make-baseball-bat-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |

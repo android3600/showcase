@@ -6,7 +6,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
 import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
-import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { skin } from './bar-tools.mjs';
 import { buildElectricBatonTextures } from './electric-baton-textures.mjs';
 import { createShapes, finish, shade, writeModel } from './model-tools.mjs';
 import { mix } from './texture-tools.mjs';
@@ -30,36 +31,6 @@ export const STAGES = [
 ];
 /** 마디 경계가 옆면에서 손잡이 쪽으로 휘어 들어간 깊이 (화소) */
 export const seamPull = (radius) => radius * 0.54;
-
-/**
- * 고리를 차례로 이어 껍질을 만든다. 고리마다 점의 수가 같아야 한다
- * @param {{ p: [number, number, number], uv: [number, number] }[][]} rings 처음 점과 끝 점이 같은 자리인 고리
- */
-export function skin(rings) {
-  const position = [];
-  const uv = [];
-  const [a, b, c, normal] = Array.from({ length: 4 }, () => new THREE.Vector3());
-  const face = (...corners) => {
-    [a, b, c].forEach((v, i) => v.set(...corners[i].p));
-    if (normal.crossVectors(b.sub(a), c.sub(a)).length() < 1e-9) return; // 넓이가 없는 면은 뺀다
-    corners.forEach((corner) => {
-      position.push(...corner.p);
-      uv.push(...corner.uv);
-    });
-  };
-  for (let i = 0; i < rings.length - 1; i += 1) {
-    for (let k = 0; k < rings[i].length - 1; k += 1) {
-      const [p, q, r, s] = [rings[i][k], rings[i + 1][k], rings[i][k + 1], rings[i + 1][k + 1]];
-      face(p, q, r);
-      face(q, s, r);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.computeVertexNormals();
-  return toCreasedNormals(g, 0.6);
-}
 
 const SIDES = 64;
 const CORNER = Math.PI / 4;
