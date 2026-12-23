@@ -29,6 +29,7 @@
     "make:riskit": "node scripts/make-riskit.mjs",
     "make:tamayura": "node scripts/make-tamayura.mjs",
     "make:malorian": "node scripts/make-malorian.mjs",
+    "make:apparition": "node scripts/make-apparition.mjs",
     "make:chaos": "node scripts/make-chaos.mjs",
     "make:omaha": "node scripts/make-omaha.mjs",
     "make:lizzie": "node scripts/make-lizzie.mjs",
