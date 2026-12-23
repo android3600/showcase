@@ -9,7 +9,7 @@ const SIZE = 768;
  * @param {{ tint: number[], rough: number, metal: number, grain: number, wear: number, seed: number }} look
  *   grain 은 오톨도톨한 정도, wear 는 긁혀서 밝아진 정도
  */
-async function coated({ tint, rough, metal, grain, wear, seed }) {
+export async function coated({ tint, rough, metal, grain, wear, seed }) {
   const scratch = await scuffs(SIZE, 70, seed);
   return bake(SIZE, SIZE, 1.2, (x, y) => {
     const [u, v] = [x / SIZE, y / SIZE];
