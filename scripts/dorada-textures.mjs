@@ -5,7 +5,7 @@ import { bake, clamp, createRandom, layered, mix, scuffs, smooth } from './textu
 import { plainMetal } from './unity-textures.mjs';
 
 /** 말린 덩굴 하나와 거기서 난 잎. 중심에서 바깥으로 풀리는 소용돌이로, 폭은 약 100화소 */
-const curl = `<g fill="none" stroke="#fff" stroke-linecap="round">
+export const curl = `<g fill="none" stroke="#fff" stroke-linecap="round">
     <path d="M4 2 C10 -8 -8 -16 -16 -2 C-24 16 2 32 22 18 C44 2 32 -36 -4 -38" stroke-width="9"/>
     <path d="M-4 -38 C-32 -40 -52 -22 -62 6" stroke-width="7"/></g>
   <g fill="#fff"><circle cx="2" cy="2" r="8"/>
