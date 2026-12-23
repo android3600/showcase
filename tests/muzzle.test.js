@@ -7,6 +7,7 @@ import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildWardenParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-warden.mjs';
 import { buildBreakthroughParts } from '../scripts/make-breakthrough.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
+import { BARREL_Y as ASHURA_Y, buildAshuraParts } from '../scripts/make-ashura.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
@@ -206,6 +207,7 @@ describe('총구', () => {
     ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
     ['브레이크스루', buildBreakthroughParts, NEKOMATA_Y],
     ['폭스하운드', buildFoxhoundParts, NEKOMATA_Y],
+    ['쓰나미 아슈라', buildAshuraParts, ASHURA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

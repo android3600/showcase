@@ -189,6 +189,21 @@ export function finish(geometry, tile) {
   return g;
 }
 
+/** X 축과 나란한 둥근 통에 질감을 돌려 감는다. 옆에서 펴 바르면 위아래 끝에서 무늬가 길게 늘어진다. axisY 는 통 축의 높이 */
+export function roll(g, tile, axisY) {
+  const [p, uv] = [g.getAttribute('position'), g.getAttribute('uv')];
+  const angle = (i) => Math.atan2(p.getY(i) - axisY, p.getZ(i));
+  for (let i = 0; i < p.count; i += 1) {
+    const radius = Math.hypot(p.getY(i) - axisY, p.getZ(i));
+    if (Math.abs(g.getAttribute('normal').getX(i)) > 0.7 || radius < 0.01) continue; // 앞뒤를 막은 면은 그대로 둔다
+    const first = angle(i - (i % 3));
+    // 한 바퀴를 넘는 자리에서 무늬가 뒤집히지 않게 세모의 첫 점에 맞춘다
+    const turn = angle(i) - 2 * Math.PI * Math.round((angle(i) - first) / (2 * Math.PI));
+    uv.setXY(i, p.getX(i) / tile, (-turn * radius) / tile);
+  }
+  return g;
+}
+
 /** 틈새 그림자를 정점 색으로 넣는다 */
 export function shade(geometries, options = { cell: 0.018, distance: 0.26, strength: 1.9 }) {
   const shades = bakeOcclusion(geometries, options);
