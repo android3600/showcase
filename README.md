@@ -145,6 +145,11 @@ npm run dev
 | `npm run make:amstaff` | 아메리칸 스태퍼드셔 테리어 모델 다시 만들기 (크러셔와 같은 모양, 붉은 칠과 검은 탄창) |
 | `npm run make:zhuo` | 캉 타오 L-69 주오 모델 다시 만들기 (총열 여덟 개를 묶은 스마트 샷건 몸체) |
 | `npm run make:ba-xing-chong` | 바 싱 총 모델 다시 만들기 (주오와 같은 몸체, 검붉은 조준 장치와 노란 띠) |
+| `npm run make:defender` | 컨스티튜셔널 암즈 M2067 디펜더 모델 다시 만들기 (통 모양 탄창이 달린 머신건 몸체) |
+| `npm run make:wild-dog` | 와일드 도그 모델 다시 만들기 (디펜더와 같은 모양, 초록 칠과 검은 통) |
+| `npm run make:ma70` | 미드나이트 암즈 MA70 HB 모델 다시 만들기 (머신건 몸체) |
+| `npm run make:ma70-xmod2` | MA70 HB X-MOD2 모델 다시 만들기 (MA70 HB 와 같은 모양, 달궈진 금빛 쇠) |
+| `npm run make:mk31` | 밀리테크 MK. 31 HMG 모델 다시 만들기 (헤비 머신건 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
