@@ -44,6 +44,7 @@ import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-met
 import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
+import { BARREL_Y as OSPREY_Y, buildOspreyParts } from '../scripts/make-osprey.mjs';
 import { BARREL_Y as OVERTURE_Y, buildOvertureParts } from '../scripts/make-overture.mjs';
 import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPitBullParts } from '../scripts/make-pit-bull.mjs';
@@ -164,6 +165,7 @@ describe('총구', () => {
     ['미드나이트 암즈 SOR-22', buildSor22Parts, SOR22_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
+    ['노코타 NDI 오스프레이', buildOspreyParts, OSPREY_Y],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
