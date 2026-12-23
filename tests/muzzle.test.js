@@ -4,7 +4,7 @@ import { BARREL_Y as AJAX_Y, buildAjaxParts } from '../scripts/make-ajax.mjs';
 import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
-import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
+import { buildWardenParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-warden.mjs';
 import { buildBreakthroughParts } from '../scripts/make-breakthrough.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -140,7 +140,7 @@ describe('총구', () => {
     ['카타훌라', buildCatahoulaParts, 480 / 540],
     ['차오', buildChaoParts, BARREL_Y],
     ['오고우', buildOgouParts, BARREL_Y],
-    ['블랙월 건', buildBlackwallParts, 96 / 270],
+    ['워든', buildWardenParts, 96 / 270],
     ['유키무라', buildYukimuraParts, 27.6 / 80],
     ['스키피', buildSkippyParts, 27.6 / 80],
     ['겐지로', buildGenjirohParts, 27.6 / 80],

@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { buildBlackwallParts } from '../scripts/make-blackwall.mjs';
+import { buildWardenParts } from '../scripts/make-warden.mjs';
 
 const boxOf = (geometry) => new THREE.Box3().setFromBufferAttribute(geometry.getAttribute('position'));
 
-describe('블랙월 건', () => {
-  const parts = buildBlackwallParts();
+describe('워든', () => {
+  const parts = buildWardenParts();
   const part = (name) => parts.find((item) => item.name === name);
   /** 그림의 화소 위치에서 옆으로 쏜 빛이 닿는 곳들 */
   const through = (list, px, py, side = THREE.DoubleSide) => {

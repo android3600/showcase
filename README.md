@@ -55,7 +55,7 @@ npm run dev
 | `npm run make:catahoula` | 카타훌라 모델 다시 만들기 (그리트와 같은 모양, 바랜 붉은 칠) |
 | `npm run make:chao` | 캉 타오 차오 모델 다시 만들기 |
 | `npm run make:ogou` | 오고우 모델 다시 만들기 (차오 몸체에 밧줄과 천, 손잡이 자수) |
-| `npm run make:blackwall` | 블랙월 건 모델 다시 만들기 |
+| `npm run make:warden` | HA-7 워든 모델 다시 만들기 |
 | `npm run make:yukimura` | 유키무라 모델 다시 만들기 |
 | `npm run make:skippy` | 스키피 모델 다시 만들기 (유키무라와 같은 모양, 노란 칠과 벗겨진 흰 칠) |
 | `npm run make:genjiroh` | 겐지로 모델 다시 만들기 (유키무라와 같은 모양, 금빛과 빗금이 든 흰 몸체) |
@@ -92,8 +92,8 @@ npm run dev
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
 | `npm run make:sor22` | SOR-22 모델 다시 만들기 (파워 프리시전 라이플 몸체) |
-| `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
-| `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (블랙월 건과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
+| `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (워든과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
+| `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (워든과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run make:ajax` | 밀리테크 M251S 아약스 모델 다시 만들기 (어썰트 라이플 몸체) |
 | `npm run make:moron-labe` | 모론 라베 모델 다시 만들기 (아약스 변형) |
 | `npm run make:pit-bull` | 핏불 모델 다시 만들기 (아약스 변형) |
@@ -226,7 +226,7 @@ npm run dev
 | `catahoula.glb` | 직접 제작 (`scripts/make-catahoula.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지와 글씨도 직접 그림 |
 | `chao.glb` | 직접 제작 (`scripts/make-chao.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `ogou.glb` | 직접 제작 (`scripts/make-ogou.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 손잡이 자수도 직접 그림 |
-| `blackwall-gun.glb` | 직접 제작 (`scripts/make-blackwall.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 경고 딱지와 글자도 직접 그림 |
+| `warden.glb` | 직접 제작 (`scripts/make-warden.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 경고 딱지와 글자도 직접 그림 |
 | `yukimura.glb` | 직접 제작 (`scripts/make-yukimura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 회로 무늬도 직접 그림 |
 | `skippy.glb` | 직접 제작 (`scripts/make-skippy.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `genjiroh.glb` | 직접 제작 (`scripts/make-genjiroh.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
