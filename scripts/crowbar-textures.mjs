@@ -5,7 +5,7 @@ const HEIGHT = 512;
 const AROUND = 38; // 막대 둘레 (화소)
 
 /** 길이 방향으로 많이 눕고 더러 비스듬한 긁힘 */
-const scratches = (width, height, count, seed) => drawScratches(width, height, count, seed, (random) => {
+export const scratches = (width, height, count, seed) => drawScratches(width, height, count, seed, (random) => {
   const angle = (random() - 0.5) * (random() < 0.6 ? 0.6 : 2.8);
   const length = 10 + random() ** 2 * 130;
   return {
@@ -50,7 +50,7 @@ async function paintedBar(width, { length, tipFirst, edgesAt }, seed) {
 }
 
 /** 오톨도톨한 검은 고무. 손때로 군데군데 번들거린다 */
-async function rubber(size, seed) {
+export async function rubber(size, seed) {
   const scratch = await scratches(size, size, 45, seed);
   return bake(size, size, 1.5, (x, y) => {
     const [u, v] = [x / size, y / size];

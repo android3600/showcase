@@ -5,15 +5,16 @@ import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as THREE from 'three';
-import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { createSweep, lengthOf, sectionOf, stationsAlong } from './bar-tools.mjs';
 import { shade, writeModel } from './model-tools.mjs';
 import { buildCrowbarTextures } from './crowbar-textures.mjs';
-import { mix } from './texture-tools.mjs';
 
 // 그림(384x192)에서 잰 화소 위치를 그대로 쓰고, 100화소를 길이 1 로 본다. 납작한 끝이 -X, 갈고리가 +X, 위가 +Y
 const SCALE = 100;
 export const X = (px) => (px - 192) / SCALE;
 export const Y = (py) => (96 - py) / SCALE;
+const sweep = createSweep(X, Y);
 const AXIS = 84.5; // 곧은 자루의 축 (화소 y)
 const [HALF, WIDE] = [5.5, 6.35]; // 육각 자루의 위아래, 좌우 두께 절반 (화소)
 
@@ -32,100 +33,8 @@ const HOOK = [
 const SPLIT = 15; // 갈고리 끝이 두 갈래로 갈라지기 시작하는 점의 번호
 const GAP = 3.4; // 갈라진 틈의 너비 절반 (화소)
 
-/** 길을 촘촘히 나눠 자리마다 위치, 방향, 두께, 처음부터 잰 길이를 적는다 (화소) */
-function stationsAlong(path) {
-  const spine = new THREE.CatmullRomCurve3(path.map(([px, py]) => new THREE.Vector3(px, -py, 0)), false, 'centripetal');
-  const size = new THREE.CatmullRomCurve3(path.map(([, , t, w, flat]) => new THREE.Vector3(t, w, flat)), false, 'centripetal');
-  const last = path.length - 1;
-  const marks = path.slice(1).flatMap(([px, py], i) => {
-    const steps = Math.ceil(Math.hypot(px - path[i][0], py - path[i][1]) / 1.1);
-    return Array.from({ length: steps }, (_, k) => i + k / steps);
-  }).concat(last);
-  let along = 0;
-  let before;
-  return marks.map((mark) => {
-    const at = spine.getPoint(mark / last);
-    along += before ? at.distanceTo(before) : 0;
-    before = at;
-    const { x: t, y: w, z: flat } = size.getPoint(mark / last);
-    return { mark, at, along, tangent: spine.getTangent(mark / last), t, w, flat: THREE.MathUtils.clamp(flat, 0, 1) };
-  });
-}
-
-/** 단면의 여섯 모서리 [좌우, 위아래] (화소). 위 가운데에서 앞쪽으로 내려가는 차례 */
-function cornersOf({ t, w, flat }) {
-  const inner = mix(t / Math.sqrt(3), w - 0.35, flat);
-  const outer = mix((2 * t) / Math.sqrt(3), w, flat);
-  return [[inner, t], [outer, 0], [inner, -t], [-inner, -t], [-outer, 0], [-inner, t]];
-}
-
-/** 모서리를 둥글린 단면의 점들. v 는 둘레를 따라 잰 0~1 이고, edges 는 모서리마다의 v */
-function sectionOf(station) {
-  const corners = cornersOf(station);
-  const top = [0, station.t];
-  const toward = (a, b, d) => {
-    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const s = Math.min(d / length, 0.45);
-    return [mix(a[0], b[0], s), mix(a[1], b[1], s)];
-  };
-  const points = [top];
-  const middles = [];
-  corners.forEach((corner, i) => {
-    const from = toward(corner, corners[(i + 5) % 6], station.cut ?? 1);
-    const to = toward(corner, corners[(i + 1) % 6], station.cut ?? 1);
-    const start = points.at(-1);
-    for (const s of [1 / 3, 2 / 3]) points.push([mix(start[0], from[0], s), mix(start[1], from[1], s)]);
-    for (let k = 0; k <= 4; k += 1) {
-      const s = k / 4;
-      if (k === 2) middles.push(points.length);
-      points.push([0, 1].map((c) => (1 - s) ** 2 * from[c] + 2 * s * (1 - s) * corner[c] + s * s * to[c]));
-    }
-  });
-  points.push(top);
-  let around = 0;
-  const lengths = points.map((p, i) => (around += i ? Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0));
-  const v = lengths.map((length) => length / around);
-  return { points, v, edges: middles.map((i) => v[i]) };
-}
-
-/** 단면을 길을 따라 이어 양 끝이 막힌 막대를 만든다. length 는 질감 한 장이 덮는 길이, center 는 단면을 좌우로 옮긴 거리 */
-function sweep(stations, length) {
-  const position = [];
-  const uv = [];
-  const rings = stations.map((station) => {
-    const { points, v } = sectionOf(station);
-    const { at, tangent, along, center = 0 } = station;
-    return points.map(([side, up], k) => ({
-      p: [at.x - tangent.y * up - 192, at.y + tangent.x * up + 96, side + center].map((value) => value / SCALE),
-      uv: [THREE.MathUtils.clamp(along / length, 0.002, 0.998), v[k]], // 끝까지 가면 질감 반대쪽 색이 번진다
-    }));
-  });
-  const face = (...corners) => corners.forEach((corner) => {
-    position.push(...corner.p);
-    uv.push(...corner.uv);
-  });
-  for (let i = 0; i < rings.length - 1; i += 1) {
-    for (let k = 0; k < rings[i].length - 1; k += 1) {
-      const [a, b, c, d] = [rings[i][k], rings[i + 1][k], rings[i][k + 1], rings[i + 1][k + 1]];
-      face(a, c, b);
-      face(b, c, d);
-    }
-  }
-  // 양 끝을 막는다
-  for (const [ring, front] of [[rings[0], false], [rings.at(-1), true]]) {
-    const middle = { p: [0, 1, 2].map((c) => ring.slice(1).reduce((sum, { p }) => sum + p[c], 0) / (ring.length - 1)), uv: [ring[0].uv[0], 0.5] };
-    for (let k = 0; k < ring.length - 1; k += 1) face(middle, ...(front ? [ring[k], ring[k + 1]] : [ring[k + 1], ring[k]]));
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.computeVertexNormals();
-  return toCreasedNormals(g, 0.6);
-}
-
 const tail = stationsAlong(TAIL);
 const hook = stationsAlong(HOOK);
-const lengthOf = (stations) => stations.at(-1).along;
 
 const buildTail = () => sweep(tail, lengthOf(tail));
 
