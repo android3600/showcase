@@ -12,6 +12,8 @@ import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
 import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
+import { BARREL_Y as CRUSHER_Y, buildCrusherParts } from '../scripts/make-crusher.mjs';
+import { buildAmstaffParts } from '../scripts/make-amstaff.mjs';
 import { buildCrashParts } from '../scripts/make-crash.mjs';
 import { BARREL_Y as BURYA_BARREL_Y, buildBuryaParts } from '../scripts/make-burya.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
@@ -212,6 +214,8 @@ describe('총구', () => {
     ['쓰나미 라세츠', buildRasetsuParts, RASETSU_Y],
     ['쓰나미 아슈라', buildAshuraParts, ASHURA_Y],
     ['야샤', buildYashaParts, ASHURA_Y],
+    ['밀리테크 크러셔', buildCrusherParts, CRUSHER_Y],
+    ['아메리칸 스태퍼드셔 테리어', buildAmstaffParts, CRUSHER_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
