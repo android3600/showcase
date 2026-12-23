@@ -66,6 +66,12 @@
     "make:shigure": "node scripts/make-shigure.mjs",
     "make:pulsar": "node scripts/make-pulsar.mjs",
     "make:buzzsaw": "node scripts/make-buzzsaw.mjs",
+    "make:erebus": "node scripts/make-erebus.mjs",
+    "make:saratoga": "node scripts/make-saratoga.mjs",
+    "make:fenrir": "node scripts/make-fenrir.mjs",
+    "make:problem-solver": "node scripts/make-problem-solver.mjs",
+    "make:senko": "node scripts/make-senko.mjs",
+    "make:raiju": "node scripts/make-raiju.mjs",
     "make:shingen": "node scripts/make-shingen.mjs",
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
     "optimize": "node scripts/optimize.mjs"
