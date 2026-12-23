@@ -155,6 +155,9 @@ npm run dev
 | `npm run make:tire-iron` | 타이어 아이언 모델 다시 만들기 (한손 둔기) |
 | `npm run make:electric-baton` | 일렉트릭 배턴 모델 다시 만들기 (한손 둔기) |
 | `npm run make:tinker-bell` | 팅커벨 모델 다시 만들기 (한손 둔기) |
+| `npm run make:murphys-law` | 머피의 법칙 모델 다시 만들기 (한손 둔기, 고리를 끼운 봉과 피 묻은 연두색 칠) |
+| `npm run make:cottonmouth` | 코튼마우스 모델 다시 만들기 (한손 둔기, 배터리와 전선을 묶은 나무 지팡이) |
+| `npm run make:iconic-crowbar` | 신화 크로우바 모델 다시 만들기 (한손 둔기, 은빛 갈고리) |
 | `npm run make:razor` | 레이저 모델 다시 만들기 (블레이드) |
 | `npm run make:volkodav` | 볼코다프 모델 다시 만들기 (레이저와 같은 몸체) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
@@ -353,5 +356,8 @@ npm run dev
 | `tire-iron.glb` | 직접 제작 (`scripts/make-tire-iron.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `electric-baton.glb` | 직접 제작 (`scripts/make-electric-baton.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `tinker-bell.glb` | 직접 제작 (`scripts/make-tinker-bell.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `murphys-law.glb` | 직접 제작 (`scripts/make-murphys-law.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `cottonmouth.glb` | 직접 제작 (`scripts/make-cottonmouth.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `iconic-crowbar.glb` | 직접 제작 (`scripts/make-iconic-crowbar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `razor.glb` | 직접 제작 (`scripts/make-razor.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `volkodav.glb` | 직접 제작 (`scripts/make-volkodav.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
