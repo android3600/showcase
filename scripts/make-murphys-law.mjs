@@ -5,7 +5,7 @@ import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { skin } from './make-electric-baton.mjs';
+import { skin } from './bar-tools.mjs';
 import { createShapes, finish, shade, writeModel } from './model-tools.mjs';
 import { buildMurphysLawTextures } from './murphys-law-textures.mjs';
 import { mix } from './texture-tools.mjs';
