@@ -135,6 +135,11 @@
     "make:bloody-maria": "node scripts/make-bloody-maria.mjs",
     "make:crusher": "node scripts/make-crusher.mjs",
     "make:amstaff": "node scripts/make-amstaff.mjs",
+    "make:defender": "node scripts/make-defender.mjs",
+    "make:wild-dog": "node scripts/make-wild-dog.mjs",
+    "make:ma70": "node scripts/make-ma70.mjs",
+    "make:ma70-xmod2": "node scripts/make-ma70-xmod2.mjs",
+    "make:mk31": "node scripts/make-mk31.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

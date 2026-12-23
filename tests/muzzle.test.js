@@ -113,6 +113,11 @@ import { buildMoxParts } from '../scripts/make-mox.mjs';
 import { buildBloodyMariaParts } from '../scripts/make-bloody-maria.mjs';
 import { buildHeadsmanParts } from '../scripts/make-headsman.mjs';
 import { BARREL_Y as TACTICIAN_Y, buildTacticianParts } from '../scripts/make-tactician.mjs';
+import { BARREL_Y as DEFENDER_Y, buildDefenderParts } from '../scripts/make-defender.mjs';
+import { buildWildDogParts } from '../scripts/make-wild-dog.mjs';
+import { BARREL_Y as MA70_Y, buildMa70Parts } from '../scripts/make-ma70.mjs';
+import { buildMa70Xmod2Parts } from '../scripts/make-ma70-xmod2.mjs';
+import { BARREL_Y as MK31_Y, buildMk31Parts } from '../scripts/make-mk31.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
 function lookInto(parts, y, z = 0.003) {
@@ -252,6 +257,11 @@ describe('총구', () => {
     ['블러디 마리아', buildBloodyMariaParts, TACTICIAN_Y],
     ['밀리테크 크러셔', buildCrusherParts, CRUSHER_Y],
     ['아메리칸 스태퍼드셔 테리어', buildAmstaffParts, CRUSHER_Y],
+    ['컨스티튜셔널 암즈 M2067 디펜더', buildDefenderParts, DEFENDER_Y],
+    ['와일드 도그', buildWildDogParts, DEFENDER_Y],
+    ['미드나이트 암즈 MA70 HB', buildMa70Parts, MA70_Y],
+    ['MA70 HB X-MOD2', buildMa70Xmod2Parts, MA70_Y],
+    ['밀리테크 MK. 31 HMG', buildMk31Parts, MK31_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y, z) => {
     const hit = lookInto(build(), y, z);
     expect(hit.name).toBe('void');
