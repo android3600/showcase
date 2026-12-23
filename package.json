@@ -32,6 +32,7 @@
     "make:apparition": "node scripts/make-apparition.mjs",
     "make:chaos": "node scripts/make-chaos.mjs",
     "make:tycon": "node scripts/make-tycon.mjs",
+    "make:pariah": "node scripts/make-pariah.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
