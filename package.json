@@ -18,6 +18,7 @@
     "make:plan-b": "node scripts/make-plan-b.mjs",
     "make:pride": "node scripts/make-pride.mjs",
     "make:seraph": "node scripts/make-seraph.mjs",
+    "make:raygun": "node scripts/make-raygun.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
