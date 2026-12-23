@@ -162,6 +162,9 @@ npm run dev
 | `npm run make:cut-o-matic-xmod2` | 컷오매틱 X-MOD2 모델 다시 만들기 (컷-오-매틱과 같은 몸체) |
 | `npm run make:razor` | 레이저 모델 다시 만들기 (블레이드) |
 | `npm run make:volkodav` | 볼코다프 모델 다시 만들기 (레이저와 같은 몸체) |
+| `npm run make:hammer` | 해머 모델 다시 만들기 (양손 해머) |
+| `npm run make:sasquatchs-hammer` | 사스콰치의 해머 모델 다시 만들기 (양손 해머) |
+| `npm run make:caretakers-spade` | 관리인의 삽 모델 다시 만들기 (양손 해머) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -365,3 +368,6 @@ npm run dev
 | `cut-o-matic-xmod2.glb` | 직접 제작 (`scripts/make-cut-o-matic-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `razor.glb` | 직접 제작 (`scripts/make-razor.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `volkodav.glb` | 직접 제작 (`scripts/make-volkodav.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `hammer.glb` | 직접 제작 (`scripts/make-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `sasquatchs-hammer.glb` | 직접 제작 (`scripts/make-sasquatchs-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `caretakers-spade.glb` | 직접 제작 (`scripts/make-caretakers-spade.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
