@@ -34,6 +34,7 @@ import { buildLexingtonParts } from '../scripts/make-lexington.mjs';
 import { buildXmod2Parts } from '../scripts/make-lexington-xmod2.mjs';
 import { buildLizzieParts } from '../scripts/make-lizzie.mjs';
 import { buildMajestyParts } from '../scripts/make-majesty.mjs';
+import { BARREL_Y as NOWAKI_Y, buildNowakiParts } from '../scripts/make-nowaki.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masamune.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
@@ -58,6 +59,7 @@ import { buildScorchParts } from '../scripts/make-scorch.mjs';
 import { buildTaiganParts } from '../scripts/make-taigan.mjs';
 import { buildRaijuParts } from '../scripts/make-raiju.mjs';
 import { BARREL_Y as SENKO_Y, buildSenkoParts } from '../scripts/make-senko.mjs';
+import { BARREL_Y as SOR22_Y, buildSor22Parts } from '../scripts/make-sor22.mjs';
 import { BARREL_Y as SHINGEN_Y, buildShingenParts } from '../scripts/make-shingen.mjs';
 import { buildShingenMk5Parts } from '../scripts/make-shingen-mk5.mjs';
 import { BARREL_Y as SHIGURE_Y, buildShigureParts } from '../scripts/make-shigure.mjs';
@@ -148,11 +150,13 @@ describe('총구', () => {
     ['프레쥬디스', buildPrejudiceParts, MASAMUNE_Y],
     ['신겐', buildShingenParts, SHINGEN_Y],
     ['신겐 마크 V', buildShingenMk5Parts, SHINGEN_Y],
+    ['미드나이트 암즈 SOR-22', buildSor22Parts, SOR22_Y],
     ['체서피크', buildChesapeakeParts, 96 / 270],
     ['피즈데츠', buildPizdetsParts, 96 / 270],
     ['밀리테크 M251S 아약스', buildAjaxParts, AJAX_Y],
     ['모론 라베', buildMoronLabeParts, AJAX_Y],
     ['핏불', buildPitBullParts, AJAX_Y],
+    ['아라사카 노와키', buildNowakiParts, NOWAKI_Y],
     ['하이퍼크리티컬', buildHypercriticalParts, HYPERCRITICAL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
