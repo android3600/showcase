@@ -5,6 +5,7 @@ import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildWardenParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-warden.mjs';
+import { buildBreakthroughParts } from '../scripts/make-breakthrough.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
@@ -47,6 +48,7 @@ import { BARREL_Y as MASAMUNE_Y, buildMasamuneParts } from '../scripts/make-masa
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { BARREL_Y as METEL_BARREL_Y, buildMetelParts } from '../scripts/make-metel.mjs';
 import { buildMoronLabeParts } from '../scripts/make-moron-labe.mjs';
+import { BARREL_Y as NEKOMATA_Y, buildNekomataParts } from '../scripts/make-nekomata.mjs';
 import { buildNovaParts } from '../scripts/make-nova.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
 import { BARREL_Y as OSPREY_Y, buildOspreyParts } from '../scripts/make-osprey.mjs';
@@ -61,6 +63,7 @@ import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildFenrirParts } from '../scripts/make-fenrir.mjs';
+import { buildFoxhoundParts } from '../scripts/make-foxhound.mjs';
 import { buildProblemSolverParts } from '../scripts/make-problem-solver.mjs';
 import { BARREL_Y as SARATOGA_Y, buildSaratogaParts } from '../scripts/make-saratoga.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
@@ -200,6 +203,9 @@ describe('총구', () => {
     ['시편 11:6', buildPsalmParts, COPPERHEAD_Y],
     ['사이드와인더', buildSidewinderParts, COPPERHEAD_Y],
     ['디바이디드 위 스탠드', buildDividedParts, COPPERHEAD_Y],
+    ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
+    ['브레이크스루', buildBreakthroughParts, NEKOMATA_Y],
+    ['폭스하운드', buildFoxhoundParts, NEKOMATA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
