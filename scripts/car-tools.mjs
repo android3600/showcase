@@ -34,7 +34,7 @@ function roundedPath(vertices) {
  * @param {[number, number, number?][]} vertices 옆모습. 앞쪽 아래에서 위를 지나 뒤쪽 아래로 적는다
  * @param {(x: number, y: number) => number} width 자리마다 가운데에서 옆면까지의 거리
  * @param {number} round 옆면과 윗면이 만나는 모서리의 반지름
- * @param {number} crown 윗면 가운데가 부푼 정도
+ * @param {number | ((x: number, y: number) => number)} crown 윗면 가운데가 부푼 정도. 함수로 주면 자리마다 다르게 부푼다
  */
 export function createHull(vertices, width, round, crown = 0) {
   const { points, lengths, marks } = roundedPath(vertices);
@@ -69,7 +69,8 @@ export function createHull(vertices, width, round, crown = 0) {
     /** 오른쪽 옆면. 글자가 뒤집히지 않게 u 는 -x 이다 */
     right: (u, y) => new THREE.Vector3(-u, y, -width(-u, y)),
     top: (z, s) => {
-      const p = point(s).addScaledVector(normal(s), crown * (1 - (z / half(s)) ** 2));
+      const p = point(s);
+      p.addScaledVector(normal(s), (typeof crown === 'function' ? crown(p.x, p.y) : crown) * (1 - (z / half(s)) ** 2));
       return new THREE.Vector3(p.x, p.y, z);
     },
     /** 왼쪽 모서리. u 는 윗면(0)에서 옆면(edgeLength)까지 둥글게 잰 길이 */
