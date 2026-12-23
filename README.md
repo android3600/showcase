@@ -86,6 +86,8 @@ npm run dev
 | `npm run make:guillotine-xmod2` | 기요틴 X-MOD2 모델 다시 만들기 (기요틴과 같은 모양, 벗겨진 초록 칠과 은빛 이음 띠) |
 | `npm run make:dian` | G-58 디안 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:yinglong` | 잉롱 모델 다시 만들기 (디안과 같은 모양, 은빛 몸체와 붉은 경고 표지) |
+| `npm run make:masamune` | 마사무네 모델 다시 만들기 (어썰트 라이플 몸체) |
+| `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작

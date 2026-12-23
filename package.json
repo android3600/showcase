@@ -76,6 +76,8 @@
     "make:guillotine-xmod2": "node scripts/make-guillotine-xmod2.mjs",
     "make:dian": "node scripts/make-dian.mjs",
     "make:yinglong": "node scripts/make-yinglong.mjs",
+    "make:masamune": "node scripts/make-masamune.mjs",
+    "make:prejudice": "node scripts/make-prejudice.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
