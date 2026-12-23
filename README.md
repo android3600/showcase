@@ -152,6 +152,7 @@ npm run dev
 | `npm run make:mk31` | 밀리테크 MK. 31 HMG 모델 다시 만들기 (헤비 머신건 몸체) |
 | `npm run make:steel-pipe` | 강철 파이프 모델 다시 만들기 (한손 둔기) |
 | `npm run make:crowbar` | 크로우바 모델 다시 만들기 (한손 둔기) |
+| `npm run make:tire-iron` | 타이어 아이언 모델 다시 만들기 (한손 둔기) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -345,3 +346,4 @@ npm run dev
 | `mk31-hmg.glb` | 직접 제작 (`scripts/make-mk31.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 경고 표지도 직접 그림 |
 | `steel-pipe.glb` | 직접 제작 (`scripts/make-steel-pipe.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
 | `crowbar.glb` | 직접 제작 (`scripts/make-crowbar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |
+| `tire-iron.glb` | 직접 제작 (`scripts/make-tire-iron.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인 없음 |

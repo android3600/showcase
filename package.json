@@ -142,6 +142,7 @@
     "make:mk31": "node scripts/make-mk31.mjs",
     "make:steel-pipe": "node scripts/make-steel-pipe.mjs",
     "make:crowbar": "node scripts/make-crowbar.mjs",
+    "make:tire-iron": "node scripts/make-tire-iron.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
