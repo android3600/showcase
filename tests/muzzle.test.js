@@ -46,6 +46,8 @@ import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, 
 import { BARREL_Y as IGLA_Y, BARREL_Z as IGLA_Z, buildIglaParts } from '../scripts/make-igla.mjs';
 import { BARREL_Y as PALICA_Y, BARREL_Z as PALICA_Z, buildPalicaParts } from '../scripts/make-palica.mjs';
 import { buildSovereignParts } from '../scripts/make-sovereign.mjs';
+import { buildOrderParts } from '../scripts/make-order.mjs';
+import { BARREL_Y as SATARA_Y, BARREL_Z as SATARA_Z, buildSataraParts } from '../scripts/make-satara.mjs';
 import { buildTesteraParts, BARREL_Y as TESTERA_Y, BARREL_Z as TESTERA_Z } from '../scripts/make-testera.mjs';
 import { buildDezerterParts } from '../scripts/make-dezerter.mjs';
 import { buildLaikaParts } from '../scripts/make-laika.mjs';
@@ -234,6 +236,9 @@ describe('총구', () => {
     ['로스토빅 DB-4 이글라 왼쪽 총열', buildIglaParts, IGLA_Y, -IGLA_Z],
     ['로스토빅 DB-4 이글라 오른쪽 총열', buildIglaParts, IGLA_Y, IGLA_Z],
     ['소베린', buildSovereignParts, IGLA_Y, IGLA_Z],
+    ['로스토빅 DB-2 사타라 왼쪽 총열', buildSataraParts, SATARA_Y, -SATARA_Z],
+    ['로스토빅 DB-2 사타라 오른쪽 총열', buildSataraParts, SATARA_Y, SATARA_Z],
+    ['오더', buildOrderParts, SATARA_Y, SATARA_Z],
     ['로스토빅 DB-2 테스테라 왼쪽 총열', buildTesteraParts, TESTERA_Y, -TESTERA_Z],
     ['로스토빅 DB-2 테스테라 오른쪽 총열', buildTesteraParts, TESTERA_Y, TESTERA_Z],
     ['데저터', buildDezerterParts, TESTERA_Y, TESTERA_Z],
