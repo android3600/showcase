@@ -215,7 +215,7 @@ export function shade(geometries, options = { cell: 0.018, distance: 0.26, stren
 /**
  * 부품과 질감을 묶어 GLB 로 저장한다
  * @param {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]} parts
- * @param {Record<string, { color: Buffer, orm: Buffer, normal: Buffer, glow?: Buffer }>} surfaces 표면 이름마다 질감 세 장. glow 는 스스로 빛나는 색
+ * @param {Record<string, { color: Buffer, orm: Buffer, normal: Buffer, glow?: Buffer, opacity?: number }>} surfaces 표면 이름마다 질감 세 장. glow 는 스스로 빛나는 색, opacity 는 유리처럼 비치는 정도
  * @param {Buffer} [decalImage] 'decal' 표면에 쓰는 투명 딱지 모음. 각인이 없는 모델은 생략한다
  */
 export async function writeModel(outputPath, modelName, parts, surfaces, decalImage) {
@@ -234,6 +234,7 @@ export async function writeModel(outputPath, modelName, parts, surfaces, decalIm
       .setMetallicRoughnessTexture(orm)
       .setNormalTexture(texture(`${name}-normal`, images.normal));
     if (images.glow) materials[name].setEmissiveTexture(texture(`${name}-glow`, images.glow)).setEmissiveFactor([1, 1, 1]);
+    if (images.opacity) materials[name].setAlphaMode('BLEND').setBaseColorFactor([1, 1, 1, images.opacity]);
   }
   if (decalImage) {
     materials.decal = doc.createMaterial('decal')

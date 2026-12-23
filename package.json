@@ -187,6 +187,7 @@
     "make:claw-xmod2": "node scripts/make-claw-xmod2.mjs",
     "make:tomahawk": "node scripts/make-tomahawk.mjs",
     "make:agaou": "node scripts/make-agaou.mjs",
+    "make:maimai": "node scripts/make-maimai.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
