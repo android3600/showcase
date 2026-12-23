@@ -40,6 +40,7 @@ npm run dev
 | `npm run make:tamayura` | 타마유라 모델 다시 만들기 |
 | `npm run make:malorian` | 말로리안 암즈 3516 모델 다시 만들기 |
 | `npm run make:chaos` | 카오스 모델 다시 만들기 |
+| `npm run make:tycon` | 타이콘 모델 다시 만들기 |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -128,3 +129,4 @@ npm run dev
 | `tamayura.glb` | 직접 제작 (`scripts/make-tamayura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `malorian-3516.glb` | 직접 제작 (`scripts/make-malorian.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `chaos.glb` | 직접 제작 (`scripts/make-chaos.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 갱단 표식도 직접 그림 |
+| `tycon.glb` | 직접 제작 (`scripts/make-tycon.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |

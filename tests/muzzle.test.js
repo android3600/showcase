@@ -12,6 +12,7 @@ import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildTamayuraParts } from '../scripts/make-tamayura.mjs';
+import { buildTyconParts } from '../scripts/make-tycon.mjs';
 import { buildUnityParts } from '../scripts/make-unity.mjs';
 
 /** 총구 앞에서 총열 높이로 곧게 들여다봤을 때 처음 닿는 부품과 그 깊이 */
@@ -46,6 +47,7 @@ describe('총구', () => {
     ['타마유라', buildTamayuraParts, 246 / 290],
     ['말로리안 암즈 3516', buildMalorianParts, -62 / 542],
     ['카오스', buildChaosParts, 492 / 740],
+    ['타이콘', buildTyconParts, 218 / 276],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');
