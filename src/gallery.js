@@ -1,5 +1,5 @@
-// 첫 화면: 조명 켜진 유리 선반, 검색, 게임별 보기
-import { filterEntries, listGames } from './catalog.js';
+// 첫 화면: 조명 켜진 유리 선반, 검색, 게임별 보기, 분류별 보기
+import { filterEntries, listCategories, listGames } from './catalog.js';
 
 /** 선반 한 칸: 조명, 무기, 이름표 */
 function createSlot(entry, order) {
@@ -35,6 +35,23 @@ function createSlot(entry, order) {
   return item;
 }
 
+/** 하나만 고를 수 있는 버튼 줄을 채운다. name 이 null 인 버튼은 '전체' */
+function fillOptions(row, options, selected, onSelect) {
+  row.replaceChildren(...options.map(({ name, count }) => {
+    const button = document.createElement('button');
+    const number = document.createElement('span');
+    number.textContent = count;
+    button.type = 'button';
+    button.append(name ?? '전체', number);
+    button.setAttribute('aria-pressed', String(name === selected));
+    button.addEventListener('click', () => {
+      for (const other of row.children) other.setAttribute('aria-pressed', String(other === button));
+      onSelect(name);
+    });
+    return button;
+  }));
+}
+
 /**
  * @param {HTMLElement} container
  * @param {object[]} entries
@@ -42,16 +59,18 @@ function createSlot(entry, order) {
 export function createGallery(container, entries) {
   const search = container.querySelector('input');
   const games = container.querySelector('.games');
+  const categories = container.querySelector('.categories');
   const shelves = container.querySelector('.shelves');
   const empty = container.querySelector('.empty');
   const items = new Map(entries.map((entry, order) => [entry, createSlot(entry, order)]));
   shelves.append(...items.values());
 
   let game = null;
+  let category = null;
   let visible = entries;
 
   function refresh() {
-    visible = filterEntries(entries, { query: search.value, game });
+    visible = filterEntries(entries, { query: search.value, game, category });
     for (const [entry, item] of items) item.hidden = !visible.includes(entry);
     shelves.classList.toggle('few', visible.length <= 3); // 몇 개 없으면 크게 보여 준다
     empty.hidden = visible.length > 0;
@@ -60,30 +79,34 @@ export function createGallery(container, entries) {
       : '찾는 모델이 없습니다. 다른 이름으로 찾아보세요.';
   }
 
+  /** 고른 게임에 있는 분류만 개수와 함께 보여 준다 */
+  function showCategories() {
+    const inGame = filterEntries(entries, { game });
+    const list = listCategories(inGame);
+    if (!list.some(({ name }) => name === category)) category = null; // 이 게임에 없는 분류였으면 전체로
+    categories.hidden = list.length === 0;
+    fillOptions(categories, [{ name: null, count: inGame.length }, ...list], category, (name) => {
+      category = name;
+      refresh();
+    });
+  }
+
   // 게임이 하나뿐이면 나눌 필요가 없으므로 버튼을 두지 않는다
   const list = listGames(entries);
   if (list.length > 1) {
-    for (const option of [{ game: null, count: entries.length }, ...list]) {
-      const button = document.createElement('button');
-      const count = document.createElement('span');
-      count.textContent = option.count;
-      button.type = 'button';
-      button.append(option.game ?? '전체', count);
-      button.setAttribute('aria-pressed', String(option.game === null));
-      button.addEventListener('click', () => {
-        game = option.game;
-        for (const other of games.children) other.setAttribute('aria-pressed', String(other === button));
-        refresh();
-      });
-      games.append(button);
-    }
+    fillOptions(games, [{ name: null, count: entries.length }, ...list], game, (name) => {
+      game = name;
+      showCategories();
+      refresh();
+    });
   }
+  showCategories();
   search.addEventListener('input', refresh);
   search.hidden = entries.length === 0;
   refresh();
 
   return {
-    /** 지금 검색어와 게임으로 걸러진 모델들 */
+    /** 지금 검색어, 게임, 분류로 걸러진 모델들 */
     visibleEntries: () => visible,
 
     setOpen(open) {

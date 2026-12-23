@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildCatalog, filterEntries, findEntry, listGames } from '../src/catalog.js';
+import config from '../models/config.json';
+import { buildCatalog, filterEntries, findEntry, listCategories, listGames } from '../src/catalog.js';
 
 describe('buildCatalog', () => {
   it('파일명에서 id 를 따고 이름순으로 정렬하며 기본값을 채운다', () => {
@@ -7,7 +8,7 @@ describe('buildCatalog', () => {
     expect(list.map((e) => e.id)).toEqual(['a', 'b']);
     expect(list[0]).toEqual({
       id: 'a', name: 'a', url: '/a.glb',
-      rotation: [0, 0, 0], float: 0, exposure: 1, light: 1, material: {}, info: null, accent: '#8fb0ea', thumbnail: null,
+      rotation: [0, 0, 0], float: 0, exposure: 1, light: 1, material: {}, info: null, category: '', accent: '#8fb0ea', thumbnail: null,
     });
   });
 
@@ -104,15 +105,30 @@ describe('목록 거르기', () => {
   const entries = buildCatalog(
     { '../models/a.glb': '/a', '../models/b.glb': '/b', '../models/c.glb': '/c' },
     {
-      a: { name: '버짓 암즈', game: '게임 하나', specs: { 종류: '핸드건' } },
-      b: { name: 'Long Sword', game: '게임 둘' },
-      c: { name: '활', game: '게임 하나' },
+      a: { name: '버짓 암즈', game: '게임 하나', category: '총기', specs: { 종류: '핸드건' } },
+      b: { name: 'Long Sword', game: '게임 둘', category: '근접무기' },
+      c: { name: '활', game: '게임 하나', category: 3 },
     },
   );
   const names = (filter) => filterEntries(entries, filter).map((e) => e.id).sort();
 
   it('게임별 개수를 센다', () => {
-    expect(listGames(entries)).toEqual([{ game: '게임 하나', count: 2 }, { game: '게임 둘', count: 1 }]);
+    expect(listGames(entries)).toEqual([{ name: '게임 하나', count: 2 }, { name: '게임 둘', count: 1 }]);
+  });
+
+  it('분류별 개수를 세고, 분류가 없는 모델은 뺀다', () => {
+    expect(listCategories(entries)).toEqual([{ name: '근접무기', count: 1 }, { name: '총기', count: 1 }]);
+  });
+
+  it('분류로 거르고, 검색어로도 찾는다', () => {
+    expect(names({ category: '총기' })).toEqual(['a']);
+    expect(names({ category: '총기', game: '게임 둘' })).toEqual([]);
+    expect(names({ query: '근접 무기' })).toEqual(['b']);
+  });
+
+  it('진열된 모델은 모두 정해진 분류에 들어 있다', () => {
+    const wrong = Object.entries(config).filter(([, c]) => !['총기', '근접무기'].includes(c.category));
+    expect(wrong.map(([id]) => id)).toEqual([]);
   });
 
   it('띄어쓰기와 대소문자를 무시하고 이름, 게임, 항목에서 찾는다', () => {

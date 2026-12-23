@@ -55,6 +55,7 @@ export function buildCatalog(globResult, config, thumbnails = {}) {
         light: isNumber(c.light) && c.light > 0 ? c.light : 1,
         material: isPlainObject(c.material) ? { ...c.material } : {},
         info: readInfo(c),
+        category: isText(c.category) ? c.category : '',
         accent: /^#[0-9a-f]{6}$/i.test(c.accent) ? c.accent : DEFAULT_ACCENT,
         thumbnail: photos.get(id) ?? null,
       };
@@ -76,28 +77,35 @@ export function findEntry(entries, hash) {
   return entries.find((e) => e.id === id) ?? null;
 }
 
-/** 게임 이름과 모델 수. 많은 순서로, 같으면 이름순 */
-export function listGames(entries) {
+/** 이름마다 개수를 센다. 많은 순서로, 같으면 이름순. 빈 이름은 뺀다 */
+function countNames(names) {
   const counts = new Map();
-  for (const { info } of entries) {
-    if (info?.game) counts.set(info.game, (counts.get(info.game) ?? 0) + 1);
+  for (const name of names) {
+    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
   }
-  return [...counts].map(([game, count]) => ({ game, count }))
-    .sort((a, b) => b.count - a.count || compare(a.game, b.game));
+  return [...counts].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || compare(a.name, b.name));
 }
+
+/** 게임 이름과 모델 수 */
+export const listGames = (entries) => countNames(entries.map(({ info }) => info?.game));
+
+/** 분류(총기, 근접무기)와 모델 수 */
+export const listCategories = (entries) => countNames(entries.map(({ category }) => category));
 
 /** 검색에서 띄어쓰기와 대소문자를 구분하지 않게 한다 */
 const normalize = (text) => text.toLowerCase().replace(/\s+/g, '');
 
 /**
- * 이름, 게임, 항목 값에서 검색어를 찾는다
- * @param {{ query?: string, game?: string | null }} filter
+ * 이름, 게임, 분류, 항목 값에서 검색어를 찾는다
+ * @param {{ query?: string, game?: string | null, category?: string | null }} filter
  */
-export function filterEntries(entries, { query = '', game = null }) {
+export function filterEntries(entries, { query = '', game = null, category = null }) {
   const word = normalize(query);
-  return entries.filter(({ name, info }) => {
+  return entries.filter(({ name, info, category: own }) => {
     if (game && info?.game !== game) return false;
-    const texts = [name, info?.game ?? '', ...(info?.specs ?? []).map(([, value]) => value)];
+    if (category && own !== category) return false;
+    const texts = [name, info?.game ?? '', own, ...(info?.specs ?? []).map(([, value]) => value)];
     return texts.some((text) => normalize(text).includes(word));
   });
 }
