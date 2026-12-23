@@ -223,6 +223,25 @@ body::before {
   display: none;
 }
 
+/* 낮은 노트북 화면에서도 긴 설명이 능력치까지 한눈에 들어오게 줄인다 */
+@media (min-width: 900px) and (max-height: 760px) {
+  #info .description {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #info dl {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  #info dt,
+  #info dd {
+    padding-block: 7px;
+  }
+}
+
 /* 3D 화면 아래의 이전, 진열장, 다음 */
 #viewer-nav {
   position: fixed;
