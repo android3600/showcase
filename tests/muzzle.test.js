@@ -5,6 +5,7 @@ import { buildAmnestyParts } from '../scripts/make-amnesty.mjs';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildBaldEagleParts } from '../scripts/make-bald-eagle.mjs';
 import { buildBlackwallParts, buildChesapeakeParts, buildPizdetsParts } from '../scripts/make-blackwall.mjs';
+import { buildBreakthroughParts } from '../scripts/make-breakthrough.mjs';
 import { buildArchangelParts } from '../scripts/make-archangel.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChinookParts } from '../scripts/make-chinook.mjs';
@@ -62,6 +63,7 @@ import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
 import { buildRoscoParts } from '../scripts/make-rosco.mjs';
 import { buildFenrirParts } from '../scripts/make-fenrir.mjs';
+import { buildFoxhoundParts } from '../scripts/make-foxhound.mjs';
 import { buildProblemSolverParts } from '../scripts/make-problem-solver.mjs';
 import { BARREL_Y as SARATOGA_Y, buildSaratogaParts } from '../scripts/make-saratoga.mjs';
 import { buildScorchParts } from '../scripts/make-scorch.mjs';
@@ -194,6 +196,8 @@ describe('총구', () => {
     ['스파키', buildSparkyParts, GRAD_Y],
     ['보르자야', buildBorzayaParts, GRAD_Y],
     ['쓰나미 네코마타', buildNekomataParts, NEKOMATA_Y],
+    ['브레이크스루', buildBreakthroughParts, NEKOMATA_Y],
+    ['폭스하운드', buildFoxhoundParts, NEKOMATA_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

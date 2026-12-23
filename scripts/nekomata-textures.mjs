@@ -11,12 +11,12 @@ export const DECALS = {
 const FONT = 'font-family="Liberation Sans, Arial, sans-serif" font-weight="bold"';
 const PALE = '#c6ccca';
 
-/** 제조사 표식, 이름, 고전압 경고, 일련번호. 직접 그렸고 게임 이미지는 쓰지 않는다 */
-async function decals() {
+/** 제조사 표식, 이름, 고전압 경고, 일련번호. 직접 그렸고 게임 이미지는 쓰지 않는다. stretch 는 이름을 칸에 맞추는 가로 배율 */
+export async function decals(title = 'NEKOMATA', stretch = 1.36) {
   // 어두운 몸체에 붙이므로 제조사 표식은 밝은 글자로 뒤집는다
   const maker = await sharp(await tsunamiMark()).negate({ alpha: false }).extract({ left: 0, top: 0, width: 1024, height: 160 }).png().toBuffer();
   const drawn = `<svg xmlns="http://www.w3.org/2000/svg" width="${DECALS.size}" height="${DECALS.size}">
-    <text ${FONT} font-size="124" transform="translate(6 290) scale(1.36 1)" fill="${PALE}" fill-opacity="0.85">NEKOMATA</text>
+    <text ${FONT} font-size="124" transform="translate(6 290) scale(${stretch} 1)" fill="${PALE}" fill-opacity="0.85">${title}</text>
     <path d="M66 340L124 448H8Z" fill="none" stroke="#15150c" stroke-width="13" stroke-linejoin="round"/>
     <path d="M72 366L48 410H66L58 438L86 398H67Z" fill="#15150c"/>
     <g fill="#15150c"><text ${FONT} font-size="48" x="146" y="388">HIGH VOLTAGE</text>

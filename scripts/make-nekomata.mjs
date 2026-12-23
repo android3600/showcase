@@ -17,11 +17,11 @@ const BARREL_PX = 86;
 export const BARREL_Y = Y(BARREL_PX);
 const BORE = 0.021;
 const BODY = 0.062; // 몸체 두께의 절반
-const FORE = 0.056; // 앞덮개
-const MAGAZINE = 0.088;
+export const FORE = 0.056; // 앞덮개
+export const MAGAZINE = 0.088;
 const SCOPE = 0.06;
 
-const { slab, screw, box, rail, place, tube, pipe, plug, trigger } = createShapes(X, Y);
+export const { slab, screw, box, rail, place, tube, pipe, plug, trigger } = createShapes(X, Y);
 const sides = (make) => both((side) => make(side)).flat();
 const rect = (left, top, right, bottom) => [[left, top], [right, top], [right, bottom], [left, bottom]];
 /** 오른쪽 절반의 단면 [z, 화소 y] 을 좌우로 펼친다 */
@@ -105,9 +105,10 @@ const buildSilver = () => [
   ...plate(rect(128, 96.4, 150, 97.2), BODY + 0.003, 0.012, 0.002), ...plate(rect(155.4, 94.8, 187, 95.7), BODY + 0.003, 0.012, 0.002),
   slab(rect(186, 88.2, 198.8, 89.6), 0.052, 0.004),
 ];
-/** 앞쪽의 은빛 막대와 총열 밑을 지나는 선 */
-const buildRods = () => [
-  ...twins([[314, 0], [314, 0.012], [346, 0.012], [346, 0]], 81.8, 0.03),
+/** 축전기에서 앞판까지 가는 막대 */
+const buildRods = () => twins([[314, 0], [314, 0.012], [346, 0.012], [346, 0]], 81.8, 0.03);
+/** 총열 밑을 지나는 은빛 선과 나사 */
+const buildTrim = () => [
   ...plate(rect(206.6, 89.6, 344, 90.5), 0.046, 0.012, 0.002),
   ...sides((side) => [
     // 앞덮개의 나사
@@ -152,10 +153,12 @@ const buildUnder = () => [
   ...twins([[262, 0], [262, 0.011], [304, 0.011], [305, 0.008], [305, 0]], 100.4, 0.03),
   slab(rect(259.6, 97, 264, 105), 0.043, 0.006),
 ];
-const buildCells = () => [
-  // 다리 옆의 푸른 상자
+/** 다리 옆의 상자 */
+const buildPack = () => [
   slab([[265.4, 98.4], [282, 98.4], [282.6, 99.4], [282.6, 104], [267, 104.4], [265.4, 103]], 0.05, 0.007),
-  // 총열 위의 축전기 다섯
+];
+/** 총열 위에 두 줄로 늘어선 축전기 */
+const buildCells = () => [
   ...[[247, 257], [258.4, 268], [272, 281.4], [283, 293.4], [295.4, 306], [307.4, 316.6]].flatMap(([left, right]) =>
     twins([[left, 0], [left, 0.022], [left + 1.2, 0.03], [right - 1.2, 0.03], [right, 0.022], [right, 0]], 80.4, 0.031)),
 ];
@@ -193,9 +196,9 @@ const buildMuzzleRim = () => [
   tube([[350, 0.036], [350, 0.046], [350.6, 0.048], [351.4, 0.046], [351.4, 0.036], [350, 0.036]], BARREL_Y),
 ];
 
-/** 노란 표시: 앞판 위의 마개, 노리쇠 덮개의 집게 */
+/** 색 표시: 앞판 위의 마개, 노리쇠 덮개의 집게 */
 const buildCap = () => [slab([[342, 75], [343.6, 72.6], [346, 71.4], [349.4, 71.4], [350.4, 72.4], [350.4, 76.4], [348, 77.4], [343.4, 77.2]], 0.038, 0.009)];
-const buildBrass = () => [
+const buildAccent = () => [
   slab([[162.6, 79.4], [165.4, 76.6], [167.4, 75.9], [171, 75.9], [172.2, 79.4]], 0.041, 0.006),
   ...plate([[177, 82.6], [177.4, 81], [179.4, 81], [179.4, 82.6]], 0.053, 0.02, 0.002),
   ...plate(rect(150, 83.4, 166, 84), 0.0495, 0.012, 0.001),
@@ -204,6 +207,8 @@ const buildBrass = () => [
 /** 조준경: 뒤쪽 접안부와 앞쪽의 각진 풀빛 통 */
 const buildScope = () => [
   slab([[152.4, 60.4], [155, 58.4], [160, 58.2], [191, 60.4], [192.8, 61.8], [192.8, 70], [190.6, 72], [152.4, 72]], SCOPE, 0.013),
+];
+const buildEyepiece = () => [
   tube([[133, 0.042], [133, 0.058], [134.4, 0.064], [136.8, 0.064], [137.4, 0.056], [137.4, 0.042], [133, 0.042]], Y(64.8)),
 ];
 const buildScopeDark = () => [
@@ -245,10 +250,22 @@ const buildTrigger = () => [
 /** 탄창 */
 const buildMagazine = () => [
   slab([[152, 101.4], [156, 99], [159, 97], [180, 97], [184, 98.8], [187.4, 100.6], [187.4, 111], [184, 112], [173.4, 114], [154, 114], [152, 112.4]], MAGAZINE, 0.014),
+];
+const buildMagazineRibs = () => [
   ...plate(rect(161.6, 103.4, 177.6, 111.6), MAGAZINE + 0.005, 0.02, 0.005),
   ...[[156.2, 113], [180, 111]].flatMap(([px, bottom]) => plate(rect(px, 102, px + 3.4, bottom), MAGAZINE + 0.005, 0.02, 0.005)),
 ];
 const buildMagazineDark = () => plate([[165, 100], [175, 100], [174, 101.8], [166, 101.8]], MAGAZINE + 0.001, 0.012, 0.002);
+
+/** 틈새 그림자가 든 정점 색에 자리마다 다른 색을 곱한다 */
+function applyTint(geometry, tintAt) {
+  const [p, color] = [geometry.getAttribute('position'), geometry.getAttribute('color')];
+  for (let i = 0; i < p.count; i += 1) {
+    const tint = tintAt(p.getX(i) * SCALE + 192, 96 - p.getY(i) * SCALE);
+    if (!tint) return; // 칠하지 않는 부품
+    color.setXYZ(i, color.getX(i) * tint[0], color.getY(i) * tint[1], color.getZ(i) * tint[2]);
+  }
+}
 
 const DEFAULT_DECALS = [
   ['maker', 0.26, 0.0406, 224, 95.6, FORE + 0.0012],
@@ -266,18 +283,25 @@ const DEFAULT_DECALS = [
  * @param {string} [options.fore] 앞덮개
  * @param {string} [options.cover] 노리쇠를 덮은 통
  * @param {string} [options.cells] 축전기
+ * @param {string} [options.pack] 다리 옆의 상자
+ * @param {string} [options.coils] 총열을 감은 고리
  * @param {string} [options.scope] 조준경 통
+ * @param {string} [options.eyepiece] 조준경 뒤쪽의 테
  * @param {string} [options.magazine] 탄창
+ * @param {boolean} [options.ribs] 탄창 옆면의 판과 홈을 넣을지
  * @param {string} [options.cap] 앞판 위의 마개
+ * @param {string} [options.accent] 노리쇠 덮개의 색 표시
  * @param {string} [options.grip] 손잡이
+ * @param {Record<string, string>} [options.surfaces] 그 밖의 부품 표면 { 부품 이름: 표면 }
+ * @param {(name: string, px: number, py: number) => number[] | null} [options.tint] 부품과 화소 위치에 따라 표면 색에 곱할 색. 뿌린 칠처럼 번지는 색에 쓴다
  * @param {[string, ...number[]][]} [options.decals] 옆면 각인 [이름, 폭, 높이, 화소 x, 화소 y, z]
  * @param {Record<string, number[]>} [options.sheet] 각인 모음의 자리표
  * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
 export function buildNekomataParts({
-  body = 'body', stock = 'shell', cheek = 'pad', fore = 'shell', cover = 'silver', cells = 'cell', scope = 'scope', magazine = 'magazine',
-  cap = 'magazine', grip = 'grip', decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
+  body = 'body', stock = 'shell', cheek = 'pad', fore = 'shell', cover = 'silver', cells = 'cell', pack = cells, coils = 'silver', scope = 'scope', eyepiece = scope,
+  magazine = 'magazine', ribs = true, cap = 'magazine', accent = 'brass', grip = 'grip', surfaces = {}, tint = () => null, decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
 } = {}) {
   const parts = [
     ['pad', 'grip', buildPad(), 0.18],
@@ -290,24 +314,27 @@ export function buildNekomataParts({
     ['lower', 'polymer', buildLower(), 0.2],
     ['cover', cover, buildSilver(), 0.4],
     ['rods', 'silver', buildRods(), 0.3],
+    ['trim', 'silver', buildTrim(), 0.3],
     ['dark', 'dark', buildDark(), 0.3],
     ['fore', fore, buildFore(), 0.25],
     ['fore-trim', 'polymer', buildForeTrim(), 0.2],
     ['under', 'polymer', buildUnder(), 0.2],
+    ['pack', pack, buildPack(), 0.3],
     ['cells', cells, buildCells(), 0.3],
     ['cell-bands', 'dark', buildCellBands(), 0.3],
     ['rail', 'polymer', buildRail(), 0.2],
     ['rail-mounts', 'dark', buildRailMounts(), 0.3],
     ['barrel', 'dark', buildBarrel(), 0.3],
-    ['coils', 'silver', buildCoils(), 0.2],
+    ['coils', coils, buildCoils(), 0.2],
     ['front', 'polymer', buildFront(), 0.12],
     ['front-panel', 'dark', buildFrontPanel(), 0.2],
     ['front-screws', 'silver', buildFrontScrews(), 0.2],
     ['muzzle', 'polymer', buildMuzzle(), 0.2],
     ['muzzle-rim', 'silver', buildMuzzleRim(), 0.2],
     ['cap', cap, buildCap(), 0.2],
-    ['brass', 'brass', buildBrass(), 0.2],
+    ['accent', accent, buildAccent(), 0.2],
     ['scope', scope, buildScope(), 0.4],
+    ['eyepiece', eyepiece, buildEyepiece(), 0.4],
     ['scope-dark', 'dark', buildScopeDark(), 0.3],
     ['scope-rings', 'silver', buildScopeRings(), 0.2],
     ['lens', 'lens', buildLens(), 0.3],
@@ -316,12 +343,13 @@ export function buildNekomataParts({
     ['grip-base', 'polymer', buildGripBase(), 0.2],
     ['trigger', 'silver', buildTrigger(), 0.2],
     ['magazine', magazine, buildMagazine(), 0.25],
-    ['magazine-dark', 'dark', buildMagazineDark(), 0.2],
+    ...(ribs ? [['magazine-ribs', magazine, buildMagazineRibs(), 0.25], ['magazine-dark', 'dark', buildMagazineDark(), 0.2]] : []),
     ...extra,
   ].map(([name, surface, pieces, tile]) => ({
-    name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface },
+    name, geometry: mergeGeometries(pieces.map((g) => finish(g, tile))), material: { surface: surfaces[name] ?? surface },
   }));
   shade(parts.map((part) => part.geometry), { cell: 0.014, distance: 0.14, strength: 1.5 });
+  for (const { name, geometry } of parts) applyTint(geometry, (px, py) => tint(name, px, py));
 
   parts.push({ name: 'void', geometry: finish(plug(334, BORE + 0.001, BARREL_Y), 1), material: { surface: 'void' } });
   parts.push({ name: 'decals', geometry: mergeGeometries(decals.flatMap((item) => place(sheet, ...item))).toNonIndexed(), material: { surface: 'decal' } });

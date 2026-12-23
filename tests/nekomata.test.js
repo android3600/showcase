@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { buildBreakthroughParts } from '../scripts/make-breakthrough.mjs';
+import { buildFoxhoundParts, sprayAt } from '../scripts/make-foxhound.mjs';
 import { buildNekomataParts, X, Y } from '../scripts/make-nekomata.mjs';
 import { DECALS } from '../scripts/nekomata-textures.mjs';
 
@@ -45,5 +47,30 @@ describe('쓰나미 네코마타', () => {
       triangles += geometry.getAttribute('position').count / 3;
     }
     expect(triangles).toBeLessThan(100000);
+  });
+});
+
+describe('브레이크스루', () => {
+  const variant = buildBreakthroughParts();
+
+  it('네코마타와 같은 몸체에 탄창 옆면 판만 없고, 마개에 붉은 비탈이 있다', () => {
+    const names = variant.map(({ name }) => name);
+    for (const { name } of parts) expect(names.includes(name), name).toBe(!name.startsWith('magazine-'));
+    expect(names).toContain('cap-slope');
+  });
+});
+
+describe('폭스하운드', () => {
+  it('붉은 칠이 손잡이는 다 덮고, 앞쪽 보에서는 검게 사라진다', () => {
+    const redness = (name, px, py) => { const [r, g] = sprayAt(name, px, py); return r / g; };
+    expect(redness('grip', 115, 115)).toBeGreaterThan(5);
+    expect(redness('fore', 230, 95)).toBeGreaterThan(5);
+    expect(redness('fore', 338, 95)).toBeLessThan(1.5);
+    expect(sprayAt('scope', 170, 65)).toBeNull();
+  });
+
+  it('칠한 부품의 정점 색에 붉은색이 들어 있다', () => {
+    const color = buildFoxhoundParts().find(({ name }) => name === 'grip').geometry.getAttribute('color');
+    expect(color.getX(0)).toBeGreaterThan(color.getY(0) * 3);
   });
 });
