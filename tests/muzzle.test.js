@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { buildApparitionParts } from '../scripts/make-apparition.mjs';
 import { buildCatahoulaParts } from '../scripts/make-catahoula.mjs';
 import { buildChaosParts } from '../scripts/make-chaos.mjs';
+import { BARREL_Y, buildChaoParts } from '../scripts/make-chao.mjs';
 import { buildCrimeStopperParts } from '../scripts/make-crime-stopper.mjs';
 import { buildDyingNightParts } from '../scripts/make-dying-night.mjs';
 import { buildGritParts } from '../scripts/make-grit.mjs';
@@ -16,6 +17,7 @@ import { buildMajestyParts } from '../scripts/make-majesty.mjs';
 import { buildDoradaParts, buildNueParts, buildRiskitParts, buildTaxesParts } from '../scripts/make-nue.mjs';
 import { buildMalorianParts } from '../scripts/make-malorian.mjs';
 import { buildOmahaParts } from '../scripts/make-omaha.mjs';
+import { buildOgouParts } from '../scripts/make-ogou.mjs';
 import { buildPistolParts } from '../scripts/make-pistol.mjs';
 import { buildRaygunParts } from '../scripts/make-raygun.mjs';
 import { buildRookParts } from '../scripts/make-rook.mjs';
@@ -63,6 +65,8 @@ describe('총구', () => {
     ['연소', buildScorchParts, 52.5 / 80],
     ['HA-4 그리트', buildGritParts, 480 / 540],
     ['카타훌라', buildCatahoulaParts, 480 / 540],
+    ['차오', buildChaoParts, BARREL_Y],
+    ['오고우', buildOgouParts, BARREL_Y],
     ['쓰나미 카파', buildKappaParts, 95 / 900],
     ['카파 X-MOD2', buildKappaXmod2Parts, 50 / 900],
     ['크라임 스토퍼', buildCrimeStopperParts, 95 / 900],
