@@ -17,19 +17,20 @@ const BORE = 72; // 총열 중심의 높이(화소)
 export const BARREL_Y = Y(BORE);
 const BORE_RADIUS = 0.017;
 const STOCK_HALF = 0.05; // 두꺼우면 비스듬히 볼 때 둥근 구멍이 막혀 보인다
-const BODY_HALF = 0.1;
+export const BODY_HALF = 0.1;
 const LOWER_HALF = 0.092;
-const FORE_HALF = 0.09; // 덮개 위의 앞몸통
-const GUARD_HALF = 0.122; // 총열을 감싼 골 진 덮개
+export const FORE_HALF = 0.09; // 덮개 위의 앞몸통
+export const GUARD_HALF = 0.122; // 총열을 감싼 골 진 덮개
 export const GRIP_HALF = 0.082;
-const MAGAZINE_HALF = 0.068;
+export const MAGAZINE_HALF = 0.068;
 
-const { slab, screw, box, rail, ring, tube, pipe, plug, trigger } = createShapes(X, Y);
-const sides = (make) => both((side) => make(side)).flat();
+export const shapes = createShapes(X, Y);
+const { slab, screw, box, rail, ring, tube, pipe, plug, trigger } = shapes;
+export const sides = (make) => both((side) => make(side)).flat();
 /** 옆면에 얇게 덧댄 판. rise 는 면에서 튀어나온 높이 */
 export const plate = (outline, face, rise = 0.006, bevel = 0.003) => onSides((half) => slab(outline, half, bevel), face + rise);
 /** 오른쪽 절반의 단면 [z, 화소 y] 을 좌우로 펼친다 */
-const mirrored = (half) => [...half, ...half.map(([z, py]) => [-z, py]).reverse()];
+export const mirrored = (half) => [...half, ...half.map(([z, py]) => [-z, py]).reverse()];
 const circle = (px, py, radius, count = 28) =>
   Array.from({ length: count }, (_, i) => [px + radius * Math.cos((i / count) * 2 * Math.PI), py + radius * Math.sin((i / count) * 2 * Math.PI)]);
 
@@ -39,10 +40,14 @@ const buildStock = () => [
     [38, 64], [84, 64], [85.4, 62.9], [104.6, 62.9], [106, 64.6], [106, 78.6], [71.6, 78.6], [67.4, 80.6], [61, 81.2], [50.6, 86.6], [48.4, 85.4], [49, 82],
     [47.4, 81.4], [46.2, 87.6], [43.6, 98.2], [40, 100], [39, 104.2], [36, 103.6], [38, 80],
   ], STOCK_HALF, 0.012, [circle(55, 71.2, 3), circle(65.2, 71.2, 3.2), circle(75.5, 71.2, 3.2), [[42.6, 89.4], [44, 89.4], [42.4, 97.2], [40.9, 97.8]]]),
-  // 뒤쪽 구멍을 가로지르는 막대와 앞쪽에 도드라진 옆판
+  // 앞쪽에 도드라진 옆판
+  ...plate([[86.6, 65.4], [104.4, 65.4], [104.4, 77], [92, 77], [88.4, 69.6]], STOCK_HALF, 0.008),
+];
+
+/** 개머리판 뒤쪽 구멍을 가로지르는 막대 */
+const buildBar = () => [
   box(46, 70.6, 59, 71.8, 0.02, 0.004),
   ...plate(stroke([[46, 71.2], [51, 71.2]], 1), STOCK_HALF, 0.003, 0.001),
-  ...plate([[86.6, 65.4], [104.4, 65.4], [104.4, 77], [92, 77], [88.4, 69.6]], STOCK_HALF, 0.008),
 ];
 
 /** 어깨에 닿는 판 */
@@ -67,7 +72,9 @@ const buildHinge = () => [
 const buildBody = () => [
   rail(mirrored([[0.05, 57.4], [0.064, 57.8], [BODY_HALF, 62.6], [BODY_HALF, 77]]), 156, 214, 0.008),
   slab([[139.4, 68], [141.2, 66.4], [145.4, 61], [150, 59.4], [157, 58], [160, 58], [160, 77.4], [139.4, 77.4]], BODY_HALF - 0.006, 0.02),
-  // 덮개 위로 총구까지 이어지는 앞몸통
+];
+/** 덮개 위로 총구까지 이어지는 앞몸통 */
+const buildFrontBody = () => [
   rail(mirrored([[0.045, 60], [0.058, 60.3], [FORE_HALF, 63.4], [FORE_HALF, 71]]), 212, 274, 0.006),
   slab([[270, 61], [274.6, 60], [284, 60], [290, 62.4], [296.6, 65.6], [298.6, 67.4], [298.6, 76.4], [290, 76.4], [282, 72], [270, 71]], FORE_HALF - 0.002, 0.02),
   tube([[290, 0], [290, 0.052], [299, 0.052], [299.6, 0.046], [300.4, 0.046], [301, 0.058], [303, 0.058], [303.6, 0.05], [303.6, 0]], BARREL_Y),
@@ -97,7 +104,6 @@ const buildGrip = () => [slab(GRIP, GRIP_HALF, 0.026)];
 const buildDark = () => [
   // 노리쇠가 지나는 길
   ...plate([[158, 69.8], [213.4, 69.8], [213.4, 76], [158, 76]], BODY_HALF, 0.0015, 0.0005),
-  ...plate(rect(222, 64.2, 272, 65), FORE_HALF, 0.0015, 0.0005),
   ...plate(rect(209.4, 64.2, 214, 65), BODY_HALF, 0.0015, 0.0005),
   ...plate(rect(191, 80.6, 200, 81.6), BODY_HALF, 0.0015, 0.0005),
   // 탄창 자리 뒤의 큰 멈치
@@ -106,7 +112,10 @@ const buildDark = () => [
   ...sides((side) => [188.4, 196].map((px, i) => screw(px, 61.4, side * (BODY_HALF - 0.012), i ? 0.02 : 0.012))),
   // 방아쇠가 드나드는 자리
   slab([[149.4, 79], [158, 79], [157, 81.6], [152.6, 82.6]], 0.046, 0.003),
-  // 뒤쪽 위에 얹힌 막대
+];
+/** 위에 얹힌 막대와 앞쪽의 어두운 틈 */
+const buildFrontDark = () => [
+  ...plate(rect(222, 64.2, 272, 65), FORE_HALF, 0.0015, 0.0005),
   box(157, 54.4, 184.8, 58.4, 0.036, 0.008),
   box(184, 55.2, 204.4, 58, 0.03, 0.006),
   box(222, 56.8, 291, 61, 0.044, 0.008),
@@ -117,34 +126,39 @@ const buildDark = () => [
 const buildCover = () => [
   rail(mirrored([[0.054, 56.9], [0.068, 57.3], [0.104, 61.6], [0.096, 61.8]]), 164, 187, 0.003),
   rail(mirrored([[0.05, 56], [0.066, 56.3], [0.108, 61.2], [0.098, 61.6]]), 186, 214, 0.003),
-  rail(mirrored([[0.05, 57.6], [0.06, 57.9], [0.094, 61.4], [0.086, 61.6]]), 213, 223, 0.003),
 ];
+const buildCoverTip = () => [rail(mirrored([[0.05, 57.6], [0.06, 57.9], [0.094, 61.4], [0.086, 61.6]]), 213, 223, 0.003)];
 
 /** 밝은 강철: 노리쇠 줄, 받침쇠, 나사 */
 const buildSteel = () => [
   ...sides((side) => [
     tube([[181, 0], [181.4, 0.012], [206.4, 0.012], [206.8, 0]], Y(70.6), side * (BODY_HALF - 0.004)),
     ...[72.8, 74.6].map((py) => tube([[181, 0], [181, 0.007], [206, 0.007], [206, 0]], Y(py), side * (BODY_HALF - 0.002))),
-    screw(212, 79.8, side * 0.086, 0.017), screw(251.6, 66.6, side * (FORE_HALF - 0.004), 0.012),
-    screw(172, 131.8, side * MAGAZINE_HALF, 0.012), screw(143.6, 85, side * 0.076, 0.012),
-    // 윗막대를 문 받침쇠
-    ...[231.6, 271.6].map((px) => slab([[px - 1.8, 61], [px - 1.2, 57.4], [px + 1.2, 57.4], [px + 1.8, 61]], 0.008, 0.003, [circle(px, 58.6, 0.55, 12)]).translate(0, 0, side * 0.052)),
+    screw(212, 79.8, side * 0.086, 0.017),
+    screw(143.6, 85, side * 0.076, 0.012),
   ]),
   ...plate(rect(159, 72.8, 179, 74.4), BODY_HALF, 0.008),
   ...plate(rect(152.4, 68.6, 213, 69.5), BODY_HALF, 0.008),
   ...plate(rect(156.6, 64.2, 162.4, 65.8), BODY_HALF, 0.004),
   ...plate(rect(201.8, 75.8, 206, 76.8), BODY_HALF, 0.004),
   ...plate(rect(190.8, 86.9, 206, 88.2), BODY_HALF, 0.005),
+];
+const buildFrontSteel = () => [
+  ...sides((side) => [
+    screw(251.6, 66.6, side * (FORE_HALF - 0.004), 0.012),
+    // 윗막대를 문 받침쇠
+    ...[231.6, 271.6].map((px) => slab([[px - 1.8, 61], [px - 1.2, 57.4], [px + 1.2, 57.4], [px + 1.8, 61]], 0.008, 0.003, [circle(px, 58.6, 0.55, 12)]).translate(0, 0, side * 0.052)),
+  ]),
   ...plate(rect(290.6, 66.2, 296.6, 67.8), FORE_HALF - 0.004, 0.006),
 ];
 
-/** 닳아서 밝아진 모서리와 총열 */
+/** 닳아서 밝아진 모서리 */
 const buildWorn = () => [
   ...plate(stroke([[88.6, 69.4], [92.2, 76.6], [103.4, 76.6]], 0.7), STOCK_HALF + 0.008, 0.002, 0.001),
   ...plate(rect(176.4, 98.2, 184, 99.4), LOWER_HALF, 0.005, 0.002),
   ...plate(stroke([[170.4, 94], [174, 92.8], [179, 91.8]], 0.8), LOWER_HALF, 0.008, 0.002),
-  tube([[300, 0], [300, 0.028], [331, 0.028], [331, 0]], BARREL_Y),
 ];
+const buildBarrel = () => [tube([[300, 0], [300, 0.028], [331, 0.028], [331, 0]], BARREL_Y)];
 
 /** 소염기: 고리 두 줄과 앞으로 갈수록 가늘어지는 통 */
 const buildMuzzle = () => [
@@ -153,9 +167,9 @@ const buildMuzzle = () => [
 ];
 
 /** 앞쪽 둥근 축. 몸통 위로 반쯤 솟아 있다 */
-const buildPivot = () => sides((side) => [screw(279.4, 61.6, side * (FORE_HALF + 0.002), 0.03)]);
-const buildPivotRing = () => sides((side) => [ring(279.4, 61.6, side * (FORE_HALF + 0.006), 0.036, 0.006)])
-  .concat([new THREE.CylinderGeometry(0.036, 0.036, 2 * FORE_HALF, 32).rotateX(Math.PI / 2).translate(X(279.4), Y(61.6), 0)]);
+export const buildPivot = (px, py) => sides((side) => [screw(px, py, side * (FORE_HALF + 0.002), 0.03)]);
+export const buildPivotRing = (px, py) => sides((side) => [ring(px, py, side * (FORE_HALF + 0.006), 0.036, 0.006)])
+  .concat([new THREE.CylinderGeometry(0.036, 0.036, 2 * FORE_HALF, 32).rotateX(Math.PI / 2).translate(X(px), Y(py), 0)]);
 
 /** 덮개의 윗선과 아랫선. 앞은 비스듬히 깎여 있다 */
 const guardTop = (px) => (px < 275 ? 68.8 : 68.8 + (px - 275) * 0.42);
@@ -208,10 +222,12 @@ function drape(sheet, name, [left, top, right, bottom], depth) {
 }
 
 /** 앞뒤로 마주 선 고리 모양 가늠자 */
-const buildSights = () => [
+const buildRearSight = () => [
   slab([[140, 51.4], [141, 50.6], [145, 50.8], [150.4, 52.2], [154, 54.4], [156.6, 57.6], [155, 59.6], [146, 59.4], [142.4, 58.6], [140.4, 56.6]], 0.026, 0.006,
     [[[142.2, 52.8], [148.4, 53.6], [149.4, 54.6], [149, 57.2], [144, 57.2], [142.4, 55.6]]]),
   slab([[143.4, 63.6], [145.6, 58.6], [156, 57], [157, 60], [152, 62.6]], 0.056, 0.01),
+];
+const buildFrontSight = () => [
   slab([[299, 51.2], [298.2, 50.6], [295, 50.8], [288.6, 53], [282.4, 55.6], [282, 60.6], [286.6, 61.4], [289, 58.9], [295.4, 58.6], [298.4, 56.4]], 0.026, 0.006,
     [[[290.4, 53.8], [293, 53.4], [294.4, 56], [293.8, 57.2], [290.4, 57.2]]]),
 ];
@@ -226,18 +242,42 @@ const buildMagazine = () => [
   ...plate(stroke([[171.6, 97.4], [152.6, 130.4]], 1.7), MAGAZINE_HALF, 0.009),
   ...plate(stroke([[175.6, 98.8], [159.4, 128]], 1.2), MAGAZINE_HALF, 0.009),
 ];
-const buildMagazineBase = () => [
+export const buildMagazineBase = () => [
   slab([[150.4, 131.6], [152.6, 131], [170, 135.4], [168, 137.4], [165, 140.6], [163.6, 141.2], [150.4, 141.2], [149.2, 139.4], [149, 137.6], [148, 136.4], [148.2, 135]], MAGAZINE_HALF + 0.012, 0.005,
     [[[151.2, 137.4], [163.6, 137.4], [161.6, 139.9], [151.4, 139.9]]]),
 ];
 /** 탄창의 가로 살과 밝은 틈 */
 const buildMagazineWorn = () => [
+  ...sides((side) => [screw(172, 131.8, side * MAGAZINE_HALF, 0.012)]),
   ...[[[168.8, 105.4], [172.2, 106.8]], [[174, 107.2], [180.2, 110.8]], [[162.8, 116], [167, 117.8]], [[168, 118.4], [174.2, 122]], [[156.6, 127], [163.4, 130.4]]]
     .flatMap((line) => plate(stroke(line, 0.9), MAGAZINE_HALF, 0.013)),
   ...plate(stroke([[193, 95.4], [188.6, 104]], 1.1), MAGAZINE_HALF, 0.004, 0.002),
 ];
 
 const buildTrigger = () => [trigger([[154.8, 79.6, 4.2], [154.4, 83, 3.8], [155, 86.4, 3], [156.2, 89.4, 1.8]], 0.034, [30, 20])];
+
+/** 앞부분: 골 진 덮개, 긴 총열, 세운 가늠자. 다른 앞부분을 다는 변형은 같은 모양의 묶음을 넘긴다 */
+const buildFront = ({ body, handguard, sights, steel, worn, dark }) => ({
+  bore: { px: 343.2, radius: BORE_RADIUS },
+  parts: [
+    ['front-body', body, buildFrontBody(), 0.7],
+    ['front-dark', dark, buildFrontDark(), 0.6],
+    ['front-steel', steel, buildFrontSteel(), 0.5],
+    ['barrel', worn, buildBarrel(), 0.5],
+    ['muzzle', dark, buildMuzzle(), 0.4],
+    ['pivot', dark, buildPivot(279.4, 61.6), 0.4],
+    ['pivot-ring', steel, buildPivotRing(279.4, 61.6), 0.4],
+    ['handguard', handguard, buildHandguard(), 0.25],
+    ['guard-screws', worn, buildGuardScrews(), 0.3],
+    ['sights', sights, [...buildRearSight(), ...buildFrontSight()], 0.5],
+  ],
+});
+/** 탄창 묶음 */
+const buildMagazineParts = ({ magazine, base, worn }) => [
+  ['magazine', magazine, buildMagazine(), 0.7],
+  ['magazine-base', base, buildMagazineBase(), 0.7],
+  ['magazine-worn', worn, buildMagazineWorn(), 0.4],
+];
 
 const DEFAULT_DECALS = [
   ['label', [168.4, 63.7, 188, 67.3], () => BODY_HALF + 0.003],
@@ -265,18 +305,26 @@ export const GUARD_ART = [[219, 69.3, 278, 83], guardSide];
  * @param {string} [options.steel] 밝은 강철
  * @param {string} [options.worn] 닳은 모서리와 총열
  * @param {string} [options.cover] 윗모서리의 강철 덮개
+ * @param {string} [options.coverTip] 그 덮개의 앞 끝
+ * @param {string} [options.bar] 개머리판 구멍을 가로지르는 막대
  * @param {string} [options.dark] 홈과 소염기
  * @param {[string, number[], (px: number, py: number) => number][]} [options.decals] 옆면 그림 [이름, 화소 범위, 튀어나온 정도]
  * @param {Record<string, number[]>} [options.sheet] 그림 모음의 자리표
+ * @param {(surfaces: object) => { bore: { px: number, radius: number }, parts: [string, string, THREE.BufferGeometry[], number][] }} [options.front] 앞부분과 가늠자. bore 는 총구 속을 막는 자리
+ * @param {(surfaces: object) => [string, string, THREE.BufferGeometry[], number][]} [options.magazineParts] 탄창
  * @param {[string, string, THREE.BufferGeometry[], number][]} [options.extra] 덧붙일 부품 [이름, 표면, 도형, 질감 크기]
  * @returns {{ name: string, geometry: THREE.BufferGeometry, material: { surface: string } }[]}
  */
 export function buildCopperheadParts({
   body = 'body', lower = body, stock = 'stock', butt = 'rubber', hinge = 'stock', tang = 'polymer', grip = 'polymer', handguard = 'rubber', sights = 'polymer',
-  magazine = 'magazine', base = magazine, steel = 'steel', worn = 'worn', cover = worn, dark = 'dark', decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
+  magazine = 'magazine', base = magazine, steel = 'steel', worn = 'worn', cover = worn, coverTip = cover, bar = stock, dark = 'dark', decals = DEFAULT_DECALS, sheet = DECALS, extra = [],
+  front: makeFront = buildFront, magazineParts = buildMagazineParts,
 } = {}) {
+  const surfaces = { body, handguard, sights, magazine, base, steel, worn, dark };
+  const front = makeFront(surfaces);
   const parts = [
     ['stock', stock, buildStock(), 0.7],
+    ['stock-bar', bar, buildBar(), 0.5],
     ['butt', butt, buildButt(), 0.25],
     ['hinge', hinge, buildHinge(), 0.7],
     ['body', body, buildBody(), 0.7],
@@ -285,17 +333,11 @@ export function buildCopperheadParts({
     ['grip', grip, buildGrip(), 0.5],
     ['dark', dark, buildDark(), 0.6],
     ['cover', cover, buildCover(), 0.7],
+    ['cover-tip', coverTip, buildCoverTip(), 0.7],
     ['steel', steel, buildSteel(), 0.5],
     ['worn', worn, buildWorn(), 0.5],
-    ['muzzle', dark, buildMuzzle(), 0.4],
-    ['pivot', dark, buildPivot(), 0.4],
-    ['pivot-ring', steel, buildPivotRing(), 0.4],
-    ['handguard', handguard, buildHandguard(), 0.25],
-    ['guard-screws', worn, buildGuardScrews(), 0.3],
-    ['sights', sights, buildSights(), 0.5],
-    ['magazine', magazine, buildMagazine(), 0.7],
-    ['magazine-base', base, buildMagazineBase(), 0.7],
-    ['magazine-worn', worn, buildMagazineWorn(), 0.4],
+    ...front.parts,
+    ...magazineParts(surfaces),
     ['trigger', worn, buildTrigger(), 0.4],
     ...extra,
   ].map(([name, surface, pieces, tile]) => ({
@@ -303,7 +345,7 @@ export function buildCopperheadParts({
   }));
   shade(parts.map((part) => part.geometry), { cell: 0.014, distance: 0.18, strength: 1.7 });
 
-  parts.push({ name: 'void', geometry: finish(plug(343.2, BORE_RADIUS + 0.001, BARREL_Y), 1), material: { surface: 'void' } });
+  parts.push({ name: 'void', geometry: finish(plug(front.bore.px, front.bore.radius + 0.001, BARREL_Y), 1), material: { surface: 'void' } });
   parts.push({
     name: 'decals', geometry: mergeGeometries(decals.flatMap((item) => drape(sheet, ...item))).toNonIndexed(), material: { surface: 'decal' },
   });
