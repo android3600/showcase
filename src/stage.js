@@ -128,6 +128,9 @@ export function createStage(canvas, tier) {
   pool.position.y = -0.002;
   pool.renderOrder = -1; // 그림자보다 먼저 그린다
 
+  // 모델과 조명은 움직이지 않고 카메라만 돌기 때문에, 그림자는 모델을 바꿀 때 한 번만 만든다
+  renderer.shadowMap.autoUpdate = false;
+
   const atmosphere = createAtmosphere(quality.dust);
 
   scene.add(atmosphere.group, key, key.target, rim, rim.target, warmRim, warmRim.target, pool, floor);
@@ -157,11 +160,14 @@ export function createStage(canvas, tier) {
     shadow: floor.material.opacity,
   };
   let lights = SETTLED;
+  let boost = 1; // 어두운 모델을 더 밝게 비추는 배율
+  let resolution = 1; // 느린 기기에서 낮추는 해상도 배율
+  let inset = 0;
   function applyLights({ edge, main, beam }) {
     rim.intensity = full.rim * edge;
     warmRim.intensity = full.warmRim * edge;
-    key.intensity = full.key * main;
-    scene.environmentIntensity = full.environment * (0.03 * edge + 0.97 * main);
+    key.intensity = full.key * main * boost;
+    scene.environmentIntensity = full.environment * (0.03 * edge + 0.97 * main) * boost;
     pool.material.opacity = full.pool * beam;
     floor.material.opacity = full.shadow * main;
     atmosphere.setLevel(beam);
@@ -183,6 +189,19 @@ export function createStage(canvas, tier) {
         }
       });
       scene.add(group);
+      renderer.shadowMap.needsUpdate = true;
+    },
+
+    /** 배경은 그대로 두고 모델에 닿는 빛만 바꾼다. 검은 모델이 배경에 묻히지 않게 할 때 쓴다 */
+    setLight(value) {
+      boost = value;
+      applyLights(lights);
+    },
+
+    /** 화면 해상도를 배율만큼 낮춘다 (1 이 원래 화질) */
+    setResolution(scale) {
+      resolution = scale;
+      this.resize(inset);
     },
 
     setExposure(value) {
@@ -215,11 +234,12 @@ export function createStage(canvas, tier) {
       });
     },
 
-    /** @param {number} [inset] 설명이 차지해 모델이 비켜야 하는 오른쪽 폭 */
-    resize(inset = 0) {
+    /** @param {number} [newInset] 설명이 차지해 모델이 비켜야 하는 오른쪽 폭 */
+    resize(newInset = 0) {
+      inset = newInset;
       const width = window.innerWidth;
       const height = window.innerHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality.pixelRatio));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality.pixelRatio) * resolution);
       composer.setSize(width, height, false);
       camera.aspect = width / height;
       // 남은 공간의 가운데에 모델이 오도록 화면을 옆으로 민다
