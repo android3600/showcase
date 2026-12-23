@@ -36,7 +36,8 @@ export function showInfo(entry) {
   openInfo(false);
   info.scrollTop = 0;
   infoToggle.hidden = !description && specs.length === 0;
-  info.querySelector('h2').textContent = entry.name;
+  // 'M-10AF' 같은 이름이 붙임표에서 갈라지지 않게 줄 바꿈을 막는 문자를 붙인다
+  info.querySelector('h2').textContent = entry.name.replaceAll('-', '-\u2060');
 
   const fill = (selector, text) => {
     const element = info.querySelector(selector);
