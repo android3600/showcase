@@ -329,7 +329,7 @@ body::before {
 #gallery header {
   display: grid;
   grid-template-columns: auto 1fr minmax(140px, 220px);
-  gap: 16px 48px;
+  gap: 4px 48px;
   align-items: baseline;
   padding: 32px var(--side) 24px;
 }
@@ -344,14 +344,16 @@ body::before {
   color: #fff;
 }
 
-#gallery .games {
+#gallery .games,
+#gallery .categories {
   display: flex;
   gap: 28px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-#gallery .games button {
+#gallery .games button,
+#gallery .categories button {
   flex: none;
   height: 44px;
   padding: 0;
@@ -365,22 +367,42 @@ body::before {
   transition: color 0.2s;
 }
 
-#gallery .games span {
+#gallery .games span,
+#gallery .categories span {
   margin-left: 6px;
   font-size: 13px;
   color: #969eac;
 }
 
 #gallery .games button:hover,
-#gallery .games button[aria-pressed='true'] {
+#gallery .categories button:hover,
+#gallery .games button[aria-pressed='true'],
+#gallery .categories button[aria-pressed='true'] {
   color: #fff;
 }
 
-#gallery .games button[aria-pressed='true'] {
+#gallery .games button[aria-pressed='true'],
+#gallery .categories button[aria-pressed='true'] {
   border-color: #fff;
 }
 
+/* 분류는 게임 아래에 한 단계 작게 둔다 */
+#gallery .categories {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  gap: 22px;
+}
+
+#gallery .categories[hidden] {
+  display: none;
+}
+
+#gallery .categories button {
+  font-size: 14px;
+}
+
 #gallery input {
+  grid-row: 1;
   grid-column: 3;
   width: 100%;
   height: 44px;
@@ -429,7 +451,7 @@ body::before {
 
 /* 한 줄뿐이면 선반이 화면을 채운다 */
 #gallery .few {
-  --niche: max(300px, calc(100dvh - 116px - var(--plate)));
+  --niche: max(300px, calc(100dvh - 160px - var(--plate)));
 }
 
 #gallery .shelves a {
@@ -636,6 +658,11 @@ body::before {
     grid-row: 2;
     grid-column: 1 / -1;
     gap: 24px;
+  }
+
+  #gallery .categories {
+    grid-row: 3;
+    grid-column: 1 / -1;
   }
 
   #gallery strong {

@@ -181,6 +181,7 @@ npm run dev
     "light": 1,
     "material": { "metalness": 1, "roughness": 0.4, "envIntensity": 1 },
     "game": "게임 이름",
+    "category": "총기",
     "accent": "#d8a24a",
     "description": "긴 설명. 줄을 바꾸려면 \n 을 넣습니다.",
     "specs": { "재질": "강철", "제작": "직접 제작" }
@@ -194,6 +195,7 @@ npm run dev
 - `material`: 금속성, 거칠기, 환경 조명 세기를 강제로 지정합니다. AI 로 만든 모델의 반사가 밋밋할 때 씁니다.
 - `accent`: 이 모델을 비추는 조명과 글자의 강조색
 - `game`, `description`, `specs`: 모델 옆에 보이는 설명입니다. `game` 은 목록에서 게임별로 묶을 때도 씁니다. `specs` 의 항목 이름은 자유롭게 정합니다. 셋 다 없으면 설명 칸이 나오지 않습니다.
+- `category`: 목록에서 나눠 볼 분류입니다. `총기` 또는 `근접무기` 로 적습니다. 목록의 단추와 개수는 적힌 값에 맞춰 저절로 생깁니다.
 
 ## 최초 배포 설정
 

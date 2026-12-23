@@ -109,12 +109,13 @@ export function startCalibration({ stage, controls, getCurrent, replace }) {
   /** config.json 에 붙여 넣을 조각. 재질 보정 값과 설명이 있으면 그대로 남긴다 */
   function showSnippet(entry) {
     for (const { key } of FIELDS) outputs[key].textContent = inputs[key].value;
-    const { id, name, rotation, float, exposure, light, material, info, accent } = entry;
+    const { id, name, rotation, float, exposure, light, material, info, category, accent } = entry;
     const value = { name, rotation, float, exposure, accent };
     if (light !== 1) value.light = light;
     if (Object.keys(material).length > 0) value.material = material;
+    if (info?.game) value.game = info.game;
+    if (category) value.category = category;
     if (info) {
-      if (info.game) value.game = info.game;
       if (info.description) value.description = info.description;
       if (info.specs.length > 0) value.specs = Object.fromEntries(info.specs);
     }
