@@ -57,6 +57,8 @@
     "make:metel": "node scripts/make-metel.mjs",
     "make:taigan": "node scripts/make-taigan.mjs",
     "make:bald-eagle": "node scripts/make-bald-eagle.mjs",
+    "make:quasar": "node scripts/make-quasar.mjs",
+    "make:gris-gris": "node scripts/make-gris-gris.mjs",
     "make:burya": "node scripts/make-burya.mjs",
     "make:hammer": "node scripts/make-comrades-hammer.mjs",
     "make:laika": "node scripts/make-laika.mjs",
