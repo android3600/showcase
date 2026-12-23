@@ -83,6 +83,7 @@
     "make:ajax": "node scripts/make-ajax.mjs",
     "make:moron-labe": "node scripts/make-moron-labe.mjs",
     "make:pit-bull": "node scripts/make-pit-bull.mjs",
+    "make:hypercritical": "node scripts/make-hypercritical.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
