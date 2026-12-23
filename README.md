@@ -39,6 +39,11 @@ npm run dev
 | `npm run make:riskit` | 리스크잇 모델 다시 만들기 (누에 몸체에 매끈한 초록 슬라이드와 손잡이) |
 | `npm run make:tamayura` | 타마유라 모델 다시 만들기 |
 | `npm run make:malorian` | 말로리안 암즈 3516 모델 다시 만들기 |
+| `npm run make:overture` | 말로리안 오버추어 모델 다시 만들기 (리볼버 몸체) |
+| `npm run make:crash` | 크래시 모델 다시 만들기 (오버추어와 같은 모양, 이빨 무늬와 잿빛 손잡이) |
+| `npm run make:archangel` | 아크엔젤 모델 다시 만들기 (오버추어와 같은 모양, 덩굴무늬와 붉은 손잡이) |
+| `npm run make:amnesty` | 앰네스티 모델 다시 만들기 (아크엔젤과 같은 모양, 나무 손잡이와 금빛 덮개) |
+| `npm run make:rosco` | 로스코 모델 다시 만들기 (오버추어와 같은 모양, 검은 칠과 국방색 손잡이) |
 | `npm run make:apparition` | 애퍼리션 모델 다시 만들기 (켄신 계열 몸체) |
 | `npm run make:chaos` | 카오스 모델 다시 만들기 |
 | `npm run make:omaha` | 오마하 모델 다시 만들기 |
@@ -59,6 +64,9 @@ npm run dev
 | `npm run make:kappa` | 쓰나미 카파 모델 다시 만들기 |
 | `npm run make:kappa-xmod2` | 카파 X-MOD2 모델 다시 만들기 (카파 몸체에 큰 총구 덮개, 주황색 등판) |
 | `npm run make:crime-stopper` | 크라임 스토퍼 모델 다시 만들기 (카파와 같은 모양, 붉은 덮개와 검은 등판) |
+| `npm run make:metel` | 테크트로니카 메텔 모델 다시 만들기 |
+| `npm run make:taigan` | 타이간 모델 다시 만들기 (메텔과 같은 모양, 주황 칠) |
+| `npm run make:bald-eagle` | 대머리 독수리 모델 다시 만들기 (메텔과 같은 모양, 모래색 손잡이) |
 | `npm run make:burya` | RT-46 부르야 모델 다시 만들기 |
 | `npm run make:hammer` | 동무의 망치 모델 다시 만들기 (부르야와 같은 모양, 붉은 쇠와 얼룩진 칠) |
 | `npm run make:laika` | 라이카 모델 다시 만들기 (부르야와 같은 모양, 주황 칠) |
@@ -150,6 +158,11 @@ npm run dev
 | `riskit.glb` | 직접 제작 (`scripts/make-riskit.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `tamayura.glb` | 직접 제작 (`scripts/make-tamayura.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
 | `malorian-3516.glb` | 직접 제작 (`scripts/make-malorian.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
+| `overture.glb` | 직접 제작 (`scripts/make-overture.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `crash.glb` | 직접 제작 (`scripts/make-crash.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 이빨 무늬도 직접 그림 |
+| `archangel.glb` | 직접 제작 (`scripts/make-archangel.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 덩굴무늬도 직접 그림 |
+| `amnesty.glb` | 직접 제작 (`scripts/make-amnesty.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 덩굴무늬도 직접 그림 |
+| `rosco.glb` | 직접 제작 (`scripts/make-rosco.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `apparition.glb` | 직접 제작 (`scripts/make-apparition.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 아라사카 문양도 직접 그림 |
 | `chaos.glb` | 직접 제작 (`scripts/make-chaos.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 갱단 표식도 직접 그림 |
 | `omaha.glb` | 직접 제작 (`scripts/make-omaha.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음 |
@@ -170,6 +183,9 @@ npm run dev
 | `kappa.glb` | 직접 제작 (`scripts/make-kappa.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
 | `kappa-xmod2.glb` | 직접 제작 (`scripts/make-kappa-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
 | `crime-stopper.glb` | 직접 제작 (`scripts/make-crime-stopper.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식과 글씨도 직접 그림 |
+| `metel.glb` | 직접 제작 (`scripts/make-metel.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `taigan.glb` | 직접 제작 (`scripts/make-taigan.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `bald-eagle.glb` | 직접 제작 (`scripts/make-bald-eagle.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `burya.glb` | 직접 제작 (`scripts/make-burya.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `comrades-hammer.glb` | 직접 제작 (`scripts/make-comrades-hammer.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `laika.glb` | 직접 제작 (`scripts/make-laika.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
