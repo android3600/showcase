@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { both, createShapes, finish, shade, writeModel } from './model-tools.mjs';
 import { DECALS as DORADA_DECALS } from './dorada-textures.mjs';
 import { buildNueTextures, DECALS } from './nue-textures.mjs';
+import { DECALS as RISKIT_DECALS } from './riskit-textures.mjs';
 
 // 크게 키운 그림에서 잰 위치를 그대로 쓰고, 376화소를 길이 1 로 본다. 총구가 +X, 위가 +Y
 const SCALE = 376;
@@ -138,14 +139,17 @@ const buildPanel = () => [
     [102, 686], [108, 660], [176, 432]], GRIP_HALF + 0.007, 0.03),
 ];
 
-/** 공이치기와 방아쇠, 가늠자와 가늠쇠, 핀 */
+const buildTrigger = () => [
+  slab([[520, 346], [583, 346], [575, 392], [562, 430], [557, 484], [543, 459], [530, 447], [514, 446], [514, 421], [528, 404], [524, 384], [516, 364]],
+    0.045, 0.012),
+];
+
+/** 공이치기, 가늠자와 가늠쇠, 핀 */
 function buildDark() {
   const hammer = [[122, 196], [106, 188], [92, 172], [76, 174], [60, 201], [34, 210], [27, 230], [40, 247], [62, 240], [90, 246], [130, 240]];
   const eye = Array.from({ length: 12 }, (_, i) => [47 + 8 * Math.cos((i * Math.PI) / 6), 226 + 8 * Math.sin((i * Math.PI) / 6)]);
   return [
     slab(hammer, 0.055, 0.012, [eye]),
-    slab([[520, 346], [583, 346], [575, 392], [562, 430], [557, 484], [543, 459], [530, 447], [514, 446], [514, 421], [528, 404], [524, 384], [516, 364]],
-      0.045, 0.012),
     // 가늠자: 바닥 위에 기둥 두 개
     box(250, 58, 356, 72, 0.12, 0.006),
     ...both((side) => moved(slab([[256, 62], [262, 39], [284, 31], [346, 48], [352, 62]], 0.038, 0.008), side * 0.07)),
@@ -165,21 +169,33 @@ const buildSeat = () => [
   slab([[172, 246], [206, 186], [236, 156], [266, 154], [312, 173], [346, 201], [392, 212], [399, 246]], SLIDE_HALF + 0.006, 0.006),
 ];
 
-/** 몸체 색의 작은 나사와 단추, 테두리 */
+/** 덮개 색의 작은 나사와 단추, 테두리 */
 function buildFittings() {
   const capsule = [[346, 410], [360, 405], [424, 427], [436, 441], [430, 462], [416, 466], [352, 441], [340, 426]];
-  const slot = [[140, 766], [152, 760], [234, 797], [246, 815], [238, 826], [200, 823], [146, 797]];
   return [
     slab(capsule, GRIP_HALF + 0.022, 0.012),
-    slab(slot, GRIP_HALF + 0.022, 0.012),
     ...both((side) => screw(323, 320, side * (GRIP_HALF + 0.012), 0.048)),
     ...both((side) => ring(790, 312, side * (FRAME_HALF + 0.004), 0.05, 0.008)),
     ...both((side) => bead([[340, 408], [360, 400], [428, 423], [442, 441], [434, 466], [414, 471], [350, 446], [335, 426], [340, 408]],
       side * (GRIP_HALF + 0.012), 0.01)),
-    ...both((side) => bead([[136, 764], [152, 754], [237, 792], [252, 815], [240, 832], [198, 829], [142, 802], [136, 764]],
-      side * (GRIP_HALF + 0.016), 0.009)),
   ];
 }
+
+/** 손잡이 바닥의 단추 */
+const buildSlot = () => [
+  slab([[140, 766], [152, 760], [234, 797], [246, 815], [238, 826], [200, 823], [146, 797]], GRIP_HALF + 0.022, 0.012),
+  ...both((side) => bead([[136, 764], [152, 754], [237, 792], [252, 815], [240, 832], [198, 829], [142, 802], [136, 764]],
+    side * (GRIP_HALF + 0.016), 0.009)),
+];
+
+/** 몸체 뒤쪽을 덮는 꼬리 */
+const buildTail = () => [
+  slab([[74, 284], [83, 257], [100, 251], [186, 251], [206, 272], [246, 274], [262, 330], [172, 380], [170, 334],
+    [144, 316], [84, 305]], FRAME_HALF + 0.004, 0.022),
+];
+
+/** 손잡이 앞면을 따라 내려오는 띠 */
+const buildStrap = () => [slab([[424, 400], [452, 400], [450, 474], [424, 508], [340, 768], [312, 768]], 0.13, 0.02)];
 
 /** 안전장치 손잡이와 방아쇠 앞의 멈춤쇠, 울의 핀 */
 const buildLever = () => [
@@ -198,12 +214,14 @@ const NUE = { decals: [['maker', 0.83, 0.1297, 598, 180, SLIDE_HALF + 0.002]] };
  * @param {string} [options.top] 슬라이드 윗면을 칠할 표면 이름
  * @param {string} [options.slide] 슬라이드 옆면
  * @param {string} [options.ribs] 슬라이드 옆면의 세로 홈
+ * @param {THREE.BufferGeometry[]} [options.flank] 세로 홈 자리를 대신할 도형
  * @param {string} [options.seat] 안전장치가 앉은 자리
  * @param {string} [options.frame] 몸체
  * @param {string} [options.shell] 손잡이 위쪽 덮개와 방아쇠울, 작은 나사와 단추
- * @param {string} [options.gripBody] 손잡이 뼈대
+ * @param {string} [options.gripBody] 손잡이 뼈대와 바닥 단추
  * @param {string} [options.grip] 손잡이 판
- * @param {string} [options.accent] 공이치기, 방아쇠, 가늠자
+ * @param {string} [options.accent] 공이치기, 가늠자
+ * @param {string} [options.trigger] 방아쇠
  * @param {string} [options.lever] 안전장치 손잡이
  * @param {string} [options.chamber] 약실
  * @param {number} [options.boreEnd] 총구 구멍이 끝나는 화소 x
@@ -214,7 +232,7 @@ const NUE = { decals: [['maker', 0.83, 0.1297, 598, 180, SLIDE_HALF + 0.002]] };
  */
 export function buildNueParts({
   decals, top = 'silver', slide = 'slide', frame = 'frame', shell = frame, gripBody = shell, grip = 'grip', accent = 'dark', lever = 'silver',
-  chamber = top, ribs = slide, seat = accent, boreEnd = 1244, sheet = DECALS, extra = [],
+  chamber = top, ribs = slide, flank = [buildRibs()], seat = accent, trigger = accent, boreEnd = 1244, sheet = DECALS, extra = [],
 } = NUE) {
   const parts = [
     ['frame', frame, buildFrame(), 1],
@@ -222,12 +240,14 @@ export function buildNueParts({
     ['rail', 'rail', buildRail(), 0.5],
     ['top', top, buildTop(), 1],
     ['slide', slide, buildSlide(), 1],
-    ['ribs', ribs, [buildRibs()], 1],
+    ['ribs', ribs, flank, 1],
     ['seat', seat, buildSeat(), 1],
     ['chamber', chamber, [box(512, 74, 734, 150, SLIDE_HALF - 0.03, 0.03)], 1],
     ['grip', gripBody, buildGrip(), 1],
     ['panel', grip, buildPanel(), 0.6],
     ['dark', accent, buildDark(), 0.4],
+    ['trigger', trigger, buildTrigger(), 0.4],
+    ['slot', gripBody, buildSlot(), 0.5],
     ['fittings', shell, buildFittings(), 0.5],
     ['lever', lever, buildLever(), 0.5],
     ...extra,
@@ -254,12 +274,49 @@ export const buildTaxesParts = () => buildNueParts({
   chamber: 'silver',
   decals: NUE.decals,
   extra: [
-    // 몸체 뒤쪽을 덮는 회색 꼬리
-    ['tail', 'shell', [slab([[74, 284], [83, 257], [100, 251], [186, 251], [206, 272], [246, 274], [262, 330], [172, 380], [170, 334],
-      [144, 316], [84, 305]], FRAME_HALF + 0.004, 0.022)], 1],
-    // 손잡이 앞면을 따라 내려오는 자줏빛 띠
-    ['strap', 'frame', [slab([[424, 400], [452, 400], [450, 474], [424, 508], [340, 768], [312, 768]], 0.13, 0.02)], 1],
+    ['tail', 'shell', buildTail(), 1],
+    ['strap', 'frame', buildStrap(), 1],
     ['pin', 'frame', both((side) => screw(790, 312, side * (FRAME_HALF + 0.003), 0.044)), 0.5],
+  ],
+});
+
+/** 리스크잇의 슬라이드 옆면: 세로 홈 없이 매끈하게 패여 있고, 위쪽 경계에만 잔 톱니가 있다 */
+function buildSmoothFlank() {
+  const [left, right, pitch] = [836, 1184, 8];
+  const count = (right - left) / pitch;
+  const teeth = Array.from({ length: count }, (_, i) => [[left + i * pitch, 141], [left + (i + 0.5) * pitch, 135]]).flat();
+  const [half, foot] = [SLIDE_HALF - 0.02, SLIDE_HALF - 0.035];
+  return [
+    rail([[-half, 216], [half, 216], [half, 124], [-half, 124]], 800, 1236, 0.004),
+    // 몸체와 맞닿는 아래쪽은 안으로 비스듬히 깎인다
+    rail([[-foot, 253], [foot, 253], [half, 232], [half, 212], [-half, 212], [-half, 232]], 108, 1322, 0.004),
+    slab([[left, 128], ...teeth, [right, 141], [right, 128]], SLIDE_HALF - 0.004, 0.001),
+  ];
+}
+
+/** 리스크잇: 온통 초록인 슬라이드와 손잡이, 방아쇠에 검은 몸체를 쓴다 */
+export const buildRiskitParts = () => buildNueParts({
+  top: 'sheen',
+  slide: 'green',
+  flank: buildSmoothFlank(),
+  seat: 'green',
+  chamber: 'silver',
+  gripBody: 'rubber',
+  grip: 'studs',
+  trigger: 'green',
+  sheet: RISKIT_DECALS,
+  decals: [
+    ['maker', 0.92, 0.12, 578, 180, SLIDE_HALF + 0.002],
+    ['serial', 0.42, 0.0492, 640, 288, FRAME_HALF + 0.002],
+  ],
+  extra: [
+    ['tail', 'rubber', buildTail(), 1],
+    ['strap', 'frame', buildStrap(), 1],
+    // 안전장치 자리를 두르는 검은 틈
+    ['seat-line', 'dark', [slab([[163, 246], [201, 181], [233, 149], [268, 147], [316, 167], [349, 194], [399, 206], [406, 246]],
+      SLIDE_HALF + 0.002, 0.002)], 1],
+    // 몸체 앞쪽 홈을 따라가는 은빛 줄
+    ['line', 'silver', [box(980, 295, 1328, 302, FRAME_HALF + 0.01, 0.004)], 0.5],
   ],
 });
 
