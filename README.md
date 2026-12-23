@@ -141,6 +141,8 @@ npm run dev
 | `npm run make:bloody-maria` | 블러디 마리아 모델 다시 만들기 (택티션 몸체에 개머리와 만화 종이) |
 | `npm run make:crusher` | 밀리테크 크러셔 모델 다시 만들기 (샷건 몸체) |
 | `npm run make:amstaff` | 아메리칸 스태퍼드셔 테리어 모델 다시 만들기 (크러셔와 같은 모양, 붉은 칠과 검은 탄창) |
+| `npm run make:zhuo` | 캉 타오 L-69 주오 모델 다시 만들기 (총열 여덟 개를 묶은 스마트 샷건 몸체) |
+| `npm run make:ba-xing-chong` | 바 싱 총 모델 다시 만들기 (주오와 같은 몸체, 검붉은 조준 장치와 노란 띠) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -316,3 +318,5 @@ npm run dev
 | `bloody-maria.glb` | 직접 제작 (`scripts/make-bloody-maria.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 만화 그림도 직접 그림 |
 | `crusher.glb` | 직접 제작 (`scripts/make-crusher.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `amstaff.glb` | 직접 제작 (`scripts/make-amstaff.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 칠도 직접 그림 |
+| `zhuo.glb` | 직접 제작 (`scripts/make-zhuo.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `ba-xing-chong.glb` | 직접 제작 (`scripts/make-ba-xing-chong.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 경고 표지도 직접 그림 |
