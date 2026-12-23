@@ -97,6 +97,8 @@
     "make:yasha": "node scripts/make-yasha.mjs",
     "make:igla": "node scripts/make-igla.mjs",
     "make:sovereign": "node scripts/make-sovereign.mjs",
+    "make:testera": "node scripts/make-testera.mjs",
+    "make:dezerter": "node scripts/make-dezerter.mjs",
     "make:carnage": "node scripts/make-carnage.mjs",
     "make:mox": "node scripts/make-mox.mjs",
     "make:guts": "node scripts/make-guts.mjs",
