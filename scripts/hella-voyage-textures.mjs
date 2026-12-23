@@ -16,6 +16,9 @@ async function solarCell() {
   }));
 }
 
+/** 앞뒤의 표시창에 뜨는 번호 */
+export const UNIT = at('unit', '<rect width="220" height="70" rx="12" fill="#0b1210"/><rect x="30" y="8" width="26" height="5" fill="#3f9bb0"/><text x="110" y="54" font-size="42" text-anchor="middle" fill="#86e6b4">U5208</text>');
+
 /** 지붕, 앞뒤에 붙는 글자. 번호판과 표시는 새로 그렸다 */
 function badges() {
   const bars = Array.from({ length: 21 }, (_, i) => `<rect x="170" y="${84 + i * 9}" width="${[44, 58, 36, 62, 50][(i * 3) % 5]}" height="${[3, 6, 4][i % 3]}"/>`).join('');
@@ -24,7 +27,7 @@ function badges() {
   return [
     at('roof-mark', `<g fill="#d9d7d0"><path d="M150 4 L10 62 V228 L150 286" fill="none" stroke="#d9d7d0" stroke-width="9"/><g font-size="66" text-anchor="middle"><text x="88" y="132">A8</text><text x="88" y="206">23</text></g>${bars}</g>`),
     at('target', `<g fill="#c9ccca" opacity="0.8">${quarter}</g>`),
-    at('unit', '<rect width="220" height="70" rx="12" fill="#0b1210"/><rect x="30" y="8" width="26" height="5" fill="#3f9bb0"/><text x="110" y="54" font-size="42" text-anchor="middle" fill="#86e6b4">U5208</text>'),
+    UNIT,
     at('plain-plate', `<rect x="2" y="2" width="356" height="186" rx="12" fill="#dfe6e6"/><text x="38" y="62" font-size="54" fill="#1a2226">NC.77</text><rect x="256" y="20" width="76" height="34" fill="#1a2226"/><path d="M294 28 L299 40 L289 40Z" fill="#dfe6e6"/><path d="M14 76 H346" stroke="#1a2226" stroke-width="6"/><g fill="#1a2226">${code}</g>`),
     at('wide-archer', `<g font-size="46" text-anchor="middle" fill="#d9dadb">${[...'ARCHER'].map((letter, i) => `<text transform="translate(${60 + i * 176} 47) scale(1.35 1)">${letter}</text>`).join('')}</g>`),
   ].join('');

@@ -78,9 +78,9 @@ const [FRONT, REAR] = WHEELS;
 /** 앞 등과 뒤 등이 옆으로 돌아 들어온 자리의 경계 */
 const LAMP_EDGE = [[-2.29, 0.855], [-2.285, 0.74], [-2.35, 0.672]];
 const HOOD = [topAt(-2.235), topAt(-1.43)];
-const COWL = topAt(-1.2);
+export const COWL = topAt(-1.2);
 
-const DOOR_WINDOW = [[-0.985, 1.03], [0.09, 1.03], [0.055, 1.32], [-0.5, 1.32]];
+export const DOOR_WINDOW = [[-0.985, 1.03], [0.09, 1.03], [0.055, 1.32], [-0.5, 1.32]];
 const REAR_WINDOW = [[0.26, 1.03], [0.86, 1.03], [0.985, 1.115], [0.865, 1.32], [0.225, 1.32]];
 const QUARTER = [[1.005, 1.312], [1.265, 1.185], [1.145, 1.1]];
 
@@ -113,7 +113,7 @@ const sidePanel = (outline, options) => wrap(body.side, outline, { detail: DETAI
 const crease = (from, to, surface = body.side, y = 0.675, h = 0.012, lift = 0.006) => wrap(surface, rect(from, to, y - h / 2, y + h / 2), { depth: 0.012, lift, bevel: 0.003, detail: 0.12 });
 
 /** vent 는 왼쪽 뒤 옆면에만 뚫는 구멍. stripped 면 주유구 테를 뺀다 */
-function buildFenders({ vent, stripped }) {
+function buildFenders({ vent, stripped, trunkWell }) {
   // 바퀴 자리 가장자리의 얇은 턱
   const lip = (x, a, b) => wrap(body.side, [...archLine(x, a, b), ...archLine(x, a, b, ARCH + 0.022).toReversed()], { depth: 0.05, lift: 0.007, bevel: 0.004, detail: DETAIL });
   const fuel = [[-0.16, -0.03], [-0.12, -0.055], [0.12, -0.055], [0.16, -0.03], [0.16, 0.02], [0.12, 0.05], [-0.12, 0.05], [-0.16, 0.02]];
@@ -130,19 +130,19 @@ function buildFenders({ vent, stripped }) {
     ...sides,
     // 뒤 유리와 트렁크 사이, 트렁크 덮개, 뒷면 윗부분
     wrap(body.top, across(body, topAt(1.63), topAt(1.7)), { detail: DETAIL, tile: 1.6 }),
-    ...buildTrunk(),
+    ...buildTrunk(trunkWell),
   ];
 }
 
-/** 가운데가 움푹한 트렁크 덮개. 양옆은 옆면과 이어진 판이다 */
-function buildTrunk() {
+/** 트렁크 덮개. sunken 이면 가운데가 움푹하다. 양옆은 옆면과 이어진 판이다 */
+function buildTrunk(sunken) {
   const [from, to] = [topAt(1.71), tailAt(0.8)];
   const well = [topAt(1.8), topAt(2.26)];
   const hole = [[-0.5, well[0]], [0.5, well[0]], [0.44, well[1]], [-0.44, well[1]]];
   const lane = (side) => [[side * 0.665, from], ...[0, 0.25, 0.5, 0.75, 1].map((t) => { const s = THREE.MathUtils.lerp(from, to, t); return [side * body.half(s), s]; }), [side * 0.58, to]];
   return [
-    wrap(body.top, [[-0.655, from], [0.655, from], [0.57, to], [-0.57, to]], { holes: [hole], detail: DETAIL, tile: 1.6 }),
-    wrap(body.top, hole.map(([z, s], i) => [z * 0.985, s + (i < 2 ? 0.006 : -0.006)]), { lift: -0.012, depth: 0.02, detail: DETAIL, tile: 1.6 }),
+    wrap(body.top, [[-0.655, from], [0.655, from], [0.57, to], [-0.57, to]], { holes: sunken ? [hole] : [], detail: DETAIL, tile: 1.6 }),
+    ...(sunken ? [wrap(body.top, hole.map(([z, s], i) => [z * 0.985, s + (i < 2 ? 0.006 : -0.006)]), { lift: -0.012, depth: 0.02, detail: DETAIL, tile: 1.6 })] : []),
     wrap(body.top, lane(1), { detail: DETAIL, tile: 1.6 }), wrap(body.top, lane(-1), { detail: DETAIL, tile: 1.6 }),
   ];
 }
@@ -472,6 +472,7 @@ const TRIM = {
   exhausts: [...[-0.28, -0.42].map((z) => [z, 2.56, 0.032, 0.024]), ...[0.6, 0.68].map((z) => [z, 2.53, 0.028, 0.02])], // 배기관 [좌우 자리, 끝, 반지름, 구멍]
   mounts: [[-0.35, 0.3], [0.62, 0.16]], // 배기관 받침 [좌우 자리, 폭]
   plate: 0.33, plateArt: 'plate', // 번호판의 좌우 자리와 그림
+  trunkWell: true, // 트렁크 가운데가 움푹한지
   roofGear: () => [
     attach(body.top, 0, topAt(-0.32), box(0.62, 0.3, 0.03, 0.012).translate(0, 0, 0.006)), attach(body.top, 0.24, topAt(-0.4), box(0.2, 0.12, 0.05, 0.016).translate(0, 0, 0.03)),
     attach(body.top, -0.26, topAt(-0.4), box(0.08, 0.12, 0.045, 0.016).translate(0, 0, 0.025)),
