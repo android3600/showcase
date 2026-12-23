@@ -57,6 +57,9 @@
     "make:metel": "node scripts/make-metel.mjs",
     "make:taigan": "node scripts/make-taigan.mjs",
     "make:bald-eagle": "node scripts/make-bald-eagle.mjs",
+    "make:saratoga": "node scripts/make-saratoga.mjs",
+    "make:fenrir": "node scripts/make-fenrir.mjs",
+    "make:problem-solver": "node scripts/make-problem-solver.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {

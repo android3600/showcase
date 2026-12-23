@@ -67,6 +67,9 @@ npm run dev
 | `npm run make:metel` | 테크트로니카 메텔 모델 다시 만들기 |
 | `npm run make:taigan` | 타이간 모델 다시 만들기 (메텔과 같은 모양, 주황 칠) |
 | `npm run make:bald-eagle` | 대머리 독수리 모델 다시 만들기 (메텔과 같은 모양, 모래색 손잡이) |
+| `npm run make:saratoga` | 밀리테크 M221 사라토가 모델 다시 만들기 (서브 머신건 몸체) |
+| `npm run make:fenrir` | 펜리르 모델 다시 만들기 (사라토가와 같은 모양, 붉은 칠과 글씨) |
+| `npm run make:problem-solver` | 프로블럼 솔버 모델 다시 만들기 (사라토가와 같은 모양, 청록 칠과 붓 표식) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -182,3 +185,6 @@ npm run dev
 | `metel.glb` | 직접 제작 (`scripts/make-metel.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `taigan.glb` | 직접 제작 (`scripts/make-taigan.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `bald-eagle.glb` | 직접 제작 (`scripts/make-bald-eagle.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `saratoga.glb` | 직접 제작 (`scripts/make-saratoga.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `fenrir.glb` | 직접 제작 (`scripts/make-fenrir.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 글씨도 직접 그림 |
+| `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
