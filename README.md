@@ -90,6 +90,8 @@ npm run dev
 | `npm run make:prejudice` | 프레쥬디스 모델 다시 만들기 (마사무네와 같은 모양, 주황 칠과 스티커) |
 | `npm run make:shingen` | 신겐 모델 다시 만들기 (스마트 서브 머신건 몸체) |
 | `npm run make:shingen-mk5` | 프로토타입: 신겐 마크 V 모델 다시 만들기 (신겐과 같은 모양, 흰 몸체와 붉은 띠) |
+| `npm run make:chesapeake` | 체서피크 모델 다시 만들기 (블랙월 건과 같은 모양, 붉은색과 잿빛 얼룩무늬) |
+| `npm run make:pizdets` | 피즈데츠 모델 다시 만들기 (블랙월 건과 같은 몸체, 주황색 칠과 막힌 총열 덮개) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -219,3 +221,5 @@ npm run dev
 | `problem-solver.glb` | 직접 제작 (`scripts/make-problem-solver.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 표식도 직접 그림 |
 | `guillotine.glb` | 직접 제작 (`scripts/make-guillotine.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
 | `guillotine-xmod2.glb` | 직접 제작 (`scripts/make-guillotine-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 딱지도 직접 그림 |
+| `chesapeake.glb` | 직접 제작 (`scripts/make-chesapeake.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 얼룩무늬와 각인도 직접 그림 |
+| `pizdets.glb` | 직접 제작 (`scripts/make-pizdets.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 칠과 글자도 직접 그림 |

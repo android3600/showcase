@@ -80,6 +80,8 @@
     "make:prejudice": "node scripts/make-prejudice.mjs",
     "make:shingen": "node scripts/make-shingen.mjs",
     "make:shingen-mk5": "node scripts/make-shingen-mk5.mjs",
+    "make:chesapeake": "node scripts/make-chesapeake.mjs",
+    "make:pizdets": "node scripts/make-pizdets.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
