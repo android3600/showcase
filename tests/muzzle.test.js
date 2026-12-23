@@ -26,6 +26,7 @@ import { buildGrisGrisParts } from '../scripts/make-gris-gris.mjs';
 import { BARREL_Y as GUILLOTINE_Y, buildGuillotineParts } from '../scripts/make-guillotine.mjs';
 import { buildGuillotineXmod2Parts } from '../scripts/make-guillotine-xmod2.mjs';
 import { BARREL_Y as HERCULES_Y, buildHerculesParts } from '../scripts/make-hercules.mjs';
+import { BARREL_Y as HYPERCRITICAL_Y, buildHypercriticalParts } from '../scripts/make-hypercritical.mjs';
 import { buildKappaParts } from '../scripts/make-kappa.mjs';
 import { buildKappaXmod2Parts } from '../scripts/make-kappa-xmod2.mjs';
 import { buildKongouParts, buildLibertyParts, buildPlanBParts, buildPrideParts, buildSeraphParts } from '../scripts/make-liberty.mjs';
@@ -164,6 +165,7 @@ describe('총구', () => {
     ['밀리테크 M-179E 아킬레스', buildAchillesParts, ACHILLES_Y],
     ['위도우 메이커', buildWidowMakerParts, ACHILLES_Y],
     ['아킬레스 X-MOD2', buildAchillesXmod2Parts, ACHILLES_Y],
+    ['하이퍼크리티컬', buildHypercriticalParts, HYPERCRITICAL_Y],
   ])('%s: 막혀 있지 않고 안쪽 깊은 곳까지 뚫려 있다', (_, build, y) => {
     const hit = lookInto(build(), y);
     expect(hit.name).toBe('void');

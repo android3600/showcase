@@ -91,6 +91,7 @@
     "make:achilles": "node scripts/make-achilles.mjs",
     "make:widow-maker": "node scripts/make-widow-maker.mjs",
     "make:achilles-xmod2": "node scripts/make-achilles-xmod2.mjs",
+    "make:hypercritical": "node scripts/make-hypercritical.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
