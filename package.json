@@ -36,6 +36,7 @@
     "make:tycon": "node scripts/make-tycon.mjs",
     "make:pariah": "node scripts/make-pariah.mjs",
     "make:scorch": "node scripts/make-scorch.mjs",
+    "make:blackwall": "node scripts/make-blackwall.mjs",
     "optimize": "node scripts/optimize.mjs"
   },
   "dependencies": {
