@@ -135,6 +135,11 @@ npm run dev
 | `npm run make:pozhar` | 테크트로니카 VST-37 포자르 모델 다시 만들기 (샷건 몸체) |
 | `npm run make:alabai` | 알라바이 모델 다시 만들기 (포자르 변형, 주황 칠과 낮은 조준 장치, 골이 진 앞덮개) |
 | `npm run make:pozhar-xmod2` | 포자르 X-MOD2 모델 다시 만들기 (포자르와 같은 모양, 이름 각인과 놋쇠빛 핀) |
+| `npm run make:tactician` | M2038 택티션 모델 다시 만들기 (샷건 몸체) |
+| `npm run make:headsman` | 헤즈맨 모델 다시 만들기 (택티션과 같은 모양, 이름 각인만 다름) |
+| `npm run make:bloody-maria` | 블러디 마리아 모델 다시 만들기 (택티션 몸체에 개머리와 만화 종이) |
+| `npm run make:crusher` | 밀리테크 크러셔 모델 다시 만들기 (샷건 몸체) |
+| `npm run make:amstaff` | 아메리칸 스태퍼드셔 테리어 모델 다시 만들기 (크러셔와 같은 모양, 붉은 칠과 검은 탄창) |
 | `npm run optimize` | `models-src/` 의 원본을 압축해 `models/` 에 쓰기 |
 
 ## 조작
@@ -305,3 +310,8 @@ npm run dev
 | `pozhar.glb` | 직접 제작 (`scripts/make-pozhar.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `alabai.glb` | 직접 제작 (`scripts/make-alabai.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
 | `pozhar-xmod2.glb` | 직접 제작 (`scripts/make-pozhar-xmod2.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `tactician.glb` | 직접 제작 (`scripts/make-tactician.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `headsman.glb` | 직접 제작 (`scripts/make-headsman.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `bloody-maria.glb` | 직접 제작 (`scripts/make-bloody-maria.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 만화 그림도 직접 그림 |
+| `crusher.glb` | 직접 제작 (`scripts/make-crusher.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인도 직접 그림 |
+| `amstaff.glb` | 직접 제작 (`scripts/make-amstaff.mjs`). 사이버펑크 2077 의 무기를 보고 만든 비공식 팬 작품 | 게임 이미지와 모델 파일은 쓰지 않음. 각인과 칠도 직접 그림 |
